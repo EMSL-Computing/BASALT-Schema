@@ -374,7 +374,7 @@ slots:
     range: date
 
   collection_mode:
-    description: The collection mode for the mass spectrometry data (e.g., profile, centroid)
+    description: The collection mode for the mass spectrometry data (recieved from the instrument) (e.g., profile, centroid)
     range: MassSpectrumCollectionModeEnum
   
   collection_time:
