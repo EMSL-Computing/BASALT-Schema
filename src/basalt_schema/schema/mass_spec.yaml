@@ -40,7 +40,6 @@ classes:
 
   # New - subclass of instrumentData, with mass spec specific slots
   # ms_raw_file_type represents the file extension (.raw, .d)
-  # collection_mode states whether the data file is in centroid or profile mode
   MassSpectrometryInstrumentData:
     is_a: InstrumentData
     description: >- 
@@ -48,7 +47,6 @@ classes:
     slots:
       - produced_by_ms_run
       - ms_raw_file_type
-      - collection_mode
 
   # ============================================================================
   # (NEW ABSTRACT) MassSpectrometryProduct
