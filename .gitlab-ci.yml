@@ -1,6 +1,8 @@
 ---
-# GitLab CI for the BASALT schema. (.github/workflows/ is template boilerplate
-# and does not run on gitlab.pnnl.gov.)
+# GitLab CI for the BASALT schema. .github/workflows/ does not run on
+# gitlab.pnnl.gov, but it does run on the GitHub mirror
+# (EMSL-Computing/BASALT-Schema), where deploy-docs.yaml publishes the docs
+# site to GitHub Pages. The docs job below only builds; it never deploys.
 
 stages:
   - check
@@ -59,3 +61,31 @@ breaking-changes:
     when: always
     paths: [branch-report.md, tag-report.md]
     expire_in: 30 days
+
+# Schema quality checks (#33 item 5). Each check is its own script line so the
+# job log shows which one failed. Same image, cache and rules as
+# breaking-changes.
+schema-checks:
+  stage: check
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  before_script:
+    - uv sync --group dev --frozen
+  script:
+    # Schema generation (= `just _test-schema`). The log has known generator
+    # noise, so only the exit code matters.
+    - uv run gen-project --config-file config.yaml -d tmp src/basalt_schema/schema/basalt_schema.yaml
+    - uv run python -m pytest
+    # Lint config (.linkmllint.yaml) disables standard_naming.
+    - uv run linkml-lint --ignore-warnings src/basalt_schema/schema/basalt_schema.yaml
+    - uvx codespell src/basalt_schema/schema
+    # Docs build check: mirrors `just gen-doc` (_gen-yaml, gen-doc,
+    # _add-artifacts -> gen-viz) followed by `mkdocs build`. Build only; the
+    # site is deployed from the GitHub mirror, not from here.
+    - mkdir -p docs/schema
+    - uv run python util/gen_yaml.py src/basalt_schema/schema/basalt_schema.yaml docs/schema/basalt_schema.yaml
+    - uv run python util/gen_doc.py src/basalt_schema/schema/basalt_schema.yaml docs/elements
+    - uv run python visuals/build.py
+    - mkdir -p docs/files
+    - cp visuals/schema-explorer.html docs/files/schema-explorer.html
+    - uv run mkdocs build -d site
