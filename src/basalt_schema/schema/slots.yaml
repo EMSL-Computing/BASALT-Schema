@@ -373,6 +373,10 @@ slots:
     title: collection date
     range: date
 
+  collection_mode:
+    description: The collection mode for the mass spectrometry data (e.g., profile, centroid)
+    range: MassSpectrumCollectionModeEnum
+  
   collection_time:
     description: 'The time of sampling as an instance (single point). Required format:
       HH:MM:SS in 24-hour time format. Don''t forget the second! (Unit: hh:mm:ss or
