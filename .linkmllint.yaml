@@ -1,0 +1,8 @@
+# linkml-lint configuration (picked up automatically from the repo root).
+# Keep the recommended rule set, but turn off standard_naming: the Prefix_
+# class names and element-symbol slots (e.g. Al_ug_per_g, flag_P) are
+# intentional and would otherwise produce dozens of warnings.
+extends: recommended
+rules:
+  standard_naming:
+    level: disabled

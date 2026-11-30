@@ -1915,7 +1915,7 @@ slots:
 
   phenotype:
     description: |-
-      Provide the intedned phenotype of hte modified organism. Observable characteristics of the organism.
+      Provide the intended phenotype of the modified organism. Observable characteristics of the organism.
       Example: "aprimycin resistance, gene knockdown dCas12a construct"
     range: string
     title: phenotype
@@ -2439,7 +2439,7 @@ slots:
 
   sample_type:
     description: 'Requires a standardized ontology term to describe what your sample
-      is. Please search for your sample type via Ontology Lookup Sevice at https://www.ebi.ac.uk/ols4/ '
+      is. Please search for your sample type via Ontology Lookup Service at https://www.ebi.ac.uk/ols4/ '
     annotations:
       submission_pattern: ^_*\s*[a-zA-Z\-]+\s\[[a-zA-Z]+:\d+\]$
     range: string

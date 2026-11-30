@@ -743,7 +743,7 @@ enums:
       spreading:
       prostrate:
 
-  InstitutionEnum: #speak with Maya!!! for removal/ We may need this enum to accomodate the masspectrometry class # found in file #double check basalt-schema
+  InstitutionEnum: #speak with Maya!!! for removal/ We may need this enum to accommodate the masspectrometry class # found in file #double check basalt-schema
     description: The organization that processed the sample / ran the pipeline / participated in the project.
     permissible_values:
       nmdc:
