@@ -47,22 +47,26 @@ imports:
   - metagenomics
   - monet_data_generation_activities
   - products
+  - revisions
   - organism
   - sample_classes
   - sample_processing
   - slots
   - study
   - value_tables
-  - zip_download
   - linkage_cache
 
 types:
   uuid:
     typeof: string
+    description: >-
+      A universally unique identifier.
     uri: xsd:string
     pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
   timestamp_tz:
     typeof: datetime
+    description: >-
+      A date and time.
     uri: xsd:dateTime
 
 classes:
@@ -71,9 +75,6 @@ classes:
     description: Something that happens over time and can use equipment.
     abstract: true
     attributes:
-      id:
-        identifier: true
-        range: uuid
       ended_at_time:
         range: datetime
       processing_institution:
@@ -85,17 +86,15 @@ classes:
       started_at_time:
         range: datetime
     slots:
+    - id
     - name
     - description
 
   Entity:
     description: Base identifiable thing.
     abstract: true
-    attributes:
-      id:
-        identifier: true
-        range: uuid
     slots:
+    - id
     - name
     - description
 
@@ -107,6 +106,7 @@ classes:
       processedData and future sitePhoto extend this via is_a.
       No direct database table, subclasses map to tables.
     slots:
+      - id
       - name
       - description
       - project
@@ -118,11 +118,6 @@ classes:
       - s3_key
       - filesize
       - md5checksum
-    attributes:
-      id:
-        identifier: true
-        range: uuid
-        required: true
 
   ProcessedData:
     is_a: DataProduct
@@ -131,7 +126,7 @@ classes:
     slots:
       - summary_metrics  # [ADDED] key-value product summary, per-type schema TBD
       - lims_barcode     # [PROMOTED] from inline attribute
-      - sample_id        # [ADDED] link back to originating sample
+      - source_sample        # [ADDED] link back to originating sample
     todos:
       - all subclasses need a more specific upstream slot to replace was_generated_by
 
@@ -180,20 +175,17 @@ classes:
       Abstract base for any data generation activity (physical to digital). Input data should 
       be specified on workflow subclasses.
     slots:
+      - id
       - sequence_order   
       - name
       - description
-      - analyte_id
+      - analyzed_sample
       - protocol_url
       - protocol_version
       - acquisition_start_time
       - acquisition_end_time
       - instrument_used
       - instrument_operator
-    attributes:
-      id:
-        identifier: true
-        range: uuid
 
   DataProcessingActivity:
     abstract: true
@@ -201,7 +193,8 @@ classes:
       Abstract base for any data processing activity (digital to digital). Input data should 
       be specified on workflow subclasses.
     slots:
-      - parent_workflow_id  # [ADDED] self-referential chain link
+      - id
+      - parent_workflow  # [ADDED] self-referential chain link
       - workflow_steps      # [CHANGED] key-value direction; schema TBD (was # TODO JSONB)
       - description
     slot_usage:
@@ -211,9 +204,6 @@ classes:
           include details such as the purpose, output, and/or main steps of 
           the workflow.
     attributes:
-      id:
-        identifier: true
-        range: uuid
       started_at_time:
         range: datetime
         required: true
@@ -227,24 +217,36 @@ classes:
         range: string
       execution_resource:
         range: ExecutionResourceEnum
+      functional_annotations:
+        range: FunctionalAnnotationCount
+        multivalued: true
+        inlined_as_list: true
+        description: >-
+          The functional annotation identifiers this activity used, each with its
+          count.
 
   AlternativeIdentifier:
+    description: >-
+      An identifier for a record issued by another system or provider, stored together with the type of identifier it is.
+    slots:
+      - id
     attributes:
-      id:
-        identifier: true
-        range: uuid
       alternate_id:
         range: string
         required: true
       alternate_identifier_type:
         range: AlternateIdentifierType
         required: true
+      provider:
+        range: InstrumentAltIdProviderEnum
+        description: The system that issued this identifier (e.g., NEXUS, DMS).
 
   FunctionalAnnotationIdentifier:
+    description: >-
+      An identifier for a functional annotation term (e.g. a KEGG, COG or Pfam entry) together with the reference database that issued it.
+    slots:
+      - id
     attributes:
-      id:
-        identifier: true
-        range: uuid
       functional_identifier:
         range: string
         required: true
@@ -258,10 +260,9 @@ classes:
       investigation, but is not a reagent. This class models a specific
       instance of an instrument IF identifying information is filled out, 
       otherwise, it is a generic standin for an instrument model.
+    slots:
+      - id
     attributes:
-      id:
-        identifier: true
-        range: uuid
       name:
         range: string
         required: true
@@ -290,12 +291,24 @@ classes:
       other_properties:
         range: string
         description: Other important properties of the instrument that are not captured in other fields.
+      alternative_identifiers:
+        range: AlternativeIdentifier
+        multivalued: true
+        inlined_as_list: true
+        description: Identifiers for this instrument issued by other systems (e.g., NEXUS, DMS).
+      custodians:
+        range: Custodian
+        multivalued: true
+        description: >-
+          People responsible for the instrument's maintenance, calibration, and
+          proper use.
 
   OntologyClass: # table has no data
+    description: >-
+      A term from an external ontology, with its name, description and any alternative identifiers.
+    slots:
+      - id
     attributes:
-      id:
-        identifier: true
-        range: uuid
       description:
         range: string
       alternative_identifiers:
@@ -304,14 +317,17 @@ classes:
         range: string
 
   ContainerType:
-    attributes:
-      id:
-        identifier: true
-        range: uuid
-      description:
-        range: string
+    description: >-
+      A kind of physical container (e.g. a tube, plate or vial), described by its type, size and the axes used to address positions within it.
+    slots:
+      - id
+      - container_type
+    slot_usage:
       container_type:
         range: ContainerTypeEnum
+    attributes:
+      description:
+        range: string
       container_size_id:
         range: QuantityValue
       axes:
@@ -332,6 +348,8 @@ classes:
     - potentially delete along with ContainerAxis? What are these for?
 
   ContainerAxis: #container_axis.yml - L7
+    description: >-
+      One addressable dimension of a container (e.g. the rows or columns of a well plate) and the labels used along it.
     attributes:
       name:
         range: string     
@@ -342,33 +360,18 @@ classes:
     - I'm only including this in case we need it to sync up with L7 in some way
 
   Custodian:
-    attributes:
-      id:
-        identifier: true
-        range: uuid
-      person_id:
-        range: PersonValue
-
-  InstrumentAlternativeIdentifier:
-    attributes:
-      id:
-        identifier: true
-        range: uuid
-      alt_id:
-        range: AlternativeIdentifier
-      instrument_alt_id_provider:
-        range: InstrumentAltIdProviderEnum
-      instrument_id:
-        range: Instrument
-        required: true
+    description: >-
+      A person responsible for an instrument, including its maintenance, calibration and proper use.
+    slots:
+      - id
+      - person
 
   LabDevice:
     description: |-
       A lab device is a physical instrument or equipment used in a laboratory setting for conducting experiments, measurements, or analyses. It can include various types of instruments such as microscopes, spectrometers, centrifuges, and other specialized equipment. Lab devices are essential for performing scientific research and obtaining accurate data.
+    slots:
+      - id
     attributes:
-      id:
-        identifier: true
-        range: uuid
       description:
         range: string
       device_type:
@@ -393,13 +396,26 @@ classes:
       a SampleProcessingProtocol record via in_protocol, which is the single home for
       protocol_url and protocol_version.
     slots:
+      - id
       - name
       - description
       - in_protocol
-    attributes:
-      id:
-        identifier: true
-        range: uuid
+
+  HasTemperatureHold:
+    mixin: true
+    description: |-
+      Mixin for anything that holds material at a temperature for a period of time:
+      storage (SampleStorage), incubation and culture growth (HasIncubationConditions),
+      chemical reactions (ChemicalConversionProcess), and assay incubations. It shares
+      the vocabulary only; the purpose of the hold (preservation vs. experimental
+      treatment) is carried by the class that uses it, so class-specific required
+      fields (e.g., organism, media) stay enforceable.
+    slots:
+      - temperature_celsius
+      - temperature_category
+      - duration_hours
+      - hold_start_time
+      - hold_end_time
 
   ProcessingSampleLink:
     description: |-
@@ -458,30 +474,12 @@ classes:
         agree on in_run, since a step belongs to exactly one run. Enforce with a
         database-level check or a validation rule.
 
-  InstrumentCustodian:
+  FunctionalAnnotationCount:
     description: |-
-      A link between an instrument and a custodian (person) responsible for it.
-      This class captures the relationship between an instrument and the person
-      who is responsible for its maintenance, calibration, and proper use.
+      One functional annotation identifier used by a DataProcessingActivity, with
+      its count. Owned by the activity through its functional_annotations slot.
     attributes:
-      instrument_id:
-        range: Instrument
-        required: true
-      custodian_id:
-        range: Custodian
-        required: true
-
-
-  WorkflowExecutionFunctionalAnnotation:
-    description: |-
-      A link between a workflow execution and a functional annotation identifier.
-      This class captures the relationship between a workflow execution and the
-      functional annotation identifier that was used in the analysis.
-    attributes:
-      workflow_id:
-        range: DataProcessingActivity
-        required: true
-      functional_annotation_id:
+      annotation:
         range: FunctionalAnnotationIdentifier
         required: true
       count:
@@ -494,7 +492,7 @@ classes:
         Abstract base class for X-ray analytical methods including XRF (elemental),
         XRD (mineralogical), and XAS (absorption spectroscopy) analysis. Inherits
         acquisition_start_time, acquisition_end_time, instrument_used, protocol_url,
-        analyte_id, and other core metadata from DataGenerationActivity.
+        analyzed_sample, and other core metadata from DataGenerationActivity.
 
         Concrete subclasses define method-specific measurement parameters.
         Future X-ray methods (e.g., XCT) can extend this class.

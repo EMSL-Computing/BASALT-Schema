@@ -15,9 +15,9 @@ class Activity(Base):
     """
     __tablename__ = 'Activity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     ended_at_time = Column(DateTime())
     processing_institution = Column(Enum('nmdc', 'ucsd', 'jgi', 'emsl', 'battelle', 'anl', 'ucd_genome_center', 'azenta', name='InstitutionEnum'))
     protocol_link = Column(Text())
@@ -27,7 +27,7 @@ class Activity(Base):
     
 
     def __repr__(self):
-        return f"Activity(name={self.name},description={self.description},id={self.id},ended_at_time={self.ended_at_time},processing_institution={self.processing_institution},protocol_link={self.protocol_link},started_at_time={self.started_at_time},)"
+        return f"Activity(id={self.id},name={self.name},description={self.description},ended_at_time={self.ended_at_time},processing_institution={self.processing_institution},protocol_link={self.protocol_link},started_at_time={self.started_at_time},)"
 
 
 
@@ -40,15 +40,15 @@ class Entity(Base):
     """
     __tablename__ = 'Entity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"Entity(name={self.name},description={self.description},id={self.id},)"
+        return f"Entity(id={self.id},name={self.name},description={self.description},)"
 
 
 
@@ -64,6 +64,7 @@ No direct database table, subclasses map to tables.
     """
     __tablename__ = 'DataProduct'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -75,13 +76,12 @@ No direct database table, subclasses map to tables.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"DataProduct(name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"DataProduct(id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -95,23 +95,23 @@ be specified on workflow subclasses.
     """
     __tablename__ = 'DataGenerationActivity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"DataGenerationActivity(sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"DataGenerationActivity(id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -125,10 +125,10 @@ be specified on workflow subclasses.
     """
     __tablename__ = 'DataProcessingActivity'
 
-    parent_workflow_id = Column(UUID(), ForeignKey('DataProcessingActivity.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
+    parent_workflow = Column(UUID(), ForeignKey('DataProcessingActivity.id'))
     workflow_steps = Column(Text())
     description = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     started_at_time = Column(DateTime(), nullable=False )
     ended_at_time = Column(DateTime())
     software_url = Column(Text())
@@ -136,11 +136,15 @@ be specified on workflow subclasses.
     software_poc = Column(Text())
     execution_resource = Column(Enum('nersc_cori', 'nersc_perlmutter', 'emsl_rzr', 'emsl_tahoma', name='ExecutionResourceEnum'))
     
+    
+    # One-To-Many: OneToAnyMapping(source_class='DataProcessingActivity', source_slot='functional_annotations', mapping_type=None, target_class='FunctionalAnnotationCount', target_slot='DataProcessingActivity_id', join_class=None, uses_join_table=None, multivalued=False)
+    functional_annotations = relationship( "FunctionalAnnotationCount", foreign_keys="[FunctionalAnnotationCount.DataProcessingActivity_id]")
+    
 
     
 
     def __repr__(self):
-        return f"DataProcessingActivity(parent_workflow_id={self.parent_workflow_id},workflow_steps={self.workflow_steps},description={self.description},id={self.id},started_at_time={self.started_at_time},ended_at_time={self.ended_at_time},software_url={self.software_url},software_version={self.software_version},software_poc={self.software_poc},execution_resource={self.execution_resource},)"
+        return f"DataProcessingActivity(id={self.id},parent_workflow={self.parent_workflow},workflow_steps={self.workflow_steps},description={self.description},started_at_time={self.started_at_time},ended_at_time={self.ended_at_time},software_url={self.software_url},software_version={self.software_version},software_poc={self.software_poc},execution_resource={self.execution_resource},)"
 
 
 
@@ -149,19 +153,21 @@ be specified on workflow subclasses.
 
 class AlternativeIdentifier(Base):
     """
-    
+    An identifier for a record issued by another system or provider, stored together with the type of identifier it is.
     """
     __tablename__ = 'AlternativeIdentifier'
 
     id = Column(UUID(), primary_key=True, nullable=False )
     alternate_id = Column(Text(), nullable=False )
     alternate_identifier_type = Column(Enum('instrument_alt_id', name='AlternateIdentifierType'), nullable=False )
+    provider = Column(Enum('nexus', 'dms', name='InstrumentAltIdProviderEnum'))
+    Instrument_id = Column(UUID(), ForeignKey('Instrument.id'))
     
 
     
 
     def __repr__(self):
-        return f"AlternativeIdentifier(id={self.id},alternate_id={self.alternate_id},alternate_identifier_type={self.alternate_identifier_type},)"
+        return f"AlternativeIdentifier(id={self.id},alternate_id={self.alternate_id},alternate_identifier_type={self.alternate_identifier_type},provider={self.provider},Instrument_id={self.Instrument_id},)"
 
 
 
@@ -170,7 +176,7 @@ class AlternativeIdentifier(Base):
 
 class FunctionalAnnotationIdentifier(Base):
     """
-    
+    An identifier for a functional annotation term (e.g. a KEGG, COG or Pfam entry) together with the reference database that issued it.
     """
     __tablename__ = 'FunctionalAnnotationIdentifier'
 
@@ -201,7 +207,7 @@ otherwise, it is a generic standin for an instrument model.
     id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     vendor = Column(Enum('waters', 'agilent', 'bruker', 'thermo_fisher', 'perkin_elmer', 'scientific_industries', 'illumina', 'nikon', 'fia_lab', 'shimadzu', 'regen_ag_lab', 'kuo', 'rigaku', 'panalytical', 'aps_anl', name='VendorEnum'))
-    model = Column(Enum('exploris_21T', 'exploris_240', 'exploris_480', 'ltq_orbitrap_velos', 'orbitrap_fusion_lumos', 'orbitrap_eclipse_tribid', 'orbitrap_q_exactive', 'orbitrap_iqx_tribrid', 'orbitrap_exploris_120', 'solarix_7T', 'solarix_12T', 'solarix_15T', 'agilent_8890A', 'agilent_7980A', 'vortex_genie_2', 'novaseq', 'novaseq_6000', 'novaseq_x', 'hiseq', 'hiseq_1000', 'hiseq_1500', 'hiseq_2000', 'hiseq_2500', 'hiseq_3000', 'hiseq_4000', 'hiseq_x_ten', 'miniseq', 'miseq', 'nextseq_1000', 'nextseq', 'nextseq_500', 'nextseq_550', 'gridion', 'minion', 'promethion', 'rs_II', 'sequel', 'sequel_II', 'revio', 'scimax', 'ed_400_with_rs_422', 'mettler_toledo_30029066', 'mettler_toledo_30266628', 'ums_hyprop2_020210', 'fialyzer_1000', 'fialyzer_1001', 'fialyzer_1002', 'orbitrap_q_exactive_plus', 'toc_5000A', 'toc_lcsh', 'sr_1', 'xth320', 'aps_20bm', 'xmap12b', name='ModelEnum'))
+    model = Column(Enum('exploris_21T', 'exploris_240', 'exploris_480', 'ltq_orbitrap_velos', 'orbitrap_fusion_lumos', 'orbitrap_eclipse_tribid', 'orbitrap_q_exactive', 'orbitrap_iqx_tribrid', 'orbitrap_exploris_120', 'solarix_7T', 'solarix_12T', 'solarix_15T', 'agilent_8890A', 'agilent_7980A', 'agilent_7500', 'thermo_element_xr', 'vortex_genie_2', 'novaseq', 'novaseq_6000', 'novaseq_x', 'hiseq', 'hiseq_1000', 'hiseq_1500', 'hiseq_2000', 'hiseq_2500', 'hiseq_3000', 'hiseq_4000', 'hiseq_x_ten', 'miniseq', 'miseq', 'nextseq_1000', 'nextseq', 'nextseq_500', 'nextseq_550', 'gridion', 'minion', 'promethion', 'rs_II', 'sequel', 'sequel_II', 'revio', 'scimax', 'ed_400_with_rs_422', 'mettler_toledo_30029066', 'mettler_toledo_30266628', 'ums_hyprop2_020210', 'fialyzer_1000', 'fialyzer_1001', 'fialyzer_1002', 'orbitrap_q_exactive_plus', 'toc_5000A', 'toc_lcsh', 'sr_1', 'xth320', 'aps_20bm', 'xmap12b', name='ModelEnum'))
     serial_number = Column(Text())
     lims_resource_id = Column(Integer())
     location = Column(Text())
@@ -210,6 +216,14 @@ otherwise, it is a generic standin for an instrument model.
     instrument_parameters = Column(Text())
     mass_analyzer_type = Column(Enum('quadrupole', 'time_of_flight', 'orbitrap', 'ion_trap', 'ion_cyclotron_resonance', 'fourier_transform_ion_cyclotron_resonance', name='MassAnalyzerEnum'))
     other_properties = Column(Text())
+    
+    
+    # One-To-Many: OneToAnyMapping(source_class='Instrument', source_slot='alternative_identifiers', mapping_type=None, target_class='AlternativeIdentifier', target_slot='Instrument_id', join_class=None, uses_join_table=None, multivalued=False)
+    alternative_identifiers = relationship( "AlternativeIdentifier", foreign_keys="[AlternativeIdentifier.Instrument_id]")
+    
+    
+    # ManyToMany
+    custodians = relationship( "Custodian", secondary="Instrument_custodians")
     
 
     
@@ -224,7 +238,7 @@ otherwise, it is a generic standin for an instrument model.
 
 class OntologyClass(Base):
     """
-    
+    A term from an external ontology, with its name, description and any alternative identifiers.
     """
     __tablename__ = 'OntologyClass'
 
@@ -246,17 +260,18 @@ class OntologyClass(Base):
 
 class ContainerType(Base):
     """
-    
+    A kind of physical container (e.g. a tube, plate or vial), described by its type, size and the axes used to address positions within it.
     """
     __tablename__ = 'ContainerType'
 
     id = Column(UUID(), primary_key=True, nullable=False )
-    description = Column(Text())
     container_type = Column(Enum('screw_top_conical', name='ContainerTypeEnum'))
-    container_size_id = Column(UUID(), ForeignKey('QuantityValue.id'))
+    description = Column(Text())
     label_format = Column(Text())
     renderer = Column(Text())
     slot_capacity = Column(Text())
+    container_size_id_id = Column(Integer(), ForeignKey('QuantityValue.id'))
+    container_size_id = relationship("QuantityValue", uselist=False, foreign_keys=[container_size_id_id])
     
     
     # ManyToMany
@@ -271,7 +286,7 @@ class ContainerType(Base):
     
 
     def __repr__(self):
-        return f"ContainerType(id={self.id},description={self.description},container_type={self.container_type},container_size_id={self.container_size_id},label_format={self.label_format},renderer={self.renderer},slot_capacity={self.slot_capacity},)"
+        return f"ContainerType(id={self.id},container_type={self.container_type},description={self.description},label_format={self.label_format},renderer={self.renderer},slot_capacity={self.slot_capacity},container_size_id_id={self.container_size_id_id},)"
 
 
 
@@ -280,7 +295,7 @@ class ContainerType(Base):
 
 class ContainerAxis(Base):
     """
-    
+    One addressable dimension of a container (e.g. the rows or columns of a well plate) and the labels used along it.
     """
     __tablename__ = 'ContainerAxis'
 
@@ -305,40 +320,18 @@ class ContainerAxis(Base):
 
 class Custodian(Base):
     """
-    
+    A person responsible for an instrument, including its maintenance, calibration and proper use.
     """
     __tablename__ = 'Custodian'
 
     id = Column(UUID(), primary_key=True, nullable=False )
-    person_id = Column(UUID(), ForeignKey('PersonValue.id'))
+    person = Column(UUID(), ForeignKey('PersonValue.id'))
     
 
     
 
     def __repr__(self):
-        return f"Custodian(id={self.id},person_id={self.person_id},)"
-
-
-
-    
-
-
-class InstrumentAlternativeIdentifier(Base):
-    """
-    
-    """
-    __tablename__ = 'InstrumentAlternativeIdentifier'
-
-    id = Column(UUID(), primary_key=True, nullable=False )
-    alt_id = Column(UUID(), ForeignKey('AlternativeIdentifier.id'))
-    instrument_alt_id_provider = Column(Enum('nexus', 'dms', name='InstrumentAltIdProviderEnum'))
-    instrument_id = Column(UUID(), ForeignKey('Instrument.id'), nullable=False )
-    
-
-    
-
-    def __repr__(self):
-        return f"InstrumentAlternativeIdentifier(id={self.id},alt_id={self.alt_id},instrument_alt_id_provider={self.instrument_alt_id_provider},instrument_id={self.instrument_id},)"
+        return f"Custodian(id={self.id},person={self.person},)"
 
 
 
@@ -354,14 +347,16 @@ class LabDevice(Base):
     id = Column(UUID(), primary_key=True, nullable=False )
     description = Column(Text())
     device_type = Column(Enum('orbital_shaker', 'thermomixer', name='DeviceTypeEnum'))
-    activity_time_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    activity_speed_id = Column(UUID(), ForeignKey('QuantityValue.id'))
+    activity_time_id_id = Column(Integer(), ForeignKey('QuantityValue.id'))
+    activity_time_id = relationship("QuantityValue", uselist=False, foreign_keys=[activity_time_id_id])
+    activity_speed_id_id = Column(Integer(), ForeignKey('QuantityValue.id'))
+    activity_speed_id = relationship("QuantityValue", uselist=False, foreign_keys=[activity_speed_id_id])
     
 
     
 
     def __repr__(self):
-        return f"LabDevice(id={self.id},description={self.description},device_type={self.device_type},activity_time_id={self.activity_time_id},activity_speed_id={self.activity_speed_id},)"
+        return f"LabDevice(id={self.id},description={self.description},device_type={self.device_type},activity_time_id_id={self.activity_time_id_id},activity_speed_id_id={self.activity_speed_id_id},)"
 
 
 
@@ -384,16 +379,45 @@ protocol_url and protocol_version.
     """
     __tablename__ = 'SampleProcessing'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"SampleProcessing(name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"SampleProcessing(id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
+
+
+
+    
+
+
+class HasTemperatureHold(Base):
+    """
+    Mixin for anything that holds material at a temperature for a period of time:
+storage (SampleStorage), incubation and culture growth (HasIncubationConditions),
+chemical reactions (ChemicalConversionProcess), and assay incubations. It shares
+the vocabulary only; the purpose of the hold (preservation vs. experimental
+treatment) is carried by the class that uses it, so class-specific required
+fields (e.g., organism, media) stay enforceable.
+    """
+    __tablename__ = 'HasTemperatureHold'
+
+    id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
+    
+
+    
+
+    def __repr__(self):
+        return f"HasTemperatureHold(id={self.id},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},)"
 
 
 
@@ -449,47 +473,26 @@ SampleProcessingRun.
     
 
 
-class InstrumentCustodian(Base):
+class FunctionalAnnotationCount(Base):
     """
-    A link between an instrument and a custodian (person) responsible for it.
-This class captures the relationship between an instrument and the person
-who is responsible for its maintenance, calibration, and proper use.
+    One functional annotation identifier used by a DataProcessingActivity, with
+its count. Owned by the activity through its functional_annotations slot.
     """
-    __tablename__ = 'InstrumentCustodian'
+    __tablename__ = 'FunctionalAnnotationCount'
 
     id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
-    instrument_id = Column(UUID(), ForeignKey('Instrument.id'), nullable=False )
-    custodian_id = Column(UUID(), ForeignKey('Custodian.id'), nullable=False )
-    
-
-    
-
-    def __repr__(self):
-        return f"InstrumentCustodian(id={self.id},instrument_id={self.instrument_id},custodian_id={self.custodian_id},)"
-
-
-
-    
-
-
-class WorkflowExecutionFunctionalAnnotation(Base):
-    """
-    A link between a workflow execution and a functional annotation identifier.
-This class captures the relationship between a workflow execution and the
-functional annotation identifier that was used in the analysis.
-    """
-    __tablename__ = 'WorkflowExecutionFunctionalAnnotation'
-
-    id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
-    workflow_id = Column(UUID(), ForeignKey('DataProcessingActivity.id'), nullable=False )
-    functional_annotation_id = Column(UUID(), ForeignKey('FunctionalAnnotationIdentifier.id'), nullable=False )
+    annotation = Column(UUID(), ForeignKey('FunctionalAnnotationIdentifier.id'), nullable=False )
     count = Column(Float())
+    DataProcessingActivity_id = Column(UUID(), ForeignKey('DataProcessingActivity.id'))
+    XASLCFDataProcessingActivity_id = Column(UUID(), ForeignKey('XASLCFDataProcessingActivity.id'))
+    MassSpectrometryDataProcessingActivity_id = Column(UUID(), ForeignKey('MassSpectrometryDataProcessingActivity.id'))
+    MetagenomicsDataProcessingActivity_id = Column(UUID(), ForeignKey('MetagenomicsDataProcessingActivity.id'))
     
 
     
 
     def __repr__(self):
-        return f"WorkflowExecutionFunctionalAnnotation(id={self.id},workflow_id={self.workflow_id},functional_annotation_id={self.functional_annotation_id},count={self.count},)"
+        return f"FunctionalAnnotationCount(id={self.id},annotation={self.annotation},count={self.count},DataProcessingActivity_id={self.DataProcessingActivity_id},XASLCFDataProcessingActivity_id={self.XASLCFDataProcessingActivity_id},MassSpectrometryDataProcessingActivity_id={self.MassSpectrometryDataProcessingActivity_id},MetagenomicsDataProcessingActivity_id={self.MetagenomicsDataProcessingActivity_id},)"
 
 
 
@@ -544,11 +547,11 @@ class MobilePhaseSegment(Base):
     """
     __tablename__ = 'MobilePhaseSegment'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     duration_min = Column(Float())
     mobile_phase = Column(UUID(), ForeignKey('MobilePhase.id'))
     flow_rate_ul_min = Column(Float())
     step_number = Column(Integer())
-    id = Column(UUID(), primary_key=True, nullable=False )
     mobile_phase_percentage = Column(Float())
     used_in_chromatography_config_uid = Column(Integer(), ForeignKey('ChromatographyConfiguration.uid'))
     used_in_chromatography_config = relationship("ChromatographyConfiguration", uselist=False, foreign_keys=[used_in_chromatography_config_uid])
@@ -557,7 +560,7 @@ class MobilePhaseSegment(Base):
     
 
     def __repr__(self):
-        return f"MobilePhaseSegment(duration_min={self.duration_min},mobile_phase={self.mobile_phase},flow_rate_ul_min={self.flow_rate_ul_min},step_number={self.step_number},id={self.id},mobile_phase_percentage={self.mobile_phase_percentage},used_in_chromatography_config_uid={self.used_in_chromatography_config_uid},)"
+        return f"MobilePhaseSegment(id={self.id},duration_min={self.duration_min},mobile_phase={self.mobile_phase},flow_rate_ul_min={self.flow_rate_ul_min},step_number={self.step_number},mobile_phase_percentage={self.mobile_phase_percentage},used_in_chromatography_config_uid={self.used_in_chromatography_config_uid},)"
 
 
 
@@ -589,17 +592,17 @@ class MobilePhaseSubstance(Base):
     """
     __tablename__ = 'MobilePhaseSubstance'
 
-    volume_ul = Column(Float())
     id = Column(UUID(), primary_key=True, nullable=False )
+    volume_ul = Column(Float())
     in_mobile_phase = Column(UUID(), ForeignKey('MobilePhase.id'))
-    substance = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
+    substance = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'DTPA', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
     concentration = Column(Text())
     
 
     
 
     def __repr__(self):
-        return f"MobilePhaseSubstance(volume_ul={self.volume_ul},id={self.id},in_mobile_phase={self.in_mobile_phase},substance={self.substance},concentration={self.concentration},)"
+        return f"MobilePhaseSubstance(id={self.id},volume_ul={self.volume_ul},in_mobile_phase={self.in_mobile_phase},substance={self.substance},concentration={self.concentration},)"
 
 
 
@@ -612,19 +615,19 @@ class CalibrationStandardRun(Base):
     """
     __tablename__ = 'CalibrationStandardRun'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     internal_calibration = Column(Boolean())
     calibration_target = Column(Enum('mass_charge_ratio', 'retention_time', 'retention_index', 'refractive_index', name='CalibrationTargetEnum'))
     calibration_standard = Column(UUID(), ForeignKey('PurchasedMaterial.id'))
     calibration_data = Column(UUID(), ForeignKey('InstrumentData.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"CalibrationStandardRun(name={self.name},description={self.description},internal_calibration={self.internal_calibration},calibration_target={self.calibration_target},calibration_standard={self.calibration_standard},calibration_data={self.calibration_data},id={self.id},)"
+        return f"CalibrationStandardRun(id={self.id},name={self.name},description={self.description},internal_calibration={self.internal_calibration},calibration_target={self.calibration_target},calibration_standard={self.calibration_standard},calibration_data={self.calibration_data},)"
 
 
 
@@ -637,19 +640,24 @@ class HasIncubationConditions(Base):
 Used by CultureGrowth activities AND PlateSetupActivity, which share
 temperature and agitation parameters but live in different branches
 of the sampleProcessing is_a tree.
+Temperature and duration come from HasTemperatureHold.
     """
     __tablename__ = 'HasIncubationConditions'
 
     id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
-    temperature_celsius = Column(Float())
     agitation_speed_rpm = Column(Integer())
     oxygen_saturation_pct = Column(Float())
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
     
 
     
 
     def __repr__(self):
-        return f"HasIncubationConditions(id={self.id},temperature_celsius={self.temperature_celsius},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},)"
+        return f"HasIncubationConditions(id={self.id},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},)"
 
 
 
@@ -664,16 +672,16 @@ Activities reference Strain via the strain_ref FK slot.
     """
     __tablename__ = 'PurchasedMaterial'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     purchased_material_type = Column(Text(), nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"PurchasedMaterial(purchased_material_type={self.purchased_material_type},name={self.name},description={self.description},id={self.id},)"
+        return f"PurchasedMaterial(id={self.id},purchased_material_type={self.purchased_material_type},name={self.name},description={self.description},)"
 
 
 
@@ -759,7 +767,7 @@ addition_time for the inducer scenario.
     __tablename__ = 'WellReagentAddition'
 
     id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
-    compound = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'), nullable=False )
+    compound = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'DTPA', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'), nullable=False )
     substance_role = Column(Enum('buffer', 'acid', 'base', 'ms_proteolytic_enzyme', 'solvent', 'surfactant', 'derivatizing_agent', 'solubilizing_agent', 'nutrient', 'normalizer', 'inducer', name='SubstanceRoleEnum'), nullable=False )
     volume_ul = Column(Float(), nullable=False )
     stock_concentration = Column(Float())
@@ -790,7 +798,7 @@ PlateProduct.well_readings.
     id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
     position = Column(Text(), nullable=False )
     value = Column(Float(), nullable=False )
-    flag = Column(Text())
+    well_flag = Column(Text())
     PlateProduct_id = Column(Integer(), ForeignKey('PlateProduct.id'))
     AMP2ODProduct_id = Column(Integer(), ForeignKey('AMP2ODProduct.id'))
     EcoplateAbsorbanceProduct_id = Column(Integer(), ForeignKey('EcoplateAbsorbanceProduct.id'))
@@ -799,67 +807,7 @@ PlateProduct.well_readings.
     
 
     def __repr__(self):
-        return f"WellReading(id={self.id},position={self.position},value={self.value},flag={self.flag},PlateProduct_id={self.PlateProduct_id},AMP2ODProduct_id={self.AMP2ODProduct_id},EcoplateAbsorbanceProduct_id={self.EcoplateAbsorbanceProduct_id},)"
-
-
-
-    
-
-
-class MAOMProduct(Base):
-    """
-    Mineral-Associated Organic Matter (MAOM) analysis product, typically derived via HCl extraction and TOC/TN measurement.
-Individual QC flags for each measurement using ProcessedDataFlag enum. TO BE RENAMED TO HClExtOMProduct
-    """
-    __tablename__ = 'MAOMProduct'
-
-    measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
-    replicate = Column(Integer())
-    id = Column(UUID(), ForeignKey('ProcessedData.id'), primary_key=True, nullable=False )
-    total_organic_carbon_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    total_organic_carbon_avg = Column(Float())
-    total_nitrogen_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    total_nitrogen_avg = Column(Float())
-    flag_toc = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_tn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_toc_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_tn_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    
-
-    
-
-    def __repr__(self):
-        return f"MAOMProduct(measure_type={self.measure_type},replicate={self.replicate},id={self.id},total_organic_carbon_id={self.total_organic_carbon_id},total_organic_carbon_avg={self.total_organic_carbon_avg},total_nitrogen_id={self.total_nitrogen_id},total_nitrogen_avg={self.total_nitrogen_avg},flag_toc={self.flag_toc},flag_tn={self.flag_tn},flag_toc_avg={self.flag_toc_avg},flag_tn_avg={self.flag_tn_avg},)"
-
-
-
-    
-
-
-class WEOMProduct(Base):
-    """
-    Water Extractable Organic Matter (WEOM) analysis product, typically derived via Shimadzu TOC-L or similar instrument.
-Individual QC flags for each measurement using ProcessedDataFlag enum.
-    """
-    __tablename__ = 'WEOMProduct'
-
-    measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
-    replicate = Column(Integer())
-    id = Column(UUID(), ForeignKey('ProcessedData.id'), primary_key=True, nullable=False )
-    total_organic_carbon_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    total_organic_carbon_avg = Column(Float())
-    total_nitrogen_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    total_nitrogen_avg = Column(Float())
-    flag_toc = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_tn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_toc_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_tn_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    
-
-    
-
-    def __repr__(self):
-        return f"WEOMProduct(measure_type={self.measure_type},replicate={self.replicate},id={self.id},total_organic_carbon_id={self.total_organic_carbon_id},total_organic_carbon_avg={self.total_organic_carbon_avg},total_nitrogen_id={self.total_nitrogen_id},total_nitrogen_avg={self.total_nitrogen_avg},flag_toc={self.flag_toc},flag_tn={self.flag_tn},flag_toc_avg={self.flag_toc_avg},flag_tn_avg={self.flag_tn_avg},)"
+        return f"WellReading(id={self.id},position={self.position},value={self.value},well_flag={self.well_flag},PlateProduct_id={self.PlateProduct_id},AMP2ODProduct_id={self.AMP2ODProduct_id},EcoplateAbsorbanceProduct_id={self.EcoplateAbsorbanceProduct_id},)"
 
 
 
@@ -904,14 +852,14 @@ Corresponds to one row in LAM_XAS_MOTS (Motor_N_Pos header fields).
     motor_index = Column(Integer(), nullable=False )
     motor_name = Column(Text())
     pv = Column(Text())
-    position = Column(Float())
+    motor_position = Column(Float())
     XASInstrumentData_id = Column(UUID(), ForeignKey('XASInstrumentData.id'))
     
 
     
 
     def __repr__(self):
-        return f"XASMotorPosition(id={self.id},motor_index={self.motor_index},motor_name={self.motor_name},pv={self.pv},position={self.position},XASInstrumentData_id={self.XASInstrumentData_id},)"
+        return f"XASMotorPosition(id={self.id},motor_index={self.motor_index},motor_name={self.motor_name},pv={self.pv},motor_position={self.motor_position},XASInstrumentData_id={self.XASInstrumentData_id},)"
 
 
 
@@ -1079,6 +1027,37 @@ Corresponds to one row in LAM_XAS_LCF_DROWS.
     
 
 
+class Revision(Base):
+    """
+    Abstract base for one versioned snapshot of a processed data product for one
+sample. Revisions are immutable; a correction is appended as a new revision.
+Subclasses exist per data product.
+    """
+    __tablename__ = 'Revision'
+
+    revises = Column(UUID(), ForeignKey('ProcessedData.id'), nullable=False )
+    version_number = Column(Integer(), nullable=False )
+    is_current = Column(Boolean(), nullable=False )
+    revision_date = Column(DateTime(), nullable=False )
+    schema_version = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
+    
+
+    
+    # Unique constraints
+    __table_args__ = (
+        UniqueConstraint('revises', 'version_number'),
+    )
+    
+
+    def __repr__(self):
+        return f"Revision(revises={self.revises},version_number={self.version_number},is_current={self.is_current},revision_date={self.revision_date},schema_version={self.schema_version},id={self.id},)"
+
+
+
+    
+
+
 class Organism(Base):
     """
     Reference data representing a biological identity (strain, isolate,
@@ -1097,8 +1076,9 @@ Relationship to samples:
   - AMP2UserSample.organism_ref points here
   - CultureGrowth activities reference via organism_ref (aliased as strain_ref)
     """
-    __tablename__ = 'organism'
+    __tablename__ = 'Organism'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     strain_identifier = Column(Text(), nullable=False )
@@ -1124,13 +1104,12 @@ Relationship to samples:
     pathogenicity = Column(Text())
     host_spec_range = Column(Text())
     propagation = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"organism(name={self.name},description={self.description},strain_identifier={self.strain_identifier},organism_name={self.organism_name},taxonomy_id={self.taxonomy_id},host_common_name={self.host_common_name},host_taxid={self.host_taxid},strain_source={self.strain_source},strain_type={self.strain_type},modification_method={self.modification_method},strain_description={self.strain_description},strain_mutation={self.strain_mutation},phenotype={self.phenotype},trait={self.trait},encoded_traits={self.encoded_traits},genotype_segment_category={self.genotype_segment_category},genotype_segment_name={self.genotype_segment_name},component_name={self.component_name},construct_component={self.construct_component},donor_organism={self.donor_organism},component_description={self.component_description},trophic_level={self.trophic_level},pathogenicity={self.pathogenicity},host_spec_range={self.host_spec_range},propagation={self.propagation},id={self.id},)"
+        return f"Organism(id={self.id},name={self.name},description={self.description},strain_identifier={self.strain_identifier},organism_name={self.organism_name},taxonomy_id={self.taxonomy_id},host_common_name={self.host_common_name},host_taxid={self.host_taxid},strain_source={self.strain_source},strain_type={self.strain_type},modification_method={self.modification_method},strain_description={self.strain_description},strain_mutation={self.strain_mutation},phenotype={self.phenotype},trait={self.trait},encoded_traits={self.encoded_traits},genotype_segment_category={self.genotype_segment_category},genotype_segment_name={self.genotype_segment_name},component_name={self.component_name},construct_component={self.construct_component},donor_organism={self.donor_organism},component_description={self.component_description},trophic_level={self.trophic_level},pathogenicity={self.pathogenicity},host_spec_range={self.host_spec_range},propagation={self.propagation},)"
 
 
 
@@ -1143,6 +1122,7 @@ class Site(Base):
     """
     __tablename__ = 'Site'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     alt = Column(Text())
@@ -1178,13 +1158,12 @@ class Site(Base):
     slope_aspect = Column(Text())
     slope_gradient = Column(Text())
     tillage = Column(Enum('chisel', 'cutting_disc', 'disc_plough', 'drill', 'mouldboard', 'ridge_till', 'strip_tillage', 'tined', 'zonal_tillage', name='TillageEnum'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"Site(name={self.name},description={self.description},alt={self.alt},annual_precpt={self.annual_precpt},annual_temp={self.annual_temp},atmospheric_data={self.atmospheric_data},crop_rotation={self.crop_rotation},cur_land_use={self.cur_land_use},cur_vegetation={self.cur_vegetation},cur_vegetation_meth={self.cur_vegetation_meth},drainage_class={self.drainage_class},elev={self.elev},extreme_event={self.extreme_event},fao_class={self.fao_class},fire={self.fire},flooding={self.flooding},geo_loc_name={self.geo_loc_name},growth_facil={self.growth_facil},latitude={self.latitude},link_climate_info={self.link_climate_info},link_class_info={self.link_class_info},local_class={self.local_class},local_class_meth={self.local_class_meth},longitude={self.longitude},neon_site_code={self.neon_site_code},neon_plot_id={self.neon_plot_id},other_growth_facil={self.other_growth_facil},previous_land_use={self.previous_land_use},previous_land_use_meth={self.previous_land_use_meth},profile_position={self.profile_position},season_precpt={self.season_precpt},season_temp={self.season_temp},slope_aspect={self.slope_aspect},slope_gradient={self.slope_gradient},tillage={self.tillage},id={self.id},)"
+        return f"Site(id={self.id},name={self.name},description={self.description},alt={self.alt},annual_precpt={self.annual_precpt},annual_temp={self.annual_temp},atmospheric_data={self.atmospheric_data},crop_rotation={self.crop_rotation},cur_land_use={self.cur_land_use},cur_vegetation={self.cur_vegetation},cur_vegetation_meth={self.cur_vegetation_meth},drainage_class={self.drainage_class},elev={self.elev},extreme_event={self.extreme_event},fao_class={self.fao_class},fire={self.fire},flooding={self.flooding},geo_loc_name={self.geo_loc_name},growth_facil={self.growth_facil},latitude={self.latitude},link_climate_info={self.link_climate_info},link_class_info={self.link_class_info},local_class={self.local_class},local_class_meth={self.local_class_meth},longitude={self.longitude},neon_site_code={self.neon_site_code},neon_plot_id={self.neon_plot_id},other_growth_facil={self.other_growth_facil},previous_land_use={self.previous_land_use},previous_land_use_meth={self.previous_land_use_meth},profile_position={self.profile_position},season_precpt={self.season_precpt},season_temp={self.season_temp},slope_aspect={self.slope_aspect},slope_gradient={self.slope_gradient},tillage={self.tillage},)"
 
 
 
@@ -1197,17 +1176,63 @@ class Sample(Base):
     """
     __tablename__ = 'Sample'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     emsl_activity = Column(Text())
     lims_barcode = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"Sample(name={self.name},description={self.description},emsl_activity={self.emsl_activity},lims_barcode={self.lims_barcode},id={self.id},)"
+        return f"Sample(id={self.id},name={self.name},description={self.description},emsl_activity={self.emsl_activity},lims_barcode={self.lims_barcode},)"
+
+
+
+    
+
+
+class SampleStorage(Base):
+    """
+    A record of a sample being held in storage at a temperature. One sample can
+have many SampleStorage rows (e.g., received at 4 C, then moved to -80 C).
+
+This is NOT a SampleProcessing step and does not go through
+ProcessingSampleLink: storing, freezing, or thawing a sample does not change
+its identity, so no new sample ID is issued. Freezing or drying that changes
+the material (e.g., lyophilization, preparing a glycerol stock) is modelled
+as SampleProcessing instead, and the resulting ProcessedSample can then have
+its own SampleStorage rows.
+
+This records storage at EMSL. It is separate from the submission metadata
+on the sample itself (samp_store_temp, storage_condition, etc.), which
+records what the submitter reported and requested.
+
+Temperature and timing come from the HasTemperatureHold mixin, shared with
+incubation, culture growth, and reaction steps.
+    """
+    __tablename__ = 'SampleStorage'
+
+    id = Column(UUID(), primary_key=True, nullable=False )
+    source_sample = Column(UUID(), ForeignKey('Sample.id'), nullable=False )
+    storage_condition = Column(Enum('fresh', 'frozen', 'lyophilized', 'other', name='StorageConditionEnum'))
+    storage_condition_other = Column(Text())
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
+    
+    
+    # One-To-Many: OneToAnyMapping(source_class='SampleStorage', source_slot='substances_used', mapping_type=None, target_class='SampleProcessingSubstance', target_slot='SampleStorage_id', join_class=None, uses_join_table=None, multivalued=False)
+    substances_used = relationship( "SampleProcessingSubstance", foreign_keys="[SampleProcessingSubstance.SampleStorage_id]")
+    
+
+    
+
+    def __repr__(self):
+        return f"SampleStorage(id={self.id},source_sample={self.source_sample},storage_condition={self.storage_condition},storage_condition_other={self.storage_condition_other},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},)"
 
 
 
@@ -1220,6 +1245,7 @@ class SamplingActivity(Base):
     """
     __tablename__ = 'SamplingActivity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -1227,13 +1253,12 @@ class SamplingActivity(Base):
     collection_date = Column(Date())
     shipped_sample_size = Column(Text())
     sampled_at_site = Column(UUID(), ForeignKey('Site.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"SamplingActivity(name={self.name},description={self.description},project={self.project},emsl_activity={self.emsl_activity},collection_date={self.collection_date},shipped_sample_size={self.shipped_sample_size},sampled_at_site={self.sampled_at_site},id={self.id},)"
+        return f"SamplingActivity(id={self.id},name={self.name},description={self.description},project={self.project},emsl_activity={self.emsl_activity},collection_date={self.collection_date},shipped_sample_size={self.shipped_sample_size},sampled_at_site={self.sampled_at_site},)"
 
 
 
@@ -1246,17 +1271,17 @@ class SampleProcessingProtocol(Base):
     """
     __tablename__ = 'SampleProcessingProtocol'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     protocol_url = Column(Text())
     protocol_version = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"SampleProcessingProtocol(name={self.name},description={self.description},protocol_url={self.protocol_url},protocol_version={self.protocol_version},id={self.id},)"
+        return f"SampleProcessingProtocol(id={self.id},name={self.name},description={self.description},protocol_url={self.protocol_url},protocol_version={self.protocol_version},)"
 
 
 
@@ -1271,35 +1296,15 @@ A run may cover several starting samples (a PoolingProcess run) or produce sever
     """
     __tablename__ = 'SampleProcessingRun'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"SampleProcessingRun(name={self.name},description={self.description},id={self.id},)"
-
-
-
-    
-
-
-class SubstancesUsedLink(Base):
-    """
-    A link between a SampleProcessing activity and a PortionOfSubstance that was used in it.
-    """
-    __tablename__ = 'SubstancesUsedLink'
-
-    id = Column(UUID(), primary_key=True, nullable=False )
-    sample_processing_substance = Column(UUID(), ForeignKey('SampleProcessingSubstance.id'))
-    
-
-    
-
-    def __repr__(self):
-        return f"SubstancesUsedLink(id={self.id},sample_processing_substance={self.sample_processing_substance},)"
+        return f"SampleProcessingRun(id={self.id},name={self.name},description={self.description},)"
 
 
 
@@ -1308,22 +1313,27 @@ class SubstancesUsedLink(Base):
 
 class SampleProcessingSubstance(Base):
     """
-    A portion of a substance with specific characteristics, as used in a  SampleProcessing activity. Multiple substances may be used in a single  SampleProcessing activity, and the same substance may be used in multiple  SampleProcessing activities.
+    A portion of a substance with specific characteristics, as used in a  SampleProcessing activity. Each record describes one use: an activity owns its substances through its substances_used slot, and the volume and concentrations here belong to that use only.
     """
     __tablename__ = 'SampleProcessingSubstance'
 
-    volume_ml = Column(Float())
     id = Column(UUID(), primary_key=True, nullable=False )
-    known_as = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
+    volume_ml = Column(Float())
+    known_as = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'DTPA', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
     substance_role = Column(Enum('buffer', 'acid', 'base', 'ms_proteolytic_enzyme', 'solvent', 'surfactant', 'derivatizing_agent', 'solubilizing_agent', 'nutrient', 'normalizer', 'inducer', name='SubstanceRoleEnum'))
     source_concentration_mg_per_ml = Column(Float())
     final_concentration_mg_per_ml = Column(Float())
+    SampleStorage_id = Column(UUID(), ForeignKey('SampleStorage.id'))
+    ChemicalConversionProcess_id = Column(UUID(), ForeignKey('ChemicalConversionProcess.id'))
+    Dilution_id = Column(UUID(), ForeignKey('Dilution.id'))
+    Extraction_id = Column(UUID(), ForeignKey('Extraction.id'))
+    ResuspensionProcess_id = Column(UUID(), ForeignKey('ResuspensionProcess.id'))
     
 
     
 
     def __repr__(self):
-        return f"SampleProcessingSubstance(volume_ml={self.volume_ml},id={self.id},known_as={self.known_as},substance_role={self.substance_role},source_concentration_mg_per_ml={self.source_concentration_mg_per_ml},final_concentration_mg_per_ml={self.final_concentration_mg_per_ml},)"
+        return f"SampleProcessingSubstance(id={self.id},volume_ml={self.volume_ml},known_as={self.known_as},substance_role={self.substance_role},source_concentration_mg_per_ml={self.source_concentration_mg_per_ml},final_concentration_mg_per_ml={self.final_concentration_mg_per_ml},SampleStorage_id={self.SampleStorage_id},ChemicalConversionProcess_id={self.ChemicalConversionProcess_id},Dilution_id={self.Dilution_id},Extraction_id={self.Extraction_id},ResuspensionProcess_id={self.ResuspensionProcess_id},)"
 
 
 
@@ -1385,14 +1395,14 @@ class ProjectParticipant(Base):
     __tablename__ = 'ProjectParticipant'
 
     id = Column(UUID(), primary_key=True, nullable=False )
-    role = Column(Enum('Principal Investigator', 'Co-Investigator', 'Team Member', 'Integrated Research Platform Lead', 'Administrative Coordinator', 'Project Manager', 'Metadata POC', 'Science Lead', 'Science POC', name='NexusRoleEnum'), nullable=False )
     person = Column(UUID(), ForeignKey('PersonValue.id'), nullable=False )
+    role = Column(Enum('Principal Investigator', 'Co-Investigator', 'Team Member', 'Integrated Research Platform Lead', 'Administrative Coordinator', 'Project Manager', 'Metadata POC', 'Science Lead', 'Science POC', name='NexusRoleEnum'), nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"ProjectParticipant(id={self.id},role={self.role},person={self.person},)"
+        return f"ProjectParticipant(id={self.id},person={self.person},role={self.role},)"
 
 
 
@@ -1427,15 +1437,15 @@ class TimestampValue(Base):
     """
     __tablename__ = 'TimestampValue'
 
+    id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
     description = Column(Text())
-    id = Column(Text(), primary_key=True, nullable=False )
     has_raw_value = Column(Text())
     
 
     
 
     def __repr__(self):
-        return f"TimestampValue(description={self.description},id={self.id},has_raw_value={self.has_raw_value},)"
+        return f"TimestampValue(id={self.id},description={self.description},has_raw_value={self.has_raw_value},)"
 
 
 
@@ -1448,8 +1458,8 @@ class TextValue(Base):
     """
     __tablename__ = 'TextValue'
 
+    id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
     description = Column(Text())
-    id = Column(Text(), primary_key=True, nullable=False )
     language = Column(Text())
     has_raw_value = Column(Text())
     
@@ -1457,7 +1467,7 @@ class TextValue(Base):
     
 
     def __repr__(self):
-        return f"TextValue(description={self.description},id={self.id},language={self.language},has_raw_value={self.has_raw_value},)"
+        return f"TextValue(id={self.id},description={self.description},language={self.language},has_raw_value={self.has_raw_value},)"
 
 
 
@@ -1470,17 +1480,17 @@ class SoftwareControlledTermValue(Base):
     """
     __tablename__ = 'SoftwareControlledTermValue'
 
+    id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     version = Column(Text(), nullable=False )
-    id = Column(Text(), primary_key=True, nullable=False )
     has_raw_value = Column(Text())
     
 
     
 
     def __repr__(self):
-        return f"SoftwareControlledTermValue(name={self.name},description={self.description},version={self.version},id={self.id},has_raw_value={self.has_raw_value},)"
+        return f"SoftwareControlledTermValue(id={self.id},name={self.name},description={self.description},version={self.version},has_raw_value={self.has_raw_value},)"
 
 
 
@@ -1493,8 +1503,8 @@ class ControlledTermValue(Base):
     """
     __tablename__ = 'ControlledTermValue'
 
+    id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
     description = Column(Text())
-    id = Column(Text(), primary_key=True, nullable=False )
     has_raw_value = Column(Text())
     term = Column(Text())
     term_id = Column(Text())
@@ -1504,7 +1514,7 @@ class ControlledTermValue(Base):
     
 
     def __repr__(self):
-        return f"ControlledTermValue(description={self.description},id={self.id},has_raw_value={self.has_raw_value},term={self.term},term_id={self.term_id},controlled_term_provider={self.controlled_term_provider},)"
+        return f"ControlledTermValue(id={self.id},description={self.description},has_raw_value={self.has_raw_value},term={self.term},term_id={self.term_id},controlled_term_provider={self.controlled_term_provider},)"
 
 
 
@@ -1517,8 +1527,8 @@ class PersonValue(Base):
     """
     __tablename__ = 'PersonValue'
 
-    email = Column(Text())
     id = Column(UUID(), primary_key=True, nullable=False )
+    email = Column(Text())
     first_name = Column(Text(), nullable=False )
     last_name = Column(Text(), nullable=False )
     middle_initial = Column(Text())
@@ -1535,7 +1545,7 @@ class PersonValue(Base):
     
 
     def __repr__(self):
-        return f"PersonValue(email={self.email},id={self.id},first_name={self.first_name},last_name={self.last_name},middle_initial={self.middle_initial},orcid={self.orcid},profile_image_url={self.profile_image_url},websites={self.websites},)"
+        return f"PersonValue(id={self.id},email={self.email},first_name={self.first_name},last_name={self.last_name},middle_initial={self.middle_initial},orcid={self.orcid},profile_image_url={self.profile_image_url},websites={self.websites},)"
 
 
 
@@ -1544,12 +1554,15 @@ class PersonValue(Base):
 
 class QuantityValue(Base):
     """
-    A quantity value with numeric value and optional unit
+    A quantity value with numeric value and its own unit. Use only for slots
+whose unit can differ from record to record (e.g. provider-supplied
+values); lab data products with protocol-fixed units use range: double
+with unit.ucum_code instead. See docs/background/units.md.
     """
     __tablename__ = 'QuantityValue'
 
+    id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
     description = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     has_value_unit = Column(Text())
     has_unit = Column(Text())
     has_numeric_value = Column(Float())
@@ -1561,7 +1574,7 @@ class QuantityValue(Base):
     
 
     def __repr__(self):
-        return f"QuantityValue(description={self.description},id={self.id},has_value_unit={self.has_value_unit},has_unit={self.has_unit},has_numeric_value={self.has_numeric_value},has_minimum_numeric_value={self.has_minimum_numeric_value},has_maximum_numeric_value={self.has_maximum_numeric_value},has_raw_value={self.has_raw_value},)"
+        return f"QuantityValue(id={self.id},description={self.description},has_value_unit={self.has_value_unit},has_unit={self.has_unit},has_numeric_value={self.has_numeric_value},has_minimum_numeric_value={self.has_minimum_numeric_value},has_maximum_numeric_value={self.has_maximum_numeric_value},has_raw_value={self.has_raw_value},)"
 
 
 
@@ -1574,7 +1587,7 @@ class ConditioningValue(Base):
     """
     __tablename__ = 'ConditioningValue'
 
-    id = Column(Text(), primary_key=True, nullable=False )
+    id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
     source_material = Column(Text())
     instrument = Column(Text())
     gas = Column(Text())
@@ -1586,29 +1599,6 @@ class ConditioningValue(Base):
 
     def __repr__(self):
         return f"ConditioningValue(id={self.id},source_material={self.source_material},instrument={self.instrument},gas={self.gas},pressure={self.pressure},has_raw_value={self.has_raw_value},)"
-
-
-
-    
-
-
-class ZipDownload(Base):
-    """
-    A zip download record, capturing the details of a zip file download event.
-    """
-    __tablename__ = 'zipDownload'
-
-    id = Column(UUID(), primary_key=True, nullable=False )
-    time = Column(DateTime(), nullable=False )
-    user = Column(Text(), nullable=False )
-    files = Column(Integer(), nullable=False )
-    packages = Column(Text())
-    
-
-    
-
-    def __repr__(self):
-        return f"zipDownload(id={self.id},time={self.time},user={self.user},files={self.files},packages={self.packages},)"
 
 
 
@@ -1667,6 +1657,26 @@ below as the closest equivalent.
 
     def __repr__(self):
         return f"LinkageCache(id={self.id},ancestor_type={self.ancestor_type},descendant_type={self.descendant_type},hop_depth={self.hop_depth},path={self.path},computed_at={self.computed_at},ancestor_id={self.ancestor_id},descendant_id={self.descendant_id},)"
+
+
+
+    
+
+
+class Instrument_custodians(Base):
+    """
+    
+    """
+    __tablename__ = 'Instrument_custodians'
+
+    Instrument_id = Column(UUID(), ForeignKey('Instrument.id'), primary_key=True)
+    custodians_id = Column(UUID(), ForeignKey('Custodian.id'), primary_key=True)
+    
+
+    
+
+    def __repr__(self):
+        return f"Instrument_custodians(Instrument_id={self.Instrument_id},custodians_id={self.custodians_id},)"
 
 
 
@@ -2140,7 +2150,7 @@ class Extraction_extraction_target(Base):
     __tablename__ = 'Extraction_extraction_target'
 
     Extraction_id = Column(UUID(), ForeignKey('Extraction.id'), primary_key=True)
-    extraction_target = Column(Enum('dna', 'rna', 'protein', 'metabolite', 'lipid', 'natural_organic_matter', 'unknown', name='AnalyteCategoryEnum'), primary_key=True)
+    extraction_target = Column(Enum('dna', 'rna', 'protein', 'metabolite', 'lipid', 'natural_organic_matter', 'cmm', 'unknown', name='AnalyteCategoryEnum'), primary_key=True)
     
 
     
@@ -2241,7 +2251,8 @@ class ProcessedData(DataProduct):
 
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -2253,13 +2264,12 @@ class ProcessedData(DataProduct):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"ProcessedData(summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"ProcessedData(summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -2282,6 +2292,7 @@ class InstrumentData(DataProduct):
     compression_type = Column(Text())
     file_type = Column(Enum('FT_ICR_MS_Analysis_Results', 'GC_MS_Metabolomics_Results', 'Metaproteomics_Workflow_Statistics', 'Protein_Report', 'Peptide_Report', 'Unfiltered_Metaproteomics_Results', 'Read_Count_and_RPKM', 'QC_non_rRNA_R2', 'QC_non_rRNA_R1', 'Metagenome_Bins', 'CheckM_Statistics', 'GOTTCHA2_Krona_Plot', 'Kraken2_Krona_Plot', 'Centrifuge_Krona_Plot', 'Kraken2_Classification_Report', 'Kraken2_Taxonomic_Classification', 'Centrifuge_Classification_Report', 'Centrifuge_Taxonomic_Classification', 'Structural_Annotation_GFF', 'Functional_Annotation_GFF', 'Annotation_Amino_Acid_FASTA', 'Annotation_Enzyme_Commission', 'Annotation_KEGG_Orthology', 'Assembly_Coverage_BAM', 'Assembly_AGP', 'Assembly_Scaffolds', 'Assembly_Contigs', 'Assembly_Coverage_Stats', 'Filtered_Sequencing_Reads', 'QC_Statistics', 'TIGRFam_Annotation_GFF', 'Clusters_of_Orthologous_Groups_COG_Annotation_GFF', 'CATH_FunFams_Functional_Families_Annotation_GFF', 'SUPERFam_Annotation_GFF', 'SMART_Annotation_GFF', 'Pfam_Annotation_GFF', 'Direct_Infusion_FT_ICR_MS_Raw_Data', 'XAS_Raw_Sweep_File', 'XAS_LCF_Output', name='FileTypeEnum'))
     software_version = Column(Text())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text(), nullable=False )
     project = Column(Integer())
@@ -2293,13 +2304,12 @@ class InstrumentData(DataProduct):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"InstrumentData(file_curie={self.file_curie},alternative_identifiers={self.alternative_identifiers},compression_type={self.compression_type},file_type={self.file_type},software_version={self.software_version},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"InstrumentData(file_curie={self.file_curie},alternative_identifiers={self.alternative_identifiers},compression_type={self.compression_type},file_type={self.file_type},software_version={self.software_version},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -2320,6 +2330,7 @@ Carries metadata about the photo type and when it was taken.
 
     site_photo_type = Column(Enum('landscape', 'measure', name='SitePhotoCategoryEnum'))
     photo_taken_during = Column(UUID(), ForeignKey('SamplingActivity.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -2331,13 +2342,12 @@ Carries metadata about the photo type and when it was taken.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"SitePhoto(site_photo_type={self.site_photo_type},photo_taken_during={self.photo_taken_during},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"SitePhoto(site_photo_type={self.site_photo_type},photo_taken_during={self.photo_taken_during},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -2354,7 +2364,7 @@ class XRayDataGenerationActivity(DataGenerationActivity):
     Abstract base class for X-ray analytical methods including XRF (elemental),
 XRD (mineralogical), and XAS (absorption spectroscopy) analysis. Inherits
 acquisition_start_time, acquisition_end_time, instrument_used, protocol_url,
-analyte_id, and other core metadata from DataGenerationActivity.
+analyzed_sample, and other core metadata from DataGenerationActivity.
 
 Concrete subclasses define method-specific measurement parameters.
 Future X-ray methods (e.g., XCT) can extend this class.
@@ -2368,23 +2378,23 @@ Shared patterns:
     """
     __tablename__ = 'XRayDataGenerationActivity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"XRayDataGenerationActivity(sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"XRayDataGenerationActivity(id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -2423,10 +2433,10 @@ XAS data. One instance represents a single .lcf fit run.
     chi_square = Column(Float())
     reduced_chi_square = Column(Float())
     weights_sum = Column(Float())
-    parent_workflow_id = Column(UUID(), ForeignKey('DataProcessingActivity.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
+    parent_workflow = Column(UUID(), ForeignKey('DataProcessingActivity.id'))
     workflow_steps = Column(Text())
     description = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     started_at_time = Column(DateTime(), nullable=False )
     ended_at_time = Column(DateTime())
     software_url = Column(Text())
@@ -2438,11 +2448,15 @@ XAS data. One instance represents a single .lcf fit run.
     # ManyToMany
     uses_xas_raw_data = relationship( "XASInstrumentData", secondary="XASLCFDataProcessingActivity_uses_xas_raw_data")
     
+    
+    # One-To-Many: OneToAnyMapping(source_class='XASLCFDataProcessingActivity', source_slot='functional_annotations', mapping_type=None, target_class='FunctionalAnnotationCount', target_slot='XASLCFDataProcessingActivity_id', join_class=None, uses_join_table=None, multivalued=False)
+    functional_annotations = relationship( "FunctionalAnnotationCount", foreign_keys="[FunctionalAnnotationCount.XASLCFDataProcessingActivity_id]")
+    
 
     
 
     def __repr__(self):
-        return f"XASLCFDataProcessingActivity(xas_filename={self.xas_filename},lcf_type={self.lcf_type},run_label={self.run_label},fit_label={self.fit_label},analysis_code={self.analysis_code},sample_nor_file={self.sample_nor_file},fit_range_min={self.fit_range_min},fit_range_max={self.fit_range_max},fit_range_unit={self.fit_range_unit},n_data_points={self.n_data_points},n_variables={self.n_variables},n_standards={self.n_standards},weights_sum_to_1={self.weights_sum_to_1},weights_bounded={self.weights_bounded},e0_shift_used={self.e0_shift_used},noise_added={self.noise_added},r_factor={self.r_factor},chi_square={self.chi_square},reduced_chi_square={self.reduced_chi_square},weights_sum={self.weights_sum},parent_workflow_id={self.parent_workflow_id},workflow_steps={self.workflow_steps},description={self.description},id={self.id},started_at_time={self.started_at_time},ended_at_time={self.ended_at_time},software_url={self.software_url},software_version={self.software_version},software_poc={self.software_poc},execution_resource={self.execution_resource},)"
+        return f"XASLCFDataProcessingActivity(xas_filename={self.xas_filename},lcf_type={self.lcf_type},run_label={self.run_label},fit_label={self.fit_label},analysis_code={self.analysis_code},sample_nor_file={self.sample_nor_file},fit_range_min={self.fit_range_min},fit_range_max={self.fit_range_max},fit_range_unit={self.fit_range_unit},n_data_points={self.n_data_points},n_variables={self.n_variables},n_standards={self.n_standards},weights_sum_to_1={self.weights_sum_to_1},weights_bounded={self.weights_bounded},e0_shift_used={self.e0_shift_used},noise_added={self.noise_added},r_factor={self.r_factor},chi_square={self.chi_square},reduced_chi_square={self.reduced_chi_square},weights_sum={self.weights_sum},id={self.id},parent_workflow={self.parent_workflow},workflow_steps={self.workflow_steps},description={self.description},started_at_time={self.started_at_time},ended_at_time={self.ended_at_time},software_url={self.software_url},software_version={self.software_version},software_poc={self.software_poc},execution_resource={self.execution_resource},)"
 
 
 
@@ -2465,17 +2479,17 @@ Represents one measurement session for a sample using a RI detector.
     temperature_celsius = Column(Float())
     calibration_standard = Column(UUID(), ForeignKey('PurchasedMaterial.id'))
     uses_calibration = Column(UUID(), ForeignKey('CalibrationStandardRun.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     uses_chromatography_uid = Column(Integer(), ForeignKey('ChromatographyConfiguration.uid'))
     uses_chromatography = relationship("ChromatographyConfiguration", uselist=False, foreign_keys=[uses_chromatography_uid])
     
@@ -2483,7 +2497,7 @@ Represents one measurement session for a sample using a RI detector.
     
 
     def __repr__(self):
-        return f"RIDataGenerationActivity(wavelength_nm={self.wavelength_nm},temperature_celsius={self.temperature_celsius},calibration_standard={self.calibration_standard},uses_calibration={self.uses_calibration},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},uses_chromatography_uid={self.uses_chromatography_uid},)"
+        return f"RIDataGenerationActivity(wavelength_nm={self.wavelength_nm},temperature_celsius={self.temperature_celsius},calibration_standard={self.calibration_standard},uses_calibration={self.uses_calibration},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},uses_chromatography_uid={self.uses_chromatography_uid},)"
 
 
 
@@ -2509,17 +2523,17 @@ Represents one measurement session for a sample using UV spectroscopy.
     sampling_rate_hz = Column(Float())
     negative_absorbance_margin_au = Column(Float())
     uses_calibration = Column(UUID(), ForeignKey('CalibrationStandardRun.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     uses_chromatography_uid = Column(Integer(), ForeignKey('ChromatographyConfiguration.uid'))
     uses_chromatography = relationship("ChromatographyConfiguration", uselist=False, foreign_keys=[uses_chromatography_uid])
     
@@ -2527,7 +2541,7 @@ Represents one measurement session for a sample using UV spectroscopy.
     
 
     def __repr__(self):
-        return f"UVDataGenerationActivity(uv_detector_type={self.uv_detector_type},wavelength_nm_max={self.wavelength_nm_max},wavelength_nm_min={self.wavelength_nm_min},resolution_nm={self.resolution_nm},sampling_rate_hz={self.sampling_rate_hz},negative_absorbance_margin_au={self.negative_absorbance_margin_au},uses_calibration={self.uses_calibration},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},uses_chromatography_uid={self.uses_chromatography_uid},)"
+        return f"UVDataGenerationActivity(uv_detector_type={self.uv_detector_type},wavelength_nm_max={self.wavelength_nm_max},wavelength_nm_min={self.wavelength_nm_min},resolution_nm={self.resolution_nm},sampling_rate_hz={self.sampling_rate_hz},negative_absorbance_margin_au={self.negative_absorbance_margin_au},uses_calibration={self.uses_calibration},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},uses_chromatography_uid={self.uses_chromatography_uid},)"
 
 
 
@@ -2576,18 +2590,18 @@ class MassSpectrometryDataGenerationActivity(DataGenerationActivity):
     """
     __tablename__ = 'MassSpectrometryDataGenerationActivity'
 
-    analyte_category = Column(Enum('dna', 'rna', 'protein', 'metabolite', 'lipid', 'natural_organic_matter', 'unknown', name='AnalyteCategoryEnum'))
+    analyte_category = Column(Enum('dna', 'rna', 'protein', 'metabolite', 'lipid', 'natural_organic_matter', 'cmm', 'unknown', name='AnalyteCategoryEnum'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime(), nullable=False )
     acquisition_end_time = Column(DateTime(), nullable=False )
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     uses_ms_configuration_uid = Column(Integer(), ForeignKey('MassSpectrometryConfiguration.uid'), nullable=False )
     uses_ms_configuration = relationship("MassSpectrometryConfiguration", uselist=False, foreign_keys=[uses_ms_configuration_uid])
     uses_chromatography_uid = Column(Integer(), ForeignKey('ChromatographyConfiguration.uid'))
@@ -2597,7 +2611,7 @@ class MassSpectrometryDataGenerationActivity(DataGenerationActivity):
     
 
     def __repr__(self):
-        return f"MassSpectrometryDataGenerationActivity(analyte_category={self.analyte_category},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},uses_ms_configuration_uid={self.uses_ms_configuration_uid},uses_chromatography_uid={self.uses_chromatography_uid},)"
+        return f"MassSpectrometryDataGenerationActivity(analyte_category={self.analyte_category},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},uses_ms_configuration_uid={self.uses_ms_configuration_uid},uses_chromatography_uid={self.uses_chromatography_uid},)"
 
 
 
@@ -2617,7 +2631,7 @@ class MassSpectrometryConfiguration(Configuration):
 
     uid = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
     injection = Column(Text(), nullable=False )
-    ionization = Column(Enum('electrospray_ionization', 'matrix_assisted_laser_desorption_ionization', 'atmospheric_pressure_photo_ionization', 'atmospheric_pressure_chemical_ionization', 'electron_ionization', name='IonizationSourceEnum'), nullable=False )
+    ionization = Column(Enum('electrospray_ionization', 'matrix_assisted_laser_desorption_ionization', 'atmospheric_pressure_photo_ionization', 'atmospheric_pressure_chemical_ionization', 'electron_ionization', 'plasma_ionization', name='IonizationSourceEnum'), nullable=False )
     fragmentation = Column(Enum('HCD', 'CID', 'ETD', name='FragmentationEnum'))
     polarity = Column(Enum('positive', 'negative', name='PolarityEnum'), nullable=False )
     resolution = Column(Enum('high', 'low', name='MassSpecResolutionEnum'), nullable=False )
@@ -2696,10 +2710,10 @@ slots including used_software and version.
     uses_raw_ms_data = Column(UUID(), ForeignKey('MassSpectrometryInstrumentData.id'))
     lims_task_instance_id = Column(Integer())
     metaproteomics_analysis_category = Column(Enum('matched_metagenome', 'in_silico_metagenome', 'WITHDRAWN', name='MetaproteomicsAnalysisCategoryEnum'))
-    parent_workflow_id = Column(UUID(), ForeignKey('DataProcessingActivity.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
+    parent_workflow = Column(UUID(), ForeignKey('DataProcessingActivity.id'))
     workflow_steps = Column(Text())
     description = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     started_at_time = Column(DateTime(), nullable=False )
     ended_at_time = Column(DateTime())
     software_url = Column(Text())
@@ -2707,11 +2721,15 @@ slots including used_software and version.
     software_poc = Column(Text())
     execution_resource = Column(Enum('nersc_cori', 'nersc_perlmutter', 'emsl_rzr', 'emsl_tahoma', name='ExecutionResourceEnum'))
     
+    
+    # One-To-Many: OneToAnyMapping(source_class='MassSpectrometryDataProcessingActivity', source_slot='functional_annotations', mapping_type=None, target_class='FunctionalAnnotationCount', target_slot='MassSpectrometryDataProcessingActivity_id', join_class=None, uses_join_table=None, multivalued=False)
+    functional_annotations = relationship( "FunctionalAnnotationCount", foreign_keys="[FunctionalAnnotationCount.MassSpectrometryDataProcessingActivity_id]")
+    
 
     
 
     def __repr__(self):
-        return f"MassSpectrometryDataProcessingActivity(uses_calibration={self.uses_calibration},uses_raw_ms_data={self.uses_raw_ms_data},lims_task_instance_id={self.lims_task_instance_id},metaproteomics_analysis_category={self.metaproteomics_analysis_category},parent_workflow_id={self.parent_workflow_id},workflow_steps={self.workflow_steps},description={self.description},id={self.id},started_at_time={self.started_at_time},ended_at_time={self.ended_at_time},software_url={self.software_url},software_version={self.software_version},software_poc={self.software_poc},execution_resource={self.execution_resource},)"
+        return f"MassSpectrometryDataProcessingActivity(uses_calibration={self.uses_calibration},uses_raw_ms_data={self.uses_raw_ms_data},lims_task_instance_id={self.lims_task_instance_id},metaproteomics_analysis_category={self.metaproteomics_analysis_category},id={self.id},parent_workflow={self.parent_workflow},workflow_steps={self.workflow_steps},description={self.description},started_at_time={self.started_at_time},ended_at_time={self.ended_at_time},software_url={self.software_url},software_version={self.software_version},software_poc={self.software_poc},execution_resource={self.execution_resource},)"
 
 
 
@@ -2739,6 +2757,10 @@ Lifecycle:
     -> processingSampleLink(role=output_sample)
     -> processedSample(type='prepared_media'); media_ref points here
     -> CultureGrowth / AMP2PlateSetupActivity.media_ref
+
+Storage of the prepared media batch is recorded as SampleStorage rows on the
+prepared_media processedSample (storage_condition from StorageConditionEnum,
+temperature via temperature_celsius / temperature_category).
     """
     __tablename__ = 'MediaPreparation'
 
@@ -2750,12 +2772,11 @@ Lifecycle:
     sterilization_method = Column(Enum('autoclave', 'filter', 'uv', 'none', name='SterilizationMethodEnum'))
     ph_adjustment = Column(Boolean())
     ph_target = Column(Float())
-    storage_temperature = Column(Text())
     creation_date = Column(Date())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
     
     exposure_sensitivity_rel = relationship( "MediaPreparation_exposure_sensitivity" )
@@ -2771,7 +2792,7 @@ Lifecycle:
     
 
     def __repr__(self):
-        return f"MediaPreparation(media_type={self.media_type},volume_ml={self.volume_ml},media_recipe={self.media_recipe},media_formulation={self.media_formulation},commercial_media_catalog={self.commercial_media_catalog},sterilization_method={self.sterilization_method},ph_adjustment={self.ph_adjustment},ph_target={self.ph_target},storage_temperature={self.storage_temperature},creation_date={self.creation_date},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"MediaPreparation(media_type={self.media_type},volume_ml={self.volume_ml},media_recipe={self.media_recipe},media_formulation={self.media_formulation},commercial_media_catalog={self.commercial_media_catalog},sterilization_method={self.sterilization_method},ph_adjustment={self.ph_adjustment},ph_target={self.ph_target},creation_date={self.creation_date},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
 
 
 
@@ -2791,23 +2812,26 @@ PreCultureGrowth, ExperimentalCulture.
     """
     __tablename__ = 'CultureGrowth'
 
-    organism_ref = Column(UUID(), ForeignKey('organism.id'))
+    organism_ref = Column(UUID(), ForeignKey('Organism.id'))
     growth_medium = Column(Text())
-    incubation_time_hours = Column(Float())
     container_type = Column(Text())
-    temperature_celsius = Column(Float())
     agitation_speed_rpm = Column(Integer())
     oxygen_saturation_pct = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
     
 
     
 
     def __repr__(self):
-        return f"CultureGrowth(organism_ref={self.organism_ref},growth_medium={self.growth_medium},incubation_time_hours={self.incubation_time_hours},container_type={self.container_type},temperature_celsius={self.temperature_celsius},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"CultureGrowth(organism_ref={self.organism_ref},growth_medium={self.growth_medium},container_type={self.container_type},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},)"
 
 
 
@@ -2836,16 +2860,20 @@ v1 origin: plate-general.yaml PlateSetupActivity
     plate_type = Column(Text(), nullable=False )
     plate_barcode = Column(Text())
     setup_date = Column(DateTime(), nullable=False )
-    setup_operator_id = Column(UUID(), ForeignKey('PersonValue.id'))
+    setup_operator = Column(UUID(), ForeignKey('PersonValue.id'))
     setup_instrument = Column(Text())
     sealing_method = Column(Text())
-    temperature_celsius = Column(Float())
     agitation_speed_rpm = Column(Integer())
     oxygen_saturation_pct = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
     
     
     # One-To-Many: OneToAnyMapping(source_class='PlateSetupActivity', source_slot='well_metadata', mapping_type=None, target_class='WellMetadata', target_slot='PlateSetupActivity_id', join_class=None, uses_join_table=None, multivalued=False)
@@ -2855,7 +2883,7 @@ v1 origin: plate-general.yaml PlateSetupActivity
     
 
     def __repr__(self):
-        return f"PlateSetupActivity(plate_type={self.plate_type},plate_barcode={self.plate_barcode},setup_date={self.setup_date},setup_operator_id={self.setup_operator_id},setup_instrument={self.setup_instrument},sealing_method={self.sealing_method},temperature_celsius={self.temperature_celsius},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"PlateSetupActivity(plate_type={self.plate_type},plate_barcode={self.plate_barcode},setup_date={self.setup_date},setup_operator={self.setup_operator},setup_instrument={self.setup_instrument},sealing_method={self.sealing_method},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},)"
 
 
 
@@ -2875,23 +2903,23 @@ Adds timepoint_label for repeated-measurement series
     __tablename__ = 'PlateDataGenerationActivity'
 
     timepoint_label = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"PlateDataGenerationActivity(timepoint_label={self.timepoint_label},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"PlateDataGenerationActivity(timepoint_label={self.timepoint_label},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -2989,7 +3017,7 @@ are captured as structured WellReagentAddition entries in reagent_additions.
     __tablename__ = 'AMP2WellMetadata'
 
     id = Column(Integer(), primary_key=True, autoincrement=True , nullable=False )
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
     media_ref = Column(UUID(), ForeignKey('ProcessedSample.id'))
     media_volume_ul = Column(Float(), nullable=False )
     inoculum_volume_ul = Column(Float(), nullable=False )
@@ -3005,7 +3033,7 @@ are captured as structured WellReagentAddition entries in reagent_additions.
     
 
     def __repr__(self):
-        return f"AMP2WellMetadata(id={self.id},sample_id={self.sample_id},media_ref={self.media_ref},media_volume_ul={self.media_volume_ul},inoculum_volume_ul={self.inoculum_volume_ul},position={self.position},well_type={self.well_type},replicate_group={self.replicate_group},)"
+        return f"AMP2WellMetadata(id={self.id},source_sample={self.source_sample},media_ref={self.media_ref},media_volume_ul={self.media_volume_ul},inoculum_volume_ul={self.inoculum_volume_ul},position={self.position},well_type={self.well_type},replicate_group={self.replicate_group},)"
 
 
 
@@ -3059,17 +3087,17 @@ class NucleotideSequencing(DataGenerationActivity):
     __tablename__ = 'NucleotideSequencing'
 
     nucleotide_sequencing_category = Column(Enum('metagenome', 'metatranscriptome', 'amplicon_sequencing_assay', name='NucleotideSequencingEnum'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
     
     external_identifiers_rel = relationship( "NucleotideSequencing_external_identifiers" )
@@ -3080,7 +3108,7 @@ class NucleotideSequencing(DataGenerationActivity):
     
 
     def __repr__(self):
-        return f"NucleotideSequencing(nucleotide_sequencing_category={self.nucleotide_sequencing_category},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"NucleotideSequencing(nucleotide_sequencing_category={self.nucleotide_sequencing_category},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3095,17 +3123,17 @@ class NucleotideSequencing(DataGenerationActivity):
 class MetagenomicsDataProcessingActivity(DataProcessingActivity):
     """
     Concrete metagenomics workflow run. Inherits all DataProcessingActivity
-slots including parent_workflow_id (chain link) and workflow_steps
+slots including parent_workflow (chain link) and workflow_steps
 (key-value, schema TBD). Specific workflow step type is captured via the
 inherited type attribute (string); expected values: 
 'metagenomics_annotation', 'metagenomics_binning', 'metagenomics_phylogeny'.
     """
     __tablename__ = 'MetagenomicsDataProcessingActivity'
 
-    parent_workflow_id = Column(UUID(), ForeignKey('DataProcessingActivity.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
+    parent_workflow = Column(UUID(), ForeignKey('DataProcessingActivity.id'))
     workflow_steps = Column(Text())
     description = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     started_at_time = Column(DateTime(), nullable=False )
     ended_at_time = Column(DateTime())
     software_url = Column(Text())
@@ -3113,11 +3141,15 @@ inherited type attribute (string); expected values:
     software_poc = Column(Text())
     execution_resource = Column(Enum('nersc_cori', 'nersc_perlmutter', 'emsl_rzr', 'emsl_tahoma', name='ExecutionResourceEnum'))
     
+    
+    # One-To-Many: OneToAnyMapping(source_class='MetagenomicsDataProcessingActivity', source_slot='functional_annotations', mapping_type=None, target_class='FunctionalAnnotationCount', target_slot='MetagenomicsDataProcessingActivity_id', join_class=None, uses_join_table=None, multivalued=False)
+    functional_annotations = relationship( "FunctionalAnnotationCount", foreign_keys="[FunctionalAnnotationCount.MetagenomicsDataProcessingActivity_id]")
+    
 
     
 
     def __repr__(self):
-        return f"MetagenomicsDataProcessingActivity(parent_workflow_id={self.parent_workflow_id},workflow_steps={self.workflow_steps},description={self.description},id={self.id},started_at_time={self.started_at_time},ended_at_time={self.ended_at_time},software_url={self.software_url},software_version={self.software_version},software_poc={self.software_poc},execution_resource={self.execution_resource},)"
+        return f"MetagenomicsDataProcessingActivity(id={self.id},parent_workflow={self.parent_workflow},workflow_steps={self.workflow_steps},description={self.description},started_at_time={self.started_at_time},ended_at_time={self.ended_at_time},software_url={self.software_url},software_version={self.software_version},software_poc={self.software_poc},execution_resource={self.execution_resource},)"
 
 
 
@@ -3135,23 +3167,23 @@ class BulkDensityDataGenerationActivity(DataGenerationActivity):
     """
     __tablename__ = 'BulkDensityDataGenerationActivity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"BulkDensityDataGenerationActivity(sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"BulkDensityDataGenerationActivity(id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3169,23 +3201,23 @@ class ElementalAnalysisDataGenerationActivity(DataGenerationActivity):
     """
     __tablename__ = 'ElementalAnalysisDataGenerationActivity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"ElementalAnalysisDataGenerationActivity(sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"ElementalAnalysisDataGenerationActivity(id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3203,26 +3235,29 @@ class EnzymeActivityDataGenerationActivity(DataGenerationActivity):
     """
     __tablename__ = 'EnzymeActivityDataGenerationActivity'
 
-    incubation_temp_c = Column(Float())
-    incubation_time = Column(Text())
     wavelength = Column(Float())
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"EnzymeActivityDataGenerationActivity(incubation_temp_c={self.incubation_temp_c},incubation_time={self.incubation_time},wavelength={self.wavelength},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"EnzymeActivityDataGenerationActivity(wavelength={self.wavelength},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3240,23 +3275,23 @@ class GravimetricWaterContentDataGenerationActivity(DataGenerationActivity):
     """
     __tablename__ = 'GravimetricWaterContentDataGenerationActivity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"GravimetricWaterContentDataGenerationActivity(sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"GravimetricWaterContentDataGenerationActivity(id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3275,23 +3310,23 @@ class HydraulicPropertiesDataGenerationActivity(DataGenerationActivity):
     __tablename__ = 'HydraulicPropertiesDataGenerationActivity'
 
     fitting_model = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"HydraulicPropertiesDataGenerationActivity(fitting_model={self.fitting_model},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"HydraulicPropertiesDataGenerationActivity(fitting_model={self.fitting_model},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3311,23 +3346,23 @@ class KuoDataGenerationActivity(DataGenerationActivity):
 
     detection_limit = Column(Text(), nullable=False )
     wavelength = Column(Text())
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"KuoDataGenerationActivity(detection_limit={self.detection_limit},wavelength={self.wavelength},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"KuoDataGenerationActivity(detection_limit={self.detection_limit},wavelength={self.wavelength},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3351,23 +3386,23 @@ class MicrobialBiomassDataGenerationActivity(DataGenerationActivity):
     sample_volume = Column(Text(), nullable=False )
     number_of_injections = Column(Float(), nullable=False )
     check_standard_spacing = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"MicrobialBiomassDataGenerationActivity(detector={self.detector},mode={self.mode},injection_volume={self.injection_volume},sample_volume={self.sample_volume},number_of_injections={self.number_of_injections},check_standard_spacing={self.check_standard_spacing},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"MicrobialBiomassDataGenerationActivity(detector={self.detector},mode={self.mode},injection_volume={self.injection_volume},sample_volume={self.sample_volume},number_of_injections={self.number_of_injections},check_standard_spacing={self.check_standard_spacing},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3386,23 +3421,23 @@ class PH_DataGenerationActivity(DataGenerationActivity):
     __tablename__ = 'PH_DataGenerationActivity'
 
     calibration = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"PH_DataGenerationActivity(calibration={self.calibration},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"PH_DataGenerationActivity(calibration={self.calibration},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3421,23 +3456,23 @@ Captures CO2-C efflux measured per gram of soil.
     """
     __tablename__ = 'RespirationDataGenerationActivity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"RespirationDataGenerationActivity(sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"RespirationDataGenerationActivity(id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3462,23 +3497,23 @@ class TOC_TN_DataGenerationActivity(DataGenerationActivity):
     sample_volume = Column(Text(), nullable=False )
     number_of_injections = Column(Float(), nullable=False )
     check_standard_spacing = Column(Text())
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"TOC_TN_DataGenerationActivity(column={self.column},mode={self.mode},detector={self.detector},injection_volume={self.injection_volume},sample_volume={self.sample_volume},number_of_injections={self.number_of_injections},check_standard_spacing={self.check_standard_spacing},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"TOC_TN_DataGenerationActivity(column={self.column},mode={self.mode},detector={self.detector},injection_volume={self.injection_volume},sample_volume={self.sample_volume},number_of_injections={self.number_of_injections},check_standard_spacing={self.check_standard_spacing},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3496,23 +3531,23 @@ class TextureDataGenerationActivity(DataGenerationActivity):
     """
     __tablename__ = 'TextureDataGenerationActivity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"TextureDataGenerationActivity(sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"TextureDataGenerationActivity(id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -3537,23 +3572,255 @@ class XCTDataGenerationActivity(DataGenerationActivity):
     frames_recording_per_projection = Column(Float(), nullable=False )
     exposure_time_per_frame = Column(Text(), nullable=False )
     image_voxel_size_is = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
+    
+
+    
+
+    def __repr__(self):
+        return f"XCTDataGenerationActivity(x_ray_power={self.x_ray_power},cu_filter={self.cu_filter},total_projections_collected={self.total_projections_collected},rotation={self.rotation},frames_recording_per_projection={self.frames_recording_per_projection},exposure_time_per_frame={self.exposure_time_per_frame},image_voxel_size_is={self.image_voxel_size_is},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class DataProductRevision(Revision):
+    """
+    A revision of a generic data product (DataProduct).
+    """
+    __tablename__ = 'DataProductRevision'
+
+    revises = Column(UUID(), ForeignKey('ProcessedData.id'), nullable=False )
+    version_number = Column(Integer(), nullable=False )
+    is_current = Column(Boolean(), nullable=False )
+    revision_date = Column(DateTime(), nullable=False )
+    schema_version = Column(Text(), nullable=False )
     id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"XCTDataGenerationActivity(x_ray_power={self.x_ray_power},cu_filter={self.cu_filter},total_projections_collected={self.total_projections_collected},rotation={self.rotation},frames_recording_per_projection={self.frames_recording_per_projection},exposure_time_per_frame={self.exposure_time_per_frame},image_voxel_size_is={self.image_voxel_size_is},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"DataProductRevision(revises={self.revises},version_number={self.version_number},is_current={self.is_current},revision_date={self.revision_date},schema_version={self.schema_version},id={self.id},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class DataProcessingActivityRevision(Revision):
+    """
+    A revision of a data processing activity (DataProcessingActivity).
+    """
+    __tablename__ = 'DataProcessingActivityRevision'
+
+    revises = Column(UUID(), ForeignKey('ProcessedData.id'), nullable=False )
+    version_number = Column(Integer(), nullable=False )
+    is_current = Column(Boolean(), nullable=False )
+    revision_date = Column(DateTime(), nullable=False )
+    schema_version = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
+    
+
+    
+
+    def __repr__(self):
+        return f"DataProcessingActivityRevision(revises={self.revises},version_number={self.version_number},is_current={self.is_current},revision_date={self.revision_date},schema_version={self.schema_version},id={self.id},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class InstrumentDataRevision(Revision):
+    """
+    A revision of an instrument (Instrument).
+    """
+    __tablename__ = 'InstrumentDataRevision'
+
+    revises = Column(UUID(), ForeignKey('ProcessedData.id'), nullable=False )
+    version_number = Column(Integer(), nullable=False )
+    is_current = Column(Boolean(), nullable=False )
+    revision_date = Column(DateTime(), nullable=False )
+    schema_version = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
+    
+
+    
+
+    def __repr__(self):
+        return f"InstrumentDataRevision(revises={self.revises},version_number={self.version_number},is_current={self.is_current},revision_date={self.revision_date},schema_version={self.schema_version},id={self.id},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class DataGenerationActivityRevision(Revision):
+    """
+    A revision of a data generation activity (DataGenerationActivity).
+    """
+    __tablename__ = 'DataGenerationActivityRevision'
+
+    revises = Column(UUID(), ForeignKey('ProcessedData.id'), nullable=False )
+    version_number = Column(Integer(), nullable=False )
+    is_current = Column(Boolean(), nullable=False )
+    revision_date = Column(DateTime(), nullable=False )
+    schema_version = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
+    
+
+    
+
+    def __repr__(self):
+        return f"DataGenerationActivityRevision(revises={self.revises},version_number={self.version_number},is_current={self.is_current},revision_date={self.revision_date},schema_version={self.schema_version},id={self.id},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class ProcessedSampleRevision(Revision):
+    """
+    A revision of a processed sample (ProcessedSample).
+    """
+    __tablename__ = 'ProcessedSampleRevision'
+
+    revises = Column(UUID(), ForeignKey('ProcessedData.id'), nullable=False )
+    version_number = Column(Integer(), nullable=False )
+    is_current = Column(Boolean(), nullable=False )
+    revision_date = Column(DateTime(), nullable=False )
+    schema_version = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
+    
+
+    
+
+    def __repr__(self):
+        return f"ProcessedSampleRevision(revises={self.revises},version_number={self.version_number},is_current={self.is_current},revision_date={self.revision_date},schema_version={self.schema_version},id={self.id},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class SampleProcessingActivityRevision(Revision):
+    """
+    A revision of a sample processing activity (SampleProcessingActivity).
+    """
+    __tablename__ = 'SampleProcessingActivityRevision'
+
+    revises = Column(UUID(), ForeignKey('ProcessedData.id'), nullable=False )
+    version_number = Column(Integer(), nullable=False )
+    is_current = Column(Boolean(), nullable=False )
+    revision_date = Column(DateTime(), nullable=False )
+    schema_version = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
+    
+
+    
+
+    def __repr__(self):
+        return f"SampleProcessingActivityRevision(revises={self.revises},version_number={self.version_number},is_current={self.is_current},revision_date={self.revision_date},schema_version={self.schema_version},id={self.id},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class SampleRevision(Revision):
+    """
+    A revision of a sample (Sample).
+    """
+    __tablename__ = 'SampleRevision'
+
+    revises = Column(UUID(), ForeignKey('ProcessedData.id'), nullable=False )
+    version_number = Column(Integer(), nullable=False )
+    is_current = Column(Boolean(), nullable=False )
+    revision_date = Column(DateTime(), nullable=False )
+    schema_version = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
+    
+
+    
+
+    def __repr__(self):
+        return f"SampleRevision(revises={self.revises},version_number={self.version_number},is_current={self.is_current},revision_date={self.revision_date},schema_version={self.schema_version},id={self.id},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class SamplingActivityRevision(Revision):
+    """
+    A revision of a sampling activity (SamplingActivity).
+    """
+    __tablename__ = 'SamplingActivityRevision'
+
+    revises = Column(UUID(), ForeignKey('ProcessedData.id'), nullable=False )
+    version_number = Column(Integer(), nullable=False )
+    is_current = Column(Boolean(), nullable=False )
+    revision_date = Column(DateTime(), nullable=False )
+    schema_version = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
+    
+
+    
+
+    def __repr__(self):
+        return f"SamplingActivityRevision(revises={self.revises},version_number={self.version_number},is_current={self.is_current},revision_date={self.revision_date},schema_version={self.schema_version},id={self.id},)"
 
 
 
@@ -3744,7 +4011,7 @@ Workflow integration:
     """
     __tablename__ = 'AMP2UserSample'
 
-    organism_ref = Column(UUID(), ForeignKey('organism.id'), nullable=False )
+    organism_ref = Column(UUID(), ForeignKey('Organism.id'), nullable=False )
     collection_date = Column(Date())
     growth_facil = Column(Enum('field', 'commercially_purchased', 'experimental_garden', 'field_incubation', 'greenhouse', 'growth_chamber', 'lab_incubation', 'open_top_chamber', 'other', name='GrowthFacilityEnum'))
     isol_growth_condt = Column(Text())
@@ -3786,7 +4053,7 @@ class CommerciallyPurchasedSample(Sample):
 
     analysis_type = Column(Text(), nullable=False )
     cas = Column(Text())
-    compound_name = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'), nullable=False )
+    compound_name = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'DTPA', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'), nullable=False )
     experimental_factor = Column(Text())
     experimental_factor_other = Column(Text())
     item_number = Column(Text())
@@ -3931,7 +4198,7 @@ and carries only sample-instance-specific slots.
     """
     __tablename__ = 'EngineeredStrainSample'
 
-    organism_ref = Column(UUID(), ForeignKey('organism.id'))
+    organism_ref = Column(UUID(), ForeignKey('Organism.id'))
     cbi = Column(Text(), nullable=False )
     storage_condition = Column(Text(), nullable=False )
     storage_temperature = Column(Text())
@@ -4250,7 +4517,7 @@ class OtherUndescribedSample(Sample):
     chem_oxygen_dem = Column(Text())
     chloride = Column(Text())
     chlorophyll = Column(Text())
-    compound_name = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
+    compound_name = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'DTPA', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
     conduc = Column(Text())
     density = Column(Text())
     depth = Column(Text())
@@ -4925,7 +5192,7 @@ class SynthesizedMaterialSample(Sample):
 
     analysis_type = Column(Text(), nullable=False )
     cas = Column(Text())
-    compound_name = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
+    compound_name = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'DTPA', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
     experimental_factor = Column(Text())
     experimental_factor_other = Column(Text())
     genetic_mod = Column(Text())
@@ -5243,7 +5510,6 @@ ProcessingSampleLink only.
     """
     __tablename__ = 'ProcessedSample'
 
-    storage_location = Column(Text())
     label_text = Column(Text())
     concentration_ug_per_uL = Column(Float())
     total_amount_ug = Column(Float())
@@ -5260,7 +5526,7 @@ ProcessingSampleLink only.
     
 
     def __repr__(self):
-        return f"ProcessedSample(storage_location={self.storage_location},label_text={self.label_text},concentration_ug_per_uL={self.concentration_ug_per_uL},total_amount_ug={self.total_amount_ug},volume_ul={self.volume_ul},sampled_portion={self.sampled_portion},replicate={self.replicate},id={self.id},name={self.name},description={self.description},emsl_activity={self.emsl_activity},lims_barcode={self.lims_barcode},)"
+        return f"ProcessedSample(label_text={self.label_text},concentration_ug_per_uL={self.concentration_ug_per_uL},total_amount_ug={self.total_amount_ug},volume_ul={self.volume_ul},sampled_portion={self.sampled_portion},replicate={self.replicate},id={self.id},name={self.name},description={self.description},emsl_activity={self.emsl_activity},lims_barcode={self.lims_barcode},)"
 
 
 
@@ -5841,16 +6107,16 @@ This is not an escape hatch from the chained representation -- it is a chain of 
     """
     __tablename__ = 'StandardSampleProcessing'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"StandardSampleProcessing(name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"StandardSampleProcessing(id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
 
 
 
@@ -5868,23 +6134,66 @@ class ChemicalConversionProcess(SampleProcessing):
     """
     __tablename__ = 'ChemicalConversionProcess'
 
-    duration_min = Column(Float())
-    temperature_celsius = Column(Float())
-    substances_used = Column(UUID(), ForeignKey('SubstancesUsedLink.id'))
-    chemical_conversion_category = Column(Enum('addition', 'substitution', 'acid_base', 'reduction_oxidation', 'combustion', 'decomposition', 'protease_cleavage', name='ChemicalConversionCategoryEnum'))
-    digestion_method = Column(Enum('urea', 's_trap', 'fasp', 'other', name='DigestionMethodEnum'))
+    chemical_conversion_category = Column(Enum('addition', 'substitution', 'acid_base', 'reduction_oxidation', 'combustion', 'decomposition', 'protease_cleavage', 'microwave_digestion', name='ChemicalConversionCategoryEnum'))
+    protein_digestion_method = Column(Enum('urea', 's_trap', 'fasp', 'other', name='ProteinDigestionMethodEnum'))
     enrichment_type = Column(Enum('phosphopeptide', 'acetyl_peptide', 'ubiquitin_peptide', 'other', name='EnrichmentTypeEnum'))
     labeling_method = Column(Enum('tmt', 'itraq', 'label_free', 'other', name='LabelingMethodEnum'))
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
+    
+    
+    # One-To-Many: OneToAnyMapping(source_class='ChemicalConversionProcess', source_slot='substances_used', mapping_type=None, target_class='SampleProcessingSubstance', target_slot='ChemicalConversionProcess_id', join_class=None, uses_join_table=None, multivalued=False)
+    substances_used = relationship( "SampleProcessingSubstance", foreign_keys="[SampleProcessingSubstance.ChemicalConversionProcess_id]")
     
 
     
 
     def __repr__(self):
-        return f"ChemicalConversionProcess(duration_min={self.duration_min},temperature_celsius={self.temperature_celsius},substances_used={self.substances_used},chemical_conversion_category={self.chemical_conversion_category},digestion_method={self.digestion_method},enrichment_type={self.enrichment_type},labeling_method={self.labeling_method},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"ChemicalConversionProcess(chemical_conversion_category={self.chemical_conversion_category},protein_digestion_method={self.protein_digestion_method},enrichment_type={self.enrichment_type},labeling_method={self.labeling_method},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class Dilution(SampleProcessing):
+    """
+    A process that reduces the concentration of a target analyte in a sample by adding a diluent (e.g., water, buffer, etc.). All slots may be populated; generally either starting/final concentration or dilution factor is provided.
+    """
+    __tablename__ = 'Dilution'
+
+    dilution_analyte = Column(Text(), nullable=False )
+    target_concentration_ug_per_ul = Column(Float())
+    starting_concentration_mg_per_ml = Column(Float())
+    final_concentration_mg_per_ml = Column(Float())
+    dilution_factor = Column(Float())
+    informed_by_result = Column(UUID(), ForeignKey('DataProduct.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
+    name = Column(Text(), nullable=False )
+    description = Column(Text())
+    in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
+    
+    
+    # One-To-Many: OneToAnyMapping(source_class='Dilution', source_slot='substances_used', mapping_type=None, target_class='SampleProcessingSubstance', target_slot='Dilution_id', join_class=None, uses_join_table=None, multivalued=False)
+    substances_used = relationship( "SampleProcessingSubstance", foreign_keys="[SampleProcessingSubstance.Dilution_id]")
+    
+
+    
+
+    def __repr__(self):
+        return f"Dilution(dilution_analyte={self.dilution_analyte},target_concentration_ug_per_ul={self.target_concentration_ug_per_ul},starting_concentration_mg_per_ml={self.starting_concentration_mg_per_ml},final_concentration_mg_per_ml={self.final_concentration_mg_per_ml},dilution_factor={self.dilution_factor},informed_by_result={self.informed_by_result},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
 
 
 
@@ -5902,13 +6211,16 @@ class Extraction(SampleProcessing):
     """
     __tablename__ = 'Extraction'
 
-    substances_used = Column(UUID(), ForeignKey('SubstancesUsedLink.id'))
     starting_mass_mg = Column(Float())
-    extraction_method = Column(Enum('mplex', 'bead_beating', 'tca_acetone_precipitation', 'cell_lysis_s_trap', 'other', name='ExtractionMethodEnum'))
+    extraction_method = Column(Enum('mplex', 'bead_beating', 'tca_acetone_precipitation', 'cell_lysis_s_trap', 'other', 'monet_weom', 'monet_heom', name='ExtractionMethodEnum'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
+    
+    
+    # One-To-Many: OneToAnyMapping(source_class='Extraction', source_slot='substances_used', mapping_type=None, target_class='SampleProcessingSubstance', target_slot='Extraction_id', join_class=None, uses_join_table=None, multivalued=False)
+    substances_used = relationship( "SampleProcessingSubstance", foreign_keys="[SampleProcessingSubstance.Extraction_id]")
     
     
     extraction_target_rel = relationship( "Extraction_extraction_target" )
@@ -5919,7 +6231,7 @@ class Extraction(SampleProcessing):
     
 
     def __repr__(self):
-        return f"Extraction(substances_used={self.substances_used},starting_mass_mg={self.starting_mass_mg},extraction_method={self.extraction_method},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"Extraction(starting_mass_mg={self.starting_mass_mg},extraction_method={self.extraction_method},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
 
 
 
@@ -5944,16 +6256,16 @@ class FiltrationProcess(SampleProcessing):
     is_pressurized = Column(Boolean())
     separation_method = Column(Text())
     volume_ml = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"FiltrationProcess(container_size_ml={self.container_size_ml},container_type={self.container_type},filter_material={self.filter_material},filter_pore_size_um={self.filter_pore_size_um},is_pressurized={self.is_pressurized},separation_method={self.separation_method},volume_ml={self.volume_ml},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"FiltrationProcess(container_size_ml={self.container_size_ml},container_type={self.container_type},filter_material={self.filter_material},filter_pore_size_um={self.filter_pore_size_um},is_pressurized={self.is_pressurized},separation_method={self.separation_method},volume_ml={self.volume_ml},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
 
 
 
@@ -5973,10 +6285,10 @@ class FractionationProcess(SampleProcessing):
     __tablename__ = 'FractionationProcess'
 
     lims_protocol_instance_id = Column(Integer())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     uses_chromatography_uid = Column(Integer(), ForeignKey('ChromatographyConfiguration.uid'))
     uses_chromatography = relationship("ChromatographyConfiguration", uselist=False, foreign_keys=[uses_chromatography_uid])
     
@@ -5984,7 +6296,7 @@ class FractionationProcess(SampleProcessing):
     
 
     def __repr__(self):
-        return f"FractionationProcess(lims_protocol_instance_id={self.lims_protocol_instance_id},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},uses_chromatography_uid={self.uses_chromatography_uid},)"
+        return f"FractionationProcess(lims_protocol_instance_id={self.lims_protocol_instance_id},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},uses_chromatography_uid={self.uses_chromatography_uid},)"
 
 
 
@@ -6005,16 +6317,16 @@ class NormalizationProcess(SampleProcessing):
     normalization_method = Column(Enum('equal_mass', 'equal_volume', 'spike_in_standard', 'other', name='NormalizationMethodEnum'))
     target_mass_mg = Column(Float())
     target_vol_ul = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"NormalizationProcess(normalization_method={self.normalization_method},target_mass_mg={self.target_mass_mg},target_vol_ul={self.target_vol_ul},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"NormalizationProcess(normalization_method={self.normalization_method},target_mass_mg={self.target_mass_mg},target_vol_ul={self.target_vol_ul},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
 
 
 
@@ -6034,16 +6346,16 @@ class PoolingProcess(SampleProcessing):
 
     final_mass_mg = Column(Float())
     final_vol_ml = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"PoolingProcess(final_mass_mg={self.final_mass_mg},final_vol_ml={self.final_vol_ml},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"PoolingProcess(final_mass_mg={self.final_mass_mg},final_vol_ml={self.final_vol_ml},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
 
 
 
@@ -6064,16 +6376,16 @@ class ProteinQuantification(SampleProcessing):
     lims_protocol_instance_id = Column(Integer())
     final_concentration_mg_per_ml = Column(Float())
     protein_assay_type = Column(Enum('coomassie', 'bca', 'other', name='ProteinAssayTypeEnum'), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"ProteinQuantification(lims_protocol_instance_id={self.lims_protocol_instance_id},final_concentration_mg_per_ml={self.final_concentration_mg_per_ml},protein_assay_type={self.protein_assay_type},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"ProteinQuantification(lims_protocol_instance_id={self.lims_protocol_instance_id},final_concentration_mg_per_ml={self.final_concentration_mg_per_ml},protein_assay_type={self.protein_assay_type},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
 
 
 
@@ -6093,17 +6405,20 @@ class ResuspensionProcess(SampleProcessing):
 
     lims_protocol_instance_id = Column(Integer())
     final_vol_ml = Column(Float())
-    substances_used = Column(UUID(), ForeignKey('SubstancesUsedLink.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
+    
+    
+    # One-To-Many: OneToAnyMapping(source_class='ResuspensionProcess', source_slot='substances_used', mapping_type=None, target_class='SampleProcessingSubstance', target_slot='ResuspensionProcess_id', join_class=None, uses_join_table=None, multivalued=False)
+    substances_used = relationship( "SampleProcessingSubstance", foreign_keys="[SampleProcessingSubstance.ResuspensionProcess_id]")
     
 
     
 
     def __repr__(self):
-        return f"ResuspensionProcess(lims_protocol_instance_id={self.lims_protocol_instance_id},final_vol_ml={self.final_vol_ml},substances_used={self.substances_used},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"ResuspensionProcess(lims_protocol_instance_id={self.lims_protocol_instance_id},final_vol_ml={self.final_vol_ml},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
 
 
 
@@ -6122,10 +6437,10 @@ class SolidPhaseExtractionProcess(SampleProcessing):
     __tablename__ = 'SolidPhaseExtractionProcess'
 
     lims_protocol_instance_id = Column(Integer())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     uses_chromatography_uid = Column(Integer(), ForeignKey('ChromatographyConfiguration.uid'))
     uses_chromatography = relationship("ChromatographyConfiguration", uselist=False, foreign_keys=[uses_chromatography_uid])
     
@@ -6133,7 +6448,7 @@ class SolidPhaseExtractionProcess(SampleProcessing):
     
 
     def __repr__(self):
-        return f"SolidPhaseExtractionProcess(lims_protocol_instance_id={self.lims_protocol_instance_id},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},uses_chromatography_uid={self.uses_chromatography_uid},)"
+        return f"SolidPhaseExtractionProcess(lims_protocol_instance_id={self.lims_protocol_instance_id},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},uses_chromatography_uid={self.uses_chromatography_uid},)"
 
 
 
@@ -6153,16 +6468,16 @@ class SubsamplingProcess(SampleProcessing):
 
     final_mass_mg = Column(Float())
     final_vol_ml = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"SubsamplingProcess(final_mass_mg={self.final_mass_mg},final_vol_ml={self.final_vol_ml},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"SubsamplingProcess(final_mass_mg={self.final_mass_mg},final_vol_ml={self.final_vol_ml},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},)"
 
 
 
@@ -6202,23 +6517,23 @@ Required enum additions to enums.yaml:
     """
     __tablename__ = 'XRFDataGenerationActivity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"XRFDataGenerationActivity(sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"XRFDataGenerationActivity(id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -6261,23 +6576,23 @@ Required enum additions to enums.yaml:
     """
     __tablename__ = 'XRDDataGenerationActivity'
 
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"XRDDataGenerationActivity(sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"XRDDataGenerationActivity(id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -6339,23 +6654,23 @@ fits those sweeps to produce an XASLCFProduct.
     fy_element = Column(Text())
     fy_transition = Column(Text())
     user_comment = Column(Text())
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"XASDataGenerationActivity(facility={self.facility},beamline={self.beamline},ring_energy_gev={self.ring_energy_gev},ring_current_ma={self.ring_current_ma},insertion_device={self.insertion_device},element={self.element},edge={self.edge},reference_material={self.reference_material},xas_sample_type={self.xas_sample_type},sample_format={self.sample_format},sample_holder={self.sample_holder},sample_temperature_k={self.sample_temperature_k},sample_orientation_deg={self.sample_orientation_deg},sample_detector_distance_mm={self.sample_detector_distance_mm},sample_doi={self.sample_doi},crystal={self.crystal},crystal_cut={self.crystal_cut},crystal_detune_pct={self.crystal_detune_pct},mono_angle_deg={self.mono_angle_deg},mono_2nd_xtal_mm={self.mono_2nd_xtal_mm},mono_energy_motor_ev={self.mono_energy_motor_ev},mono_energy_encoder_ev={self.mono_energy_encoder_ev},mirror_angle_mrad={self.mirror_angle_mrad},m0_coating={self.m0_coating},m0_cutoff_kev={self.m0_cutoff_kev},m1_coating={self.m1_coating},inhutch_mirror_coating={self.inhutch_mirror_coating},inhutch_mirror_cutoff_kev={self.inhutch_mirror_cutoff_kev},slit_size_h_um={self.slit_size_h_um},slit_size_v_um={self.slit_size_v_um},slit_center_h={self.slit_center_h},slit_center_v={self.slit_center_v},beam_attenuation_um={self.beam_attenuation_um},beam_attenuation_material={self.beam_attenuation_material},fy_electronics={self.fy_electronics},fy_channel_num={self.fy_channel_num},fy_element={self.fy_element},fy_transition={self.fy_transition},user_comment={self.user_comment},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"XASDataGenerationActivity(facility={self.facility},beamline={self.beamline},ring_energy_gev={self.ring_energy_gev},ring_current_ma={self.ring_current_ma},insertion_device={self.insertion_device},element={self.element},edge={self.edge},reference_material={self.reference_material},xas_sample_type={self.xas_sample_type},sample_format={self.sample_format},sample_holder={self.sample_holder},sample_temperature_k={self.sample_temperature_k},sample_orientation_deg={self.sample_orientation_deg},sample_detector_distance_mm={self.sample_detector_distance_mm},sample_doi={self.sample_doi},crystal={self.crystal},crystal_cut={self.crystal_cut},crystal_detune_pct={self.crystal_detune_pct},mono_angle_deg={self.mono_angle_deg},mono_2nd_xtal_mm={self.mono_2nd_xtal_mm},mono_energy_motor_ev={self.mono_energy_motor_ev},mono_energy_encoder_ev={self.mono_energy_encoder_ev},mirror_angle_mrad={self.mirror_angle_mrad},m0_coating={self.m0_coating},m0_cutoff_kev={self.m0_cutoff_kev},m1_coating={self.m1_coating},inhutch_mirror_coating={self.inhutch_mirror_coating},inhutch_mirror_cutoff_kev={self.inhutch_mirror_cutoff_kev},slit_size_h_um={self.slit_size_h_um},slit_size_v_um={self.slit_size_v_um},slit_center_h={self.slit_center_h},slit_center_v={self.slit_center_v},beam_attenuation_um={self.beam_attenuation_um},beam_attenuation_material={self.beam_attenuation_material},fy_electronics={self.fy_electronics},fy_channel_num={self.fy_channel_num},fy_element={self.fy_element},fy_transition={self.fy_transition},user_comment={self.user_comment},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -6381,6 +6696,7 @@ class MassSpectrometryInstrumentData(InstrumentData):
     compression_type = Column(Text())
     file_type = Column(Enum('FT_ICR_MS_Analysis_Results', 'GC_MS_Metabolomics_Results', 'Metaproteomics_Workflow_Statistics', 'Protein_Report', 'Peptide_Report', 'Unfiltered_Metaproteomics_Results', 'Read_Count_and_RPKM', 'QC_non_rRNA_R2', 'QC_non_rRNA_R1', 'Metagenome_Bins', 'CheckM_Statistics', 'GOTTCHA2_Krona_Plot', 'Kraken2_Krona_Plot', 'Centrifuge_Krona_Plot', 'Kraken2_Classification_Report', 'Kraken2_Taxonomic_Classification', 'Centrifuge_Classification_Report', 'Centrifuge_Taxonomic_Classification', 'Structural_Annotation_GFF', 'Functional_Annotation_GFF', 'Annotation_Amino_Acid_FASTA', 'Annotation_Enzyme_Commission', 'Annotation_KEGG_Orthology', 'Assembly_Coverage_BAM', 'Assembly_AGP', 'Assembly_Scaffolds', 'Assembly_Contigs', 'Assembly_Coverage_Stats', 'Filtered_Sequencing_Reads', 'QC_Statistics', 'TIGRFam_Annotation_GFF', 'Clusters_of_Orthologous_Groups_COG_Annotation_GFF', 'CATH_FunFams_Functional_Families_Annotation_GFF', 'SUPERFam_Annotation_GFF', 'SMART_Annotation_GFF', 'Pfam_Annotation_GFF', 'Direct_Infusion_FT_ICR_MS_Raw_Data', 'XAS_Raw_Sweep_File', 'XAS_LCF_Output', name='FileTypeEnum'))
     software_version = Column(Text())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text(), nullable=False )
     project = Column(Integer())
@@ -6392,13 +6708,12 @@ class MassSpectrometryInstrumentData(InstrumentData):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"MassSpectrometryInstrumentData(produced_by_ms_run={self.produced_by_ms_run},ms_raw_file_type={self.ms_raw_file_type},collection_mode={self.collection_mode},file_curie={self.file_curie},alternative_identifiers={self.alternative_identifiers},compression_type={self.compression_type},file_type={self.file_type},software_version={self.software_version},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"MassSpectrometryInstrumentData(produced_by_ms_run={self.produced_by_ms_run},ms_raw_file_type={self.ms_raw_file_type},collection_mode={self.collection_mode},file_curie={self.file_curie},alternative_identifiers={self.alternative_identifiers},compression_type={self.compression_type},file_type={self.file_type},software_version={self.software_version},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -6420,7 +6735,8 @@ Inherits S3/file slots from dataProduct (via processedData is_a chain).
     results_from_ms_processing = Column(UUID(), ForeignKey('MassSpectrometryDataProcessingActivity.id'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -6432,13 +6748,12 @@ Inherits S3/file slots from dataProduct (via processedData is_a chain).
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"MassSpectrometryDataProduct(results_from_ms_processing={self.results_from_ms_processing},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"MassSpectrometryDataProduct(results_from_ms_processing={self.results_from_ms_processing},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -6464,23 +6779,26 @@ Refs:   Media (growth medium), Strain (target organism)
     inspection_method = Column(Text())
     target_strain = Column(Text())
     contaminant_strains = Column(Text())
-    organism_ref = Column(UUID(), ForeignKey('organism.id'))
+    organism_ref = Column(UUID(), ForeignKey('Organism.id'))
     growth_medium = Column(Text())
-    incubation_time_hours = Column(Float())
     container_type = Column(Text())
-    temperature_celsius = Column(Float())
     agitation_speed_rpm = Column(Integer())
     oxygen_saturation_pct = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
     
 
     
 
     def __repr__(self):
-        return f"StrainPurity(inspection_method={self.inspection_method},target_strain={self.target_strain},contaminant_strains={self.contaminant_strains},organism_ref={self.organism_ref},growth_medium={self.growth_medium},incubation_time_hours={self.incubation_time_hours},container_type={self.container_type},temperature_celsius={self.temperature_celsius},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"StrainPurity(inspection_method={self.inspection_method},target_strain={self.target_strain},contaminant_strains={self.contaminant_strains},organism_ref={self.organism_ref},growth_medium={self.growth_medium},container_type={self.container_type},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},)"
 
 
 
@@ -6499,27 +6817,33 @@ class StockCulturePreparation(CultureGrowth):
 Input:  sample(s) via processingSampleLink (role: input_sample)
 Output: processedSample(type='stock_culture') via processingSampleLink
 Refs:   Media (growth medium), Strain
+
+Long-term storage of the stock (e.g., -80 C in glycerol) is recorded as a
+SampleStorage row on the stock_culture processedSample, not on this activity.
     """
     __tablename__ = 'StockCulturePreparation'
 
     preparation_date = Column(Date())
-    organism_ref = Column(UUID(), ForeignKey('organism.id'))
+    organism_ref = Column(UUID(), ForeignKey('Organism.id'))
     growth_medium = Column(Text())
-    incubation_time_hours = Column(Float())
     container_type = Column(Text())
-    temperature_celsius = Column(Float())
     agitation_speed_rpm = Column(Integer())
     oxygen_saturation_pct = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
     
 
     
 
     def __repr__(self):
-        return f"StockCulturePreparation(preparation_date={self.preparation_date},organism_ref={self.organism_ref},growth_medium={self.growth_medium},incubation_time_hours={self.incubation_time_hours},container_type={self.container_type},temperature_celsius={self.temperature_celsius},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"StockCulturePreparation(preparation_date={self.preparation_date},organism_ref={self.organism_ref},growth_medium={self.growth_medium},container_type={self.container_type},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},)"
 
 
 
@@ -6542,23 +6866,26 @@ Refs:   Media (growth medium), Strain
     """
     __tablename__ = 'PreCultureGrowth'
 
-    organism_ref = Column(UUID(), ForeignKey('organism.id'))
+    organism_ref = Column(UUID(), ForeignKey('Organism.id'))
     growth_medium = Column(Text())
-    incubation_time_hours = Column(Float())
     container_type = Column(Text())
-    temperature_celsius = Column(Float())
     agitation_speed_rpm = Column(Integer())
     oxygen_saturation_pct = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
     
 
     
 
     def __repr__(self):
-        return f"PreCultureGrowth(organism_ref={self.organism_ref},growth_medium={self.growth_medium},incubation_time_hours={self.incubation_time_hours},container_type={self.container_type},temperature_celsius={self.temperature_celsius},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"PreCultureGrowth(organism_ref={self.organism_ref},growth_medium={self.growth_medium},container_type={self.container_type},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},)"
 
 
 
@@ -6582,24 +6909,26 @@ Refs:   Media (growth medium), Strain
     __tablename__ = 'ExperimentalCulture'
 
     treatment_type = Column(Text())
-    growth_time = Column(Text())
-    organism_ref = Column(UUID(), ForeignKey('organism.id'))
+    organism_ref = Column(UUID(), ForeignKey('Organism.id'))
     growth_medium = Column(Text())
-    incubation_time_hours = Column(Float())
     container_type = Column(Text())
-    temperature_celsius = Column(Float())
     agitation_speed_rpm = Column(Integer())
     oxygen_saturation_pct = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
     
 
     
 
     def __repr__(self):
-        return f"ExperimentalCulture(treatment_type={self.treatment_type},growth_time={self.growth_time},organism_ref={self.organism_ref},growth_medium={self.growth_medium},incubation_time_hours={self.incubation_time_hours},container_type={self.container_type},temperature_celsius={self.temperature_celsius},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"ExperimentalCulture(treatment_type={self.treatment_type},organism_ref={self.organism_ref},growth_medium={self.growth_medium},container_type={self.container_type},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},)"
 
 
 
@@ -6634,16 +6963,20 @@ v2 change: media_ref directly on class (no UsesMedia mixin);
     plate_type = Column(Text(), nullable=False )
     plate_barcode = Column(Text())
     setup_date = Column(DateTime(), nullable=False )
-    setup_operator_id = Column(UUID(), ForeignKey('PersonValue.id'))
+    setup_operator = Column(UUID(), ForeignKey('PersonValue.id'))
     setup_instrument = Column(Text())
     sealing_method = Column(Text())
-    temperature_celsius = Column(Float())
     agitation_speed_rpm = Column(Integer())
     oxygen_saturation_pct = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
     
     
     # One-To-Many: OneToAnyMapping(source_class='AMP2PlateSetupActivity', source_slot='well_metadata', mapping_type=None, target_class='WellMetadata', target_slot='AMP2PlateSetupActivity_id', join_class=None, uses_join_table=None, multivalued=False)
@@ -6653,7 +6986,7 @@ v2 change: media_ref directly on class (no UsesMedia mixin);
     
 
     def __repr__(self):
-        return f"AMP2PlateSetupActivity(media_ref={self.media_ref},cycle_id={self.cycle_id},plate_type={self.plate_type},plate_barcode={self.plate_barcode},setup_date={self.setup_date},setup_operator_id={self.setup_operator_id},setup_instrument={self.setup_instrument},sealing_method={self.sealing_method},temperature_celsius={self.temperature_celsius},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"AMP2PlateSetupActivity(media_ref={self.media_ref},cycle_id={self.cycle_id},plate_type={self.plate_type},plate_barcode={self.plate_barcode},setup_date={self.setup_date},setup_operator={self.setup_operator},setup_instrument={self.setup_instrument},sealing_method={self.sealing_method},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},)"
 
 
 
@@ -6681,16 +7014,20 @@ v1 origin: plate-general.yaml EcoplatePlateSetupActivity
     plate_type = Column(Text(), nullable=False )
     plate_barcode = Column(Text())
     setup_date = Column(DateTime(), nullable=False )
-    setup_operator_id = Column(UUID(), ForeignKey('PersonValue.id'))
+    setup_operator = Column(UUID(), ForeignKey('PersonValue.id'))
     setup_instrument = Column(Text())
     sealing_method = Column(Text())
-    temperature_celsius = Column(Float())
     agitation_speed_rpm = Column(Integer())
     oxygen_saturation_pct = Column(Float())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     in_protocol = Column(UUID(), ForeignKey('SampleProcessingProtocol.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
+    temperature_celsius = Column(Float())
+    temperature_category = Column(Enum('room_temperature', 'refrigerated', 'frozen_minus20', 'frozen_minus80', 'liquid_nitrogen', 'other', name='TemperatureCategoryEnum'))
+    duration_hours = Column(Float())
+    hold_start_time = Column(DateTime())
+    hold_end_time = Column(DateTime())
     
     
     # One-To-Many: OneToAnyMapping(source_class='EcoplatePlateSetupActivity', source_slot='well_metadata', mapping_type=None, target_class='WellMetadata', target_slot='EcoplatePlateSetupActivity_id', join_class=None, uses_join_table=None, multivalued=False)
@@ -6700,7 +7037,7 @@ v1 origin: plate-general.yaml EcoplatePlateSetupActivity
     
 
     def __repr__(self):
-        return f"EcoplatePlateSetupActivity(plate_type={self.plate_type},plate_barcode={self.plate_barcode},setup_date={self.setup_date},setup_operator_id={self.setup_operator_id},setup_instrument={self.setup_instrument},sealing_method={self.sealing_method},temperature_celsius={self.temperature_celsius},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},name={self.name},description={self.description},in_protocol={self.in_protocol},id={self.id},)"
+        return f"EcoplatePlateSetupActivity(plate_type={self.plate_type},plate_barcode={self.plate_barcode},setup_date={self.setup_date},setup_operator={self.setup_operator},setup_instrument={self.setup_instrument},sealing_method={self.sealing_method},agitation_speed_rpm={self.agitation_speed_rpm},oxygen_saturation_pct={self.oxygen_saturation_pct},id={self.id},name={self.name},description={self.description},in_protocol={self.in_protocol},temperature_celsius={self.temperature_celsius},temperature_category={self.temperature_category},duration_hours={self.duration_hours},hold_start_time={self.hold_start_time},hold_end_time={self.hold_end_time},)"
 
 
 
@@ -6715,9 +7052,9 @@ v1 origin: plate-general.yaml EcoplatePlateSetupActivity
 class AMP2DataGenerationActivity(PlateDataGenerationActivity):
     """
     AMP2 plate measurement (OD, fluorescence, flow cytometry).
-analyte_id -> processedSample(type='amp2_96well_plate')
+analyzed_sample -> processedSample(type='amp2_96well_plate')
 
-Chained via DataProcessingActivity.parent_workflow_id to track
+Chained via DataProcessingActivity.parent_workflow to track
 multi-timepoint series on the same plate.
 
 v1 origin: plate-general.yaml AMP2DataGenerationActivity
@@ -6727,23 +7064,23 @@ v1 origin: plate-general.yaml AMP2DataGenerationActivity
     measurement_type = Column(Text())
     wavelength_nm = Column(Integer(), nullable=False )
     timepoint_label = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"AMP2DataGenerationActivity(measurement_type={self.measurement_type},wavelength_nm={self.wavelength_nm},timepoint_label={self.timepoint_label},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"AMP2DataGenerationActivity(measurement_type={self.measurement_type},wavelength_nm={self.wavelength_nm},timepoint_label={self.timepoint_label},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -6758,7 +7095,7 @@ v1 origin: plate-general.yaml AMP2DataGenerationActivity
 class EcoplateDataGenerationActivity(PlateDataGenerationActivity):
     """
     Ecoplate absorbance measurement at a single timepoint.
-analyte_id -> processedSample(type='ecoplate_plate')
+analyzed_sample -> processedSample(type='ecoplate_plate')
 wavelength_nm typically 590 for Biolog EcoPlates.
 
 v1 origin: plate-general.yaml EcoplateDataGenerationActivity
@@ -6767,23 +7104,23 @@ v1 origin: plate-general.yaml EcoplateDataGenerationActivity
 
     wavelength_nm = Column(Integer(), nullable=False )
     timepoint_label = Column(Text(), nullable=False )
+    id = Column(UUID(), primary_key=True, nullable=False )
     sequence_order = Column(Integer())
     name = Column(Text(), nullable=False )
     description = Column(Text())
-    analyte_id = Column(UUID(), ForeignKey('ProcessedSample.id'))
+    analyzed_sample = Column(UUID(), ForeignKey('ProcessedSample.id'))
     protocol_url = Column(Text())
     protocol_version = Column(Text())
     acquisition_start_time = Column(DateTime())
     acquisition_end_time = Column(DateTime())
     instrument_used = Column(UUID(), ForeignKey('Instrument.id'))
     instrument_operator = Column(UUID(), ForeignKey('PersonValue.id'))
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"EcoplateDataGenerationActivity(wavelength_nm={self.wavelength_nm},timepoint_label={self.timepoint_label},sequence_order={self.sequence_order},name={self.name},description={self.description},analyte_id={self.analyte_id},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},id={self.id},)"
+        return f"EcoplateDataGenerationActivity(wavelength_nm={self.wavelength_nm},timepoint_label={self.timepoint_label},id={self.id},sequence_order={self.sequence_order},name={self.name},description={self.description},analyzed_sample={self.analyzed_sample},protocol_url={self.protocol_url},protocol_version={self.protocol_version},acquisition_start_time={self.acquisition_start_time},acquisition_end_time={self.acquisition_end_time},instrument_used={self.instrument_used},instrument_operator={self.instrument_operator},)"
 
 
 
@@ -6807,6 +7144,7 @@ class NucleotideSequencingInstrumentData(InstrumentData):
     compression_type = Column(Text())
     file_type = Column(Enum('FT_ICR_MS_Analysis_Results', 'GC_MS_Metabolomics_Results', 'Metaproteomics_Workflow_Statistics', 'Protein_Report', 'Peptide_Report', 'Unfiltered_Metaproteomics_Results', 'Read_Count_and_RPKM', 'QC_non_rRNA_R2', 'QC_non_rRNA_R1', 'Metagenome_Bins', 'CheckM_Statistics', 'GOTTCHA2_Krona_Plot', 'Kraken2_Krona_Plot', 'Centrifuge_Krona_Plot', 'Kraken2_Classification_Report', 'Kraken2_Taxonomic_Classification', 'Centrifuge_Classification_Report', 'Centrifuge_Taxonomic_Classification', 'Structural_Annotation_GFF', 'Functional_Annotation_GFF', 'Annotation_Amino_Acid_FASTA', 'Annotation_Enzyme_Commission', 'Annotation_KEGG_Orthology', 'Assembly_Coverage_BAM', 'Assembly_AGP', 'Assembly_Scaffolds', 'Assembly_Contigs', 'Assembly_Coverage_Stats', 'Filtered_Sequencing_Reads', 'QC_Statistics', 'TIGRFam_Annotation_GFF', 'Clusters_of_Orthologous_Groups_COG_Annotation_GFF', 'CATH_FunFams_Functional_Families_Annotation_GFF', 'SUPERFam_Annotation_GFF', 'SMART_Annotation_GFF', 'Pfam_Annotation_GFF', 'Direct_Infusion_FT_ICR_MS_Raw_Data', 'XAS_Raw_Sweep_File', 'XAS_LCF_Output', name='FileTypeEnum'))
     software_version = Column(Text())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text(), nullable=False )
     project = Column(Integer())
@@ -6818,13 +7156,12 @@ class NucleotideSequencingInstrumentData(InstrumentData):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"NucleotideSequencingInstrumentData(produced_by_sequencing_activity={self.produced_by_sequencing_activity},file_curie={self.file_curie},alternative_identifiers={self.alternative_identifiers},compression_type={self.compression_type},file_type={self.file_type},software_version={self.software_version},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"NucleotideSequencingInstrumentData(produced_by_sequencing_activity={self.produced_by_sequencing_activity},file_curie={self.file_curie},alternative_identifiers={self.alternative_identifiers},compression_type={self.compression_type},file_type={self.file_type},software_version={self.software_version},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -6846,12 +7183,12 @@ and add only their type-specific slots.
     __tablename__ = 'MetagenomicsProduct'
 
     mg_workflow_step = Column(Enum('ReadQcAnalysis', 'MetagenomeAssembly', 'ReadBasedTaxonomyAnalysis', 'MetagenomeAnnotation', 'MagsAnalysis', 'FunctionalAnnotation', 'GenePhylogeny', name='MetagenomicsSteps'))
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
-    provider_name = Column(Text(), ForeignKey('ControlledTermValue.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
     raw_fasta_url = Column(Text())
     additional_information = Column(Text())
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -6863,13 +7200,14 @@ and add only their type-specific slots.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
+    provider_name_id = Column(Integer(), ForeignKey('ControlledTermValue.id'))
+    provider_name = relationship("ControlledTermValue", uselist=False, foreign_keys=[provider_name_id])
     
 
     
 
     def __repr__(self):
-        return f"MetagenomicsProduct(mg_workflow_step={self.mg_workflow_step},sample_id={self.sample_id},provider_name={self.provider_name},raw_fasta_url={self.raw_fasta_url},additional_information={self.additional_information},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"MetagenomicsProduct(mg_workflow_step={self.mg_workflow_step},source_sample={self.source_sample},raw_fasta_url={self.raw_fasta_url},additional_information={self.additional_information},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},provider_name_id={self.provider_name_id},)"
 
 
 
@@ -6888,11 +7226,12 @@ class BulkDensityProduct(ProcessedData):
     __tablename__ = 'BulkDensityProduct'
 
     measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
-    bulk_density_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    bulk_density = Column(Float())
+    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -6904,13 +7243,220 @@ class BulkDensityProduct(ProcessedData):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"BulkDensityProduct(measure_type={self.measure_type},bulk_density_id={self.bulk_density_id},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"BulkDensityProduct(measure_type={self.measure_type},bulk_density={self.bulk_density},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class CMM_ICPMS_DigestionProduct(ProcessedData):
+    """
+    ICP-MS results from a sample digestion targeting critical minerals and materials.
+    """
+    __tablename__ = 'CMM_ICPMS_DigestionProduct'
+
+    measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
+    results_from_ms_processing = Column(UUID(), ForeignKey('MassSpectrometryDataProcessingActivity.id'))
+    Al_ug_per_g = Column(Float())
+    Ba_ug_per_g = Column(Float())
+    Ca_ug_per_g = Column(Float())
+    Ce_ug_per_g = Column(Float())
+    Co_ug_per_g = Column(Float())
+    Cr_ug_per_g = Column(Float())
+    Cu_ug_per_g = Column(Float())
+    Dy_ug_per_g = Column(Float())
+    Er_ug_per_g = Column(Float())
+    Eu_ug_per_g = Column(Float())
+    Fe_ug_per_g = Column(Float())
+    Gd_ug_per_g = Column(Float())
+    Ho_ug_per_g = Column(Float())
+    K_ug_per_g = Column(Float())
+    La_ug_per_g = Column(Float())
+    Li_ug_per_g = Column(Float())
+    Lu_ug_per_g = Column(Float())
+    Mg_ug_per_g = Column(Float())
+    Mn_ug_per_g = Column(Float())
+    Mo_ug_per_g = Column(Float())
+    Nd_ug_per_g = Column(Float())
+    Ni_ug_per_g = Column(Float())
+    Pr_ug_per_g = Column(Float())
+    Sc_ug_per_g = Column(Float())
+    Si_ug_per_g = Column(Float())
+    Sm_ug_per_g = Column(Float())
+    Sr_ug_per_g = Column(Float())
+    Tb_ug_per_g = Column(Float())
+    Tm_ug_per_g = Column(Float())
+    Y_ug_per_g = Column(Float())
+    Yb_ug_per_g = Column(Float())
+    Zn_ug_per_g = Column(Float())
+    flag_Al = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ba = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ca = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ce = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Co = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Cr = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Cu = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Dy = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Er = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Eu = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Fe = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Gd = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ho = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_K = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_La = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Li = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Lu = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Mg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Mn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Mo = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Nd = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ni = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Pr = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Sc = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Si = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Sm = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Sr = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Tb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Tm = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Y = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Yb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Zn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    summary_metrics = Column(Text())
+    lims_barcode = Column(Text())
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
+    name = Column(Text(), nullable=False )
+    description = Column(Text())
+    project = Column(Integer())
+    sampling_set = Column(Integer())
+    core_section = Column(Enum('TOP', 'BTM', 'MID', name='CoreSectionEnum'))
+    sample_name = Column(Text())
+    s3_base_url = Column(Text())
+    s3_bucket = Column(Text())
+    s3_key = Column(Text(), nullable=False )
+    filesize = Column(Integer())
+    md5checksum = Column(Text())
+    
+
+    
+
+    def __repr__(self):
+        return f"CMM_ICPMS_DigestionProduct(measure_type={self.measure_type},results_from_ms_processing={self.results_from_ms_processing},Al_ug_per_g={self.Al_ug_per_g},Ba_ug_per_g={self.Ba_ug_per_g},Ca_ug_per_g={self.Ca_ug_per_g},Ce_ug_per_g={self.Ce_ug_per_g},Co_ug_per_g={self.Co_ug_per_g},Cr_ug_per_g={self.Cr_ug_per_g},Cu_ug_per_g={self.Cu_ug_per_g},Dy_ug_per_g={self.Dy_ug_per_g},Er_ug_per_g={self.Er_ug_per_g},Eu_ug_per_g={self.Eu_ug_per_g},Fe_ug_per_g={self.Fe_ug_per_g},Gd_ug_per_g={self.Gd_ug_per_g},Ho_ug_per_g={self.Ho_ug_per_g},K_ug_per_g={self.K_ug_per_g},La_ug_per_g={self.La_ug_per_g},Li_ug_per_g={self.Li_ug_per_g},Lu_ug_per_g={self.Lu_ug_per_g},Mg_ug_per_g={self.Mg_ug_per_g},Mn_ug_per_g={self.Mn_ug_per_g},Mo_ug_per_g={self.Mo_ug_per_g},Nd_ug_per_g={self.Nd_ug_per_g},Ni_ug_per_g={self.Ni_ug_per_g},Pr_ug_per_g={self.Pr_ug_per_g},Sc_ug_per_g={self.Sc_ug_per_g},Si_ug_per_g={self.Si_ug_per_g},Sm_ug_per_g={self.Sm_ug_per_g},Sr_ug_per_g={self.Sr_ug_per_g},Tb_ug_per_g={self.Tb_ug_per_g},Tm_ug_per_g={self.Tm_ug_per_g},Y_ug_per_g={self.Y_ug_per_g},Yb_ug_per_g={self.Yb_ug_per_g},Zn_ug_per_g={self.Zn_ug_per_g},flag_Al={self.flag_Al},flag_Ba={self.flag_Ba},flag_Ca={self.flag_Ca},flag_Ce={self.flag_Ce},flag_Co={self.flag_Co},flag_Cr={self.flag_Cr},flag_Cu={self.flag_Cu},flag_Dy={self.flag_Dy},flag_Er={self.flag_Er},flag_Eu={self.flag_Eu},flag_Fe={self.flag_Fe},flag_Gd={self.flag_Gd},flag_Ho={self.flag_Ho},flag_K={self.flag_K},flag_La={self.flag_La},flag_Li={self.flag_Li},flag_Lu={self.flag_Lu},flag_Mg={self.flag_Mg},flag_Mn={self.flag_Mn},flag_Mo={self.flag_Mo},flag_Nd={self.flag_Nd},flag_Ni={self.flag_Ni},flag_Pr={self.flag_Pr},flag_Sc={self.flag_Sc},flag_Si={self.flag_Si},flag_Sm={self.flag_Sm},flag_Sr={self.flag_Sr},flag_Tb={self.flag_Tb},flag_Tm={self.flag_Tm},flag_Y={self.flag_Y},flag_Yb={self.flag_Yb},flag_Zn={self.flag_Zn},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class CMM_ICPMS_ExtractionProduct(ProcessedData):
+    """
+    ICP-MS results from a sample extraction targeting critical minerals and materials.
+    """
+    __tablename__ = 'CMM_ICPMS_ExtractionProduct'
+
+    measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
+    results_from_ms_processing = Column(UUID(), ForeignKey('MassSpectrometryDataProcessingActivity.id'))
+    Al_ug_per_g = Column(Float())
+    Ba_ug_per_g = Column(Float())
+    Ca_ug_per_g = Column(Float())
+    Ce_ug_per_g = Column(Float())
+    Co_ug_per_g = Column(Float())
+    Cr_ug_per_g = Column(Float())
+    Cu_ug_per_g = Column(Float())
+    Dy_ug_per_g = Column(Float())
+    Er_ug_per_g = Column(Float())
+    Eu_ug_per_g = Column(Float())
+    Fe_ug_per_g = Column(Float())
+    Gd_ug_per_g = Column(Float())
+    Ho_ug_per_g = Column(Float())
+    K_ug_per_g = Column(Float())
+    La_ug_per_g = Column(Float())
+    Li_ug_per_g = Column(Float())
+    Lu_ug_per_g = Column(Float())
+    Mg_ug_per_g = Column(Float())
+    Mn_ug_per_g = Column(Float())
+    Mo_ug_per_g = Column(Float())
+    Nd_ug_per_g = Column(Float())
+    Ni_ug_per_g = Column(Float())
+    Pr_ug_per_g = Column(Float())
+    Sc_ug_per_g = Column(Float())
+    Si_ug_per_g = Column(Float())
+    Sm_ug_per_g = Column(Float())
+    Sr_ug_per_g = Column(Float())
+    Tb_ug_per_g = Column(Float())
+    Tm_ug_per_g = Column(Float())
+    Y_ug_per_g = Column(Float())
+    Yb_ug_per_g = Column(Float())
+    Zn_ug_per_g = Column(Float())
+    flag_Al = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ba = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ca = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ce = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Co = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Cr = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Cu = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Dy = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Er = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Eu = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Fe = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Gd = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ho = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_K = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_La = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Li = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Lu = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Mg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Mn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Mo = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Nd = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ni = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Pr = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Sc = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Si = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Sm = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Sr = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Tb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Tm = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Y = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Yb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Zn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    summary_metrics = Column(Text())
+    lims_barcode = Column(Text())
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
+    name = Column(Text(), nullable=False )
+    description = Column(Text())
+    project = Column(Integer())
+    sampling_set = Column(Integer())
+    core_section = Column(Enum('TOP', 'BTM', 'MID', name='CoreSectionEnum'))
+    sample_name = Column(Text())
+    s3_base_url = Column(Text())
+    s3_bucket = Column(Text())
+    s3_key = Column(Text(), nullable=False )
+    filesize = Column(Integer())
+    md5checksum = Column(Text())
+    
+
+    
+
+    def __repr__(self):
+        return f"CMM_ICPMS_ExtractionProduct(measure_type={self.measure_type},results_from_ms_processing={self.results_from_ms_processing},Al_ug_per_g={self.Al_ug_per_g},Ba_ug_per_g={self.Ba_ug_per_g},Ca_ug_per_g={self.Ca_ug_per_g},Ce_ug_per_g={self.Ce_ug_per_g},Co_ug_per_g={self.Co_ug_per_g},Cr_ug_per_g={self.Cr_ug_per_g},Cu_ug_per_g={self.Cu_ug_per_g},Dy_ug_per_g={self.Dy_ug_per_g},Er_ug_per_g={self.Er_ug_per_g},Eu_ug_per_g={self.Eu_ug_per_g},Fe_ug_per_g={self.Fe_ug_per_g},Gd_ug_per_g={self.Gd_ug_per_g},Ho_ug_per_g={self.Ho_ug_per_g},K_ug_per_g={self.K_ug_per_g},La_ug_per_g={self.La_ug_per_g},Li_ug_per_g={self.Li_ug_per_g},Lu_ug_per_g={self.Lu_ug_per_g},Mg_ug_per_g={self.Mg_ug_per_g},Mn_ug_per_g={self.Mn_ug_per_g},Mo_ug_per_g={self.Mo_ug_per_g},Nd_ug_per_g={self.Nd_ug_per_g},Ni_ug_per_g={self.Ni_ug_per_g},Pr_ug_per_g={self.Pr_ug_per_g},Sc_ug_per_g={self.Sc_ug_per_g},Si_ug_per_g={self.Si_ug_per_g},Sm_ug_per_g={self.Sm_ug_per_g},Sr_ug_per_g={self.Sr_ug_per_g},Tb_ug_per_g={self.Tb_ug_per_g},Tm_ug_per_g={self.Tm_ug_per_g},Y_ug_per_g={self.Y_ug_per_g},Yb_ug_per_g={self.Yb_ug_per_g},Zn_ug_per_g={self.Zn_ug_per_g},flag_Al={self.flag_Al},flag_Ba={self.flag_Ba},flag_Ca={self.flag_Ca},flag_Ce={self.flag_Ce},flag_Co={self.flag_Co},flag_Cr={self.flag_Cr},flag_Cu={self.flag_Cu},flag_Dy={self.flag_Dy},flag_Er={self.flag_Er},flag_Eu={self.flag_Eu},flag_Fe={self.flag_Fe},flag_Gd={self.flag_Gd},flag_Ho={self.flag_Ho},flag_K={self.flag_K},flag_La={self.flag_La},flag_Li={self.flag_Li},flag_Lu={self.flag_Lu},flag_Mg={self.flag_Mg},flag_Mn={self.flag_Mn},flag_Mo={self.flag_Mo},flag_Nd={self.flag_Nd},flag_Ni={self.flag_Ni},flag_Pr={self.flag_Pr},flag_Sc={self.flag_Sc},flag_Si={self.flag_Si},flag_Sm={self.flag_Sm},flag_Sr={self.flag_Sr},flag_Tb={self.flag_Tb},flag_Tm={self.flag_Tm},flag_Y={self.flag_Y},flag_Yb={self.flag_Yb},flag_Zn={self.flag_Zn},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -6930,17 +7476,18 @@ Individual QC flags for each measurement using ProcessedDataFlag enum.
     __tablename__ = 'ElementalAnalysisProduct'
 
     measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
-    total_carbon_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    total_nitrogen_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    total_kjeldahl_nitrogen_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    total_sulfur_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    flag_total_carbon = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_total_nitrogen = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_tkn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_total_sulfur = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    total_carbon = Column(Float())
+    total_nitrogen = Column(Float())
+    total_kjeldahl_nitrogen = Column(Float())
+    total_sulfur = Column(Float())
+    flag_total_carbon = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_total_nitrogen = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_tkn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_total_sulfur = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -6952,13 +7499,12 @@ Individual QC flags for each measurement using ProcessedDataFlag enum.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"ElementalAnalysisProduct(measure_type={self.measure_type},total_carbon_id={self.total_carbon_id},total_nitrogen_id={self.total_nitrogen_id},total_kjeldahl_nitrogen_id={self.total_kjeldahl_nitrogen_id},total_sulfur_id={self.total_sulfur_id},flag_total_carbon={self.flag_total_carbon},flag_total_nitrogen={self.flag_total_nitrogen},flag_tkn={self.flag_tkn},flag_total_sulfur={self.flag_total_sulfur},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"ElementalAnalysisProduct(measure_type={self.measure_type},total_carbon={self.total_carbon},total_nitrogen={self.total_nitrogen},total_kjeldahl_nitrogen={self.total_kjeldahl_nitrogen},total_sulfur={self.total_sulfur},flag_total_carbon={self.flag_total_carbon},flag_total_nitrogen={self.flag_total_nitrogen},flag_tkn={self.flag_tkn},flag_total_sulfur={self.flag_total_sulfur},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -6977,11 +7523,12 @@ class EnzymeProduct(ProcessedData):
     __tablename__ = 'EnzymeProduct'
 
     measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
-    beta_glucosidase_ug_pnp_per_g_per_h_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    beta_glucosidase_ug_pnp_per_g_per_h = Column(Float())
+    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -6993,13 +7540,12 @@ class EnzymeProduct(ProcessedData):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"EnzymeProduct(measure_type={self.measure_type},beta_glucosidase_ug_pnp_per_g_per_h_id={self.beta_glucosidase_ug_pnp_per_g_per_h_id},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"EnzymeProduct(measure_type={self.measure_type},beta_glucosidase_ug_pnp_per_g_per_h={self.beta_glucosidase_ug_pnp_per_g_per_h},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7018,11 +7564,12 @@ class GWCMoistureProduct(ProcessedData):
     __tablename__ = 'GWCMoistureProduct'
 
     measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
-    gwc_percent_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    gwc_percent = Column(Float())
+    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7034,13 +7581,12 @@ class GWCMoistureProduct(ProcessedData):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"GWCMoistureProduct(measure_type={self.measure_type},gwc_percent_id={self.gwc_percent_id},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"GWCMoistureProduct(measure_type={self.measure_type},gwc_percent={self.gwc_percent},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7063,10 +7609,11 @@ class HydraulicPropertiesProduct(ProcessedData):
     n = Column(Float())
     theta_r = Column(Float())
     theta_s = Column(Float())
-    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7078,13 +7625,12 @@ class HydraulicPropertiesProduct(ProcessedData):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"HydraulicPropertiesProduct(measure_type={self.measure_type},alpha={self.alpha},n={self.n},theta_r={self.theta_r},theta_s={self.theta_s},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"HydraulicPropertiesProduct(measure_type={self.measure_type},alpha={self.alpha},n={self.n},theta_r={self.theta_r},theta_s={self.theta_s},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7104,33 +7650,34 @@ Individual QC flags for each ion using ProcessedDataFlag enum.
     __tablename__ = 'IonsAnalysisProduct'
 
     measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
-    sulfate_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    boron_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    zinc_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    manganate_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    copper_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    iron_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    calcium_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    magnesium_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    sodium_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    potassium_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    total_bases_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    cation_exchange_capacity_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    flag_sulfate = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_boron = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_zinc = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_manganate = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_copper = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_iron = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_calcium = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_magnesium = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_sodium = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_potassium = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_total_bases = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_cec = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    sulfate = Column(Float())
+    boron = Column(Float())
+    zinc = Column(Float())
+    manganate = Column(Float())
+    copper = Column(Float())
+    iron = Column(Float())
+    calcium = Column(Float())
+    magnesium = Column(Float())
+    sodium = Column(Float())
+    potassium = Column(Float())
+    total_bases = Column(Float())
+    cation_exchange_capacity = Column(Float())
+    flag_sulfate = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_boron = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_zinc = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_manganate = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_copper = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_iron = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_calcium = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_magnesium = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_sodium = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_potassium = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_total_bases = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_cec = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7142,13 +7689,62 @@ Individual QC flags for each ion using ProcessedDataFlag enum.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"IonsAnalysisProduct(measure_type={self.measure_type},sulfate_id={self.sulfate_id},boron_id={self.boron_id},zinc_id={self.zinc_id},manganate_id={self.manganate_id},copper_id={self.copper_id},iron_id={self.iron_id},calcium_id={self.calcium_id},magnesium_id={self.magnesium_id},sodium_id={self.sodium_id},potassium_id={self.potassium_id},total_bases_id={self.total_bases_id},cation_exchange_capacity_id={self.cation_exchange_capacity_id},flag_sulfate={self.flag_sulfate},flag_boron={self.flag_boron},flag_zinc={self.flag_zinc},flag_manganate={self.flag_manganate},flag_copper={self.flag_copper},flag_iron={self.flag_iron},flag_calcium={self.flag_calcium},flag_magnesium={self.flag_magnesium},flag_sodium={self.flag_sodium},flag_potassium={self.flag_potassium},flag_total_bases={self.flag_total_bases},flag_cec={self.flag_cec},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"IonsAnalysisProduct(measure_type={self.measure_type},sulfate={self.sulfate},boron={self.boron},zinc={self.zinc},manganate={self.manganate},copper={self.copper},iron={self.iron},calcium={self.calcium},magnesium={self.magnesium},sodium={self.sodium},potassium={self.potassium},total_bases={self.total_bases},cation_exchange_capacity={self.cation_exchange_capacity},flag_sulfate={self.flag_sulfate},flag_boron={self.flag_boron},flag_zinc={self.flag_zinc},flag_manganate={self.flag_manganate},flag_copper={self.flag_copper},flag_iron={self.flag_iron},flag_calcium={self.flag_calcium},flag_magnesium={self.flag_magnesium},flag_sodium={self.flag_sodium},flag_potassium={self.flag_potassium},flag_total_bases={self.flag_total_bases},flag_cec={self.flag_cec},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class HClExtOMProduct(ProcessedData):
+    """
+    HCl-extractable organic matter (HClExtOM) analysis product, typically derived via HCl extraction and TOC/TN measurement.
+Individual QC flags for each measurement using ProcessedDataFlag enum.
+    """
+    __tablename__ = 'HClExtOMProduct'
+
+    measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
+    replicate = Column(Integer())
+    produced_by_toctn_run = Column(UUID(), ForeignKey('TOC_TN_DataGenerationActivity.id'))
+    total_organic_carbon = Column(Float())
+    total_organic_carbon_avg = Column(Float())
+    total_nitrogen = Column(Float())
+    total_nitrogen_avg = Column(Float())
+    flag_toc = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_tn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_toc_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_tn_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    summary_metrics = Column(Text())
+    lims_barcode = Column(Text())
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
+    name = Column(Text(), nullable=False )
+    description = Column(Text())
+    project = Column(Integer())
+    sampling_set = Column(Integer())
+    core_section = Column(Enum('TOP', 'BTM', 'MID', name='CoreSectionEnum'))
+    sample_name = Column(Text())
+    s3_base_url = Column(Text())
+    s3_bucket = Column(Text())
+    s3_key = Column(Text(), nullable=False )
+    filesize = Column(Integer())
+    md5checksum = Column(Text())
+    
+
+    
+
+    def __repr__(self):
+        return f"HClExtOMProduct(measure_type={self.measure_type},replicate={self.replicate},produced_by_toctn_run={self.produced_by_toctn_run},total_organic_carbon={self.total_organic_carbon},total_organic_carbon_avg={self.total_organic_carbon_avg},total_nitrogen={self.total_nitrogen},total_nitrogen_avg={self.total_nitrogen_avg},flag_toc={self.flag_toc},flag_tn={self.flag_tn},flag_toc_avg={self.flag_toc_avg},flag_tn_avg={self.flag_tn_avg},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7169,17 +7765,18 @@ Individual QC flags for each measurement using ProcessedDataFlag enum.
 
     measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
     replicate = Column(Integer())
-    mbc_id = Column(UUID(), ForeignKey('QuantityValue.id'))
+    mbc = Column(Float())
     mbc_avg = Column(Float())
-    mbn_id = Column(UUID(), ForeignKey('QuantityValue.id'))
+    mbn = Column(Float())
     mbn_avg = Column(Float())
-    flag_mbc = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_mbn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_mbc_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_mbn_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    flag_mbc = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_mbn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_mbc_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_mbn_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7191,13 +7788,12 @@ Individual QC flags for each measurement using ProcessedDataFlag enum.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"MicrobialBiomassProduct(measure_type={self.measure_type},replicate={self.replicate},mbc_id={self.mbc_id},mbc_avg={self.mbc_avg},mbn_id={self.mbn_id},mbn_avg={self.mbn_avg},flag_mbc={self.flag_mbc},flag_mbn={self.flag_mbn},flag_mbc_avg={self.flag_mbc_avg},flag_mbn_avg={self.flag_mbn_avg},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"MicrobialBiomassProduct(measure_type={self.measure_type},replicate={self.replicate},mbc={self.mbc},mbc_avg={self.mbc_avg},mbn={self.mbn},mbn_avg={self.mbn_avg},flag_mbc={self.flag_mbc},flag_mbn={self.flag_mbn},flag_mbc_avg={self.flag_mbc_avg},flag_mbn_avg={self.flag_mbn_avg},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7218,17 +7814,18 @@ Individual QC flags for each measurement using ProcessedDataFlag enum.
 
     measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
     replicate = Column(Integer())
-    no3_n_id = Column(UUID(), ForeignKey('QuantityValue.id'))
+    no3_n = Column(Float())
     no3_n_avg = Column(Float())
-    nh4_n_id = Column(UUID(), ForeignKey('QuantityValue.id'))
+    nh4_n = Column(Float())
     nh4_n_avg = Column(Float())
-    flag_no3n = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_nh4n = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_no3n_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_nh4n_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    flag_no3n = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_nh4n = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_no3n_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_nh4n_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7240,13 +7837,12 @@ Individual QC flags for each measurement using ProcessedDataFlag enum.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"NitrogenAnalysisProduct(measure_type={self.measure_type},replicate={self.replicate},no3_n_id={self.no3_n_id},no3_n_avg={self.no3_n_avg},nh4_n_id={self.nh4_n_id},nh4_n_avg={self.nh4_n_avg},flag_no3n={self.flag_no3n},flag_nh4n={self.flag_nh4n},flag_no3n_avg={self.flag_no3n_avg},flag_nh4n_avg={self.flag_nh4n_avg},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"NitrogenAnalysisProduct(measure_type={self.measure_type},replicate={self.replicate},no3_n={self.no3_n},no3_n_avg={self.no3_n_avg},nh4_n={self.nh4_n},nh4_n_avg={self.nh4_n_avg},flag_no3n={self.flag_no3n},flag_nh4n={self.flag_nh4n},flag_no3n_avg={self.flag_no3n_avg},flag_nh4n_avg={self.flag_nh4n_avg},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7268,13 +7864,14 @@ Individual QC flags for each measurement using ProcessedDataFlag enum.
     measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
     replicate = Column(Integer())
     extraction_method = Column(Text())
-    phosphorus_id = Column(UUID(), ForeignKey('QuantityValue.id'))
+    phosphorus = Column(Float())
     phosphorus_avg = Column(Float())
-    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7286,13 +7883,12 @@ Individual QC flags for each measurement using ProcessedDataFlag enum.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"PhosphorusAnalysisProduct(measure_type={self.measure_type},replicate={self.replicate},extraction_method={self.extraction_method},phosphorus_id={self.phosphorus_id},phosphorus_avg={self.phosphorus_avg},flag={self.flag},flag_avg={self.flag_avg},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"PhosphorusAnalysisProduct(measure_type={self.measure_type},replicate={self.replicate},extraction_method={self.extraction_method},phosphorus={self.phosphorus},phosphorus_avg={self.phosphorus_avg},flag={self.flag},flag_avg={self.flag_avg},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7312,10 +7908,11 @@ class RespirationProduct(ProcessedData):
 
     measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
     respiration_co2_c_ug_per_g = Column(Float())
-    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7327,13 +7924,120 @@ class RespirationProduct(ProcessedData):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"RespirationProduct(measure_type={self.measure_type},respiration_co2_c_ug_per_g={self.respiration_co2_c_ug_per_g},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"RespirationProduct(measure_type={self.measure_type},respiration_co2_c_ug_per_g={self.respiration_co2_c_ug_per_g},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class Rhizo_ICPMS_DigestionProduct(ProcessedData):
+    """
+    ICP-MS results from a sample digestion targeting critical minerals and materials in rhizosphere samples.
+    """
+    __tablename__ = 'Rhizo_ICPMS_DigestionProduct'
+
+    measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
+    results_from_ms_processing = Column(UUID(), ForeignKey('MassSpectrometryDataProcessingActivity.id'))
+    Al_ug_per_g = Column(Float())
+    Ca_ug_per_g = Column(Float())
+    Co_ug_per_g = Column(Float())
+    Cu_ug_per_g = Column(Float())
+    Fe_ug_per_g = Column(Float())
+    K_ug_per_g = Column(Float())
+    Mg_ug_per_g = Column(Float())
+    Mn_ug_per_g = Column(Float())
+    Ni_ug_per_g = Column(Float())
+    P_ug_per_g = Column(Float())
+    S_ug_per_g = Column(Float())
+    Zn_ug_per_g = Column(Float())
+    flag_Al = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ca = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Co = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Cu = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Fe = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_K = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Mg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Mn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ni = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_P = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_S = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Zn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    summary_metrics = Column(Text())
+    lims_barcode = Column(Text())
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
+    name = Column(Text(), nullable=False )
+    description = Column(Text())
+    project = Column(Integer())
+    sampling_set = Column(Integer())
+    core_section = Column(Enum('TOP', 'BTM', 'MID', name='CoreSectionEnum'))
+    sample_name = Column(Text())
+    s3_base_url = Column(Text())
+    s3_bucket = Column(Text())
+    s3_key = Column(Text(), nullable=False )
+    filesize = Column(Integer())
+    md5checksum = Column(Text())
+    
+
+    
+
+    def __repr__(self):
+        return f"Rhizo_ICPMS_DigestionProduct(measure_type={self.measure_type},results_from_ms_processing={self.results_from_ms_processing},Al_ug_per_g={self.Al_ug_per_g},Ca_ug_per_g={self.Ca_ug_per_g},Co_ug_per_g={self.Co_ug_per_g},Cu_ug_per_g={self.Cu_ug_per_g},Fe_ug_per_g={self.Fe_ug_per_g},K_ug_per_g={self.K_ug_per_g},Mg_ug_per_g={self.Mg_ug_per_g},Mn_ug_per_g={self.Mn_ug_per_g},Ni_ug_per_g={self.Ni_ug_per_g},P_ug_per_g={self.P_ug_per_g},S_ug_per_g={self.S_ug_per_g},Zn_ug_per_g={self.Zn_ug_per_g},flag_Al={self.flag_Al},flag_Ca={self.flag_Ca},flag_Co={self.flag_Co},flag_Cu={self.flag_Cu},flag_Fe={self.flag_Fe},flag_K={self.flag_K},flag_Mg={self.flag_Mg},flag_Mn={self.flag_Mn},flag_Ni={self.flag_Ni},flag_P={self.flag_P},flag_S={self.flag_S},flag_Zn={self.flag_Zn},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class Rhizo_ICPMS_ExtractionProduct(ProcessedData):
+    """
+    ICP-MS results from a sample extraction targeting critical minerals and materials in rhizosphere samples.
+    """
+    __tablename__ = 'Rhizo_ICPMS_ExtractionProduct'
+
+    measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
+    results_from_ms_processing = Column(UUID(), ForeignKey('MassSpectrometryDataProcessingActivity.id'))
+    Co_ug_per_g = Column(Float())
+    Ni_ug_per_g = Column(Float())
+    flag_Co = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_Ni = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    summary_metrics = Column(Text())
+    lims_barcode = Column(Text())
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
+    name = Column(Text(), nullable=False )
+    description = Column(Text())
+    project = Column(Integer())
+    sampling_set = Column(Integer())
+    core_section = Column(Enum('TOP', 'BTM', 'MID', name='CoreSectionEnum'))
+    sample_name = Column(Text())
+    s3_base_url = Column(Text())
+    s3_bucket = Column(Text())
+    s3_key = Column(Text(), nullable=False )
+    filesize = Column(Integer())
+    md5checksum = Column(Text())
+    
+
+    
+
+    def __repr__(self):
+        return f"Rhizo_ICPMS_ExtractionProduct(measure_type={self.measure_type},results_from_ms_processing={self.results_from_ms_processing},Co_ug_per_g={self.Co_ug_per_g},Ni_ug_per_g={self.Ni_ug_per_g},flag_Co={self.flag_Co},flag_Ni={self.flag_Ni},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7353,13 +8057,14 @@ Individual QC flags for each measurement using ProcessedDataFlag enum.
     __tablename__ = 'TextureProduct'
 
     measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
-    sand_pct_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    silt_pct_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    clay_pct_id = Column(UUID(), ForeignKey('QuantityValue.id'))
-    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    sand_pct = Column(Float())
+    silt_pct = Column(Float())
+    clay_pct = Column(Float())
+    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7371,13 +8076,62 @@ Individual QC flags for each measurement using ProcessedDataFlag enum.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"TextureProduct(measure_type={self.measure_type},sand_pct_id={self.sand_pct_id},silt_pct_id={self.silt_pct_id},clay_pct_id={self.clay_pct_id},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"TextureProduct(measure_type={self.measure_type},sand_pct={self.sand_pct},silt_pct={self.silt_pct},clay_pct={self.clay_pct},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
+
+
+
+    
+    # Using concrete inheritance: see https://docs.sqlalchemy.org/en/14/orm/inheritance.html
+    __mapper_args__ = {
+        'concrete': True
+    }
+    
+
+
+class WEOMProduct(ProcessedData):
+    """
+    Water Extractable Organic Matter (WEOM) analysis product, typically derived via Shimadzu TOC-L or similar instrument.
+Individual QC flags for each measurement using ProcessedDataFlag enum.
+    """
+    __tablename__ = 'WEOMProduct'
+
+    measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
+    replicate = Column(Integer())
+    produced_by_toctn_run = Column(UUID(), ForeignKey('TOC_TN_DataGenerationActivity.id'))
+    total_organic_carbon = Column(Float())
+    total_organic_carbon_avg = Column(Float())
+    total_nitrogen = Column(Float())
+    total_nitrogen_avg = Column(Float())
+    flag_toc = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_tn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_toc_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_tn_avg = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    summary_metrics = Column(Text())
+    lims_barcode = Column(Text())
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
+    name = Column(Text(), nullable=False )
+    description = Column(Text())
+    project = Column(Integer())
+    sampling_set = Column(Integer())
+    core_section = Column(Enum('TOP', 'BTM', 'MID', name='CoreSectionEnum'))
+    sample_name = Column(Text())
+    s3_base_url = Column(Text())
+    s3_bucket = Column(Text())
+    s3_key = Column(Text(), nullable=False )
+    filesize = Column(Integer())
+    md5checksum = Column(Text())
+    
+
+    
+
+    def __repr__(self):
+        return f"WEOMProduct(measure_type={self.measure_type},replicate={self.replicate},produced_by_toctn_run={self.produced_by_toctn_run},total_organic_carbon={self.total_organic_carbon},total_organic_carbon_avg={self.total_organic_carbon_avg},total_nitrogen={self.total_nitrogen},total_nitrogen_avg={self.total_nitrogen_avg},flag_toc={self.flag_toc},flag_tn={self.flag_tn},flag_toc_avg={self.flag_toc_avg},flag_tn_avg={self.flag_tn_avg},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7397,10 +8151,11 @@ class PHProduct(ProcessedData):
 
     measure_type = Column(Enum('Single', 'Replicate', 'Average', name='ProductMeasureType'))
     ph = Column(Float())
-    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7412,13 +8167,12 @@ class PHProduct(ProcessedData):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"pHProduct(measure_type={self.measure_type},ph={self.ph},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"pHProduct(measure_type={self.measure_type},ph={self.ph},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7456,7 +8210,8 @@ Common patterns:
 
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7468,13 +8223,12 @@ Common patterns:
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"XRayDataProduct(summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"XRayDataProduct(summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7515,6 +8269,7 @@ Stores file pointer metadata and key per-sweep scan header fields.
     compression_type = Column(Text())
     file_type = Column(Enum('FT_ICR_MS_Analysis_Results', 'GC_MS_Metabolomics_Results', 'Metaproteomics_Workflow_Statistics', 'Protein_Report', 'Peptide_Report', 'Unfiltered_Metaproteomics_Results', 'Read_Count_and_RPKM', 'QC_non_rRNA_R2', 'QC_non_rRNA_R1', 'Metagenome_Bins', 'CheckM_Statistics', 'GOTTCHA2_Krona_Plot', 'Kraken2_Krona_Plot', 'Centrifuge_Krona_Plot', 'Kraken2_Classification_Report', 'Kraken2_Taxonomic_Classification', 'Centrifuge_Classification_Report', 'Centrifuge_Taxonomic_Classification', 'Structural_Annotation_GFF', 'Functional_Annotation_GFF', 'Annotation_Amino_Acid_FASTA', 'Annotation_Enzyme_Commission', 'Annotation_KEGG_Orthology', 'Assembly_Coverage_BAM', 'Assembly_AGP', 'Assembly_Scaffolds', 'Assembly_Contigs', 'Assembly_Coverage_Stats', 'Filtered_Sequencing_Reads', 'QC_Statistics', 'TIGRFam_Annotation_GFF', 'Clusters_of_Orthologous_Groups_COG_Annotation_GFF', 'CATH_FunFams_Functional_Families_Annotation_GFF', 'SUPERFam_Annotation_GFF', 'SMART_Annotation_GFF', 'Pfam_Annotation_GFF', 'Direct_Infusion_FT_ICR_MS_Raw_Data', 'XAS_Raw_Sweep_File', 'XAS_LCF_Output', name='FileTypeEnum'))
     software_version = Column(Text())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text(), nullable=False )
     project = Column(Integer())
@@ -7526,7 +8281,6 @@ Stores file pointer metadata and key per-sweep scan header fields.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
     
     # One-To-Many: OneToAnyMapping(source_class='XASInstrumentData', source_slot='amplifiers', mapping_type=None, target_class='XASAmplifier', target_slot='XASInstrumentData_id', join_class=None, uses_join_table=None, multivalued=False)
@@ -7552,7 +8306,7 @@ Stores file pointer metadata and key per-sweep scan header fields.
     
 
     def __repr__(self):
-        return f"XASInstrumentData(produced_by_xas_run={self.produced_by_xas_run},sweep_number={self.sweep_number},scan_datetime={self.scan_datetime},scan_time_sec={self.scan_time_sec},scan_subtype={self.scan_subtype},positioner={self.positioner},e0_ev={self.e0_ev},n_points={self.n_points},n_data_rows={self.n_data_rows},x_first={self.x_first},x_last={self.x_last},scan_bounds={self.scan_bounds},scan_steps={self.scan_steps},integration_times={self.integration_times},kwgt={self.kwgt},fy_element={self.fy_element},fy_transition={self.fy_transition},file_curie={self.file_curie},alternative_identifiers={self.alternative_identifiers},compression_type={self.compression_type},file_type={self.file_type},software_version={self.software_version},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"XASInstrumentData(produced_by_xas_run={self.produced_by_xas_run},sweep_number={self.sweep_number},scan_datetime={self.scan_datetime},scan_time_sec={self.scan_time_sec},scan_subtype={self.scan_subtype},positioner={self.positioner},e0_ev={self.e0_ev},n_points={self.n_points},n_data_rows={self.n_data_rows},x_first={self.x_first},x_last={self.x_last},scan_bounds={self.scan_bounds},scan_steps={self.scan_steps},integration_times={self.integration_times},kwgt={self.kwgt},fy_element={self.fy_element},fy_transition={self.fy_transition},file_curie={self.file_curie},alternative_identifiers={self.alternative_identifiers},compression_type={self.compression_type},file_type={self.file_type},software_version={self.software_version},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7573,17 +8327,18 @@ UVDataGenerationActivity.One UVDataGenerationActivity may have many
     __tablename__ = 'UVSpectroscopyProduct'
 
     produced_by_uv_run = Column(UUID(), ForeignKey('UVDataGenerationActivity.id'))
-    compound_name = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
+    compound_name = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'DTPA', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
     retention_time_min = Column(Float())
     peak_area = Column(Float())
     peak_percent_area = Column(Float())
     peak_height = Column(Float())
     weight_percent = Column(Float())
     concentration_ug_per_uL = Column(Float())
-    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7595,13 +8350,12 @@ UVDataGenerationActivity.One UVDataGenerationActivity may have many
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"UVSpectroscopyProduct(produced_by_uv_run={self.produced_by_uv_run},compound_name={self.compound_name},retention_time_min={self.retention_time_min},peak_area={self.peak_area},peak_percent_area={self.peak_percent_area},peak_height={self.peak_height},weight_percent={self.weight_percent},concentration_ug_per_uL={self.concentration_ug_per_uL},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"UVSpectroscopyProduct(produced_by_uv_run={self.produced_by_uv_run},compound_name={self.compound_name},retention_time_min={self.retention_time_min},peak_area={self.peak_area},peak_percent_area={self.peak_percent_area},peak_height={self.peak_height},weight_percent={self.weight_percent},concentration_ug_per_uL={self.concentration_ug_per_uL},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7622,13 +8376,14 @@ RIDataGenerationActivity.One RIDataGenerationActivity may have many
     __tablename__ = 'RIProduct'
 
     produced_by_ri_run = Column(UUID(), ForeignKey('RIDataGenerationActivity.id'))
-    compound_name = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
+    compound_name = Column(Enum('acetonitrile', 'acetic_acid', 'alphaLP', 'ammonium_acetate', 'ammonium_bicarbonate', 'ammonium_sulfate', 'amitriptyline', 'Arg-C', 'Asp-N', 'chloroform', 'chymotrypsin', 'deionized_water', 'DTPA', 'ethanol', 'ferric_chloride', 'formic_acid', 'glucose', 'Glu-C', 'hydrochloric_acid', 'isopropyl_alcohol', 'iptg', 'Lys-C', 'Lys-N', 'N-methyl-N-trimethylsilyltrifluoroacetamide', 'methanol', 'methoxyamine', 'medronic_acid', 'phosphoric_acid', 'trimethylchlorosilane', 'trypsin', 'water', name='ChemicalEntityEnum'))
     weight_percent = Column(Float())
     concentration_ug_per_uL = Column(Float())
-    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    flag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7640,13 +8395,12 @@ RIDataGenerationActivity.One RIDataGenerationActivity may have many
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"RIProduct(produced_by_ri_run={self.produced_by_ri_run},compound_name={self.compound_name},weight_percent={self.weight_percent},concentration_ug_per_uL={self.concentration_ug_per_uL},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"RIProduct(produced_by_ri_run={self.produced_by_ri_run},compound_name={self.compound_name},weight_percent={self.weight_percent},concentration_ug_per_uL={self.concentration_ug_per_uL},flag={self.flag},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7665,14 +8419,13 @@ class CoreSection(ProcessedSample):
     __tablename__ = 'CoreSection'
 
     core_section = Column(Enum('TOP', 'BTM', 'MID', name='CoreSectionEnum'), nullable=False )
-    id = Column(UUID(), primary_key=True, nullable=False )
-    storage_location = Column(Text())
     label_text = Column(Text())
     concentration_ug_per_uL = Column(Float())
     total_amount_ug = Column(Float())
     volume_ul = Column(Float())
     sampled_portion = Column(Enum('supernatant', 'pellet', 'organic_layer', 'aqueous_layer', 'interlayer', 'chloroform_layer', 'methanol_layer', name='SamplePortionEnum'))
     replicate = Column(Integer())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     emsl_activity = Column(Text())
@@ -7682,7 +8435,7 @@ class CoreSection(ProcessedSample):
     
 
     def __repr__(self):
-        return f"CoreSection(core_section={self.core_section},id={self.id},storage_location={self.storage_location},label_text={self.label_text},concentration_ug_per_uL={self.concentration_ug_per_uL},total_amount_ug={self.total_amount_ug},volume_ul={self.volume_ul},sampled_portion={self.sampled_portion},replicate={self.replicate},name={self.name},description={self.description},emsl_activity={self.emsl_activity},lims_barcode={self.lims_barcode},)"
+        return f"CoreSection(core_section={self.core_section},label_text={self.label_text},concentration_ug_per_uL={self.concentration_ug_per_uL},total_amount_ug={self.total_amount_ug},volume_ul={self.volume_ul},sampled_portion={self.sampled_portion},replicate={self.replicate},id={self.id},name={self.name},description={self.description},emsl_activity={self.emsl_activity},lims_barcode={self.lims_barcode},)"
 
 
 
@@ -7703,7 +8456,8 @@ class MSImageProduct(MassSpectrometryDataProduct):
     results_from_ms_processing = Column(UUID(), ForeignKey('MassSpectrometryDataProcessingActivity.id'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7715,13 +8469,12 @@ class MSImageProduct(MassSpectrometryDataProduct):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"MSImageProduct(results_from_ms_processing={self.results_from_ms_processing},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"MSImageProduct(results_from_ms_processing={self.results_from_ms_processing},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7742,7 +8495,8 @@ class MolecularIdentificationProduct(MassSpectrometryDataProduct):
     results_from_ms_processing = Column(UUID(), ForeignKey('MassSpectrometryDataProcessingActivity.id'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7754,13 +8508,12 @@ class MolecularIdentificationProduct(MassSpectrometryDataProduct):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"MolecularIdentificationProduct(results_from_ms_processing={self.results_from_ms_processing},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"MolecularIdentificationProduct(results_from_ms_processing={self.results_from_ms_processing},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7782,7 +8535,8 @@ class MetaproteomicsProduct(MassSpectrometryDataProduct):
     results_from_ms_processing = Column(UUID(), ForeignKey('MassSpectrometryDataProcessingActivity.id'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7794,13 +8548,12 @@ class MetaproteomicsProduct(MassSpectrometryDataProduct):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"MetaproteomicsProduct(metaproteomics_result_type={self.metaproteomics_result_type},results_from_ms_processing={self.results_from_ms_processing},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"MetaproteomicsProduct(metaproteomics_result_type={self.metaproteomics_result_type},results_from_ms_processing={self.results_from_ms_processing},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -7821,12 +8574,12 @@ Inherits all MetagenomicsProduct and dataProduct slots.
 
     annotation_database = Column(Enum('PFAM', 'COG', 'KEGG', name='AnnotationDatabaseEnum'))
     mg_workflow_step = Column(Enum('ReadQcAnalysis', 'MetagenomeAssembly', 'ReadBasedTaxonomyAnalysis', 'MetagenomeAnnotation', 'MagsAnalysis', 'FunctionalAnnotation', 'GenePhylogeny', name='MetagenomicsSteps'))
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
-    provider_name = Column(Text(), ForeignKey('ControlledTermValue.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
     raw_fasta_url = Column(Text())
     additional_information = Column(Text())
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7838,13 +8591,14 @@ Inherits all MetagenomicsProduct and dataProduct slots.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
+    provider_name_id = Column(Integer(), ForeignKey('ControlledTermValue.id'))
+    provider_name = relationship("ControlledTermValue", uselist=False, foreign_keys=[provider_name_id])
     
 
     
 
     def __repr__(self):
-        return f"Metagenomics_AnnotationProduct(annotation_database={self.annotation_database},mg_workflow_step={self.mg_workflow_step},sample_id={self.sample_id},provider_name={self.provider_name},raw_fasta_url={self.raw_fasta_url},additional_information={self.additional_information},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"Metagenomics_AnnotationProduct(annotation_database={self.annotation_database},mg_workflow_step={self.mg_workflow_step},source_sample={self.source_sample},raw_fasta_url={self.raw_fasta_url},additional_information={self.additional_information},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},provider_name_id={self.provider_name_id},)"
 
 
 
@@ -7864,12 +8618,12 @@ Inherits all MetagenomicsProduct and dataProduct slots.
     __tablename__ = 'Metagenomics_BinningProduct'
 
     mg_workflow_step = Column(Enum('ReadQcAnalysis', 'MetagenomeAssembly', 'ReadBasedTaxonomyAnalysis', 'MetagenomeAnnotation', 'MagsAnalysis', 'FunctionalAnnotation', 'GenePhylogeny', name='MetagenomicsSteps'))
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
-    provider_name = Column(Text(), ForeignKey('ControlledTermValue.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
     raw_fasta_url = Column(Text())
     additional_information = Column(Text())
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7881,13 +8635,14 @@ Inherits all MetagenomicsProduct and dataProduct slots.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
+    provider_name_id = Column(Integer(), ForeignKey('ControlledTermValue.id'))
+    provider_name = relationship("ControlledTermValue", uselist=False, foreign_keys=[provider_name_id])
     
 
     
 
     def __repr__(self):
-        return f"Metagenomics_BinningProduct(mg_workflow_step={self.mg_workflow_step},sample_id={self.sample_id},provider_name={self.provider_name},raw_fasta_url={self.raw_fasta_url},additional_information={self.additional_information},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"Metagenomics_BinningProduct(mg_workflow_step={self.mg_workflow_step},source_sample={self.source_sample},raw_fasta_url={self.raw_fasta_url},additional_information={self.additional_information},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},provider_name_id={self.provider_name_id},)"
 
 
 
@@ -7908,12 +8663,12 @@ Inherits all MetagenomicsProduct and dataProduct slots.
 
     gene_family = Column(Text())
     mg_workflow_step = Column(Enum('ReadQcAnalysis', 'MetagenomeAssembly', 'ReadBasedTaxonomyAnalysis', 'MetagenomeAnnotation', 'MagsAnalysis', 'FunctionalAnnotation', 'GenePhylogeny', name='MetagenomicsSteps'))
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
-    provider_name = Column(Text(), ForeignKey('ControlledTermValue.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
     raw_fasta_url = Column(Text())
     additional_information = Column(Text())
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7925,13 +8680,14 @@ Inherits all MetagenomicsProduct and dataProduct slots.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
+    provider_name_id = Column(Integer(), ForeignKey('ControlledTermValue.id'))
+    provider_name = relationship("ControlledTermValue", uselist=False, foreign_keys=[provider_name_id])
     
 
     
 
     def __repr__(self):
-        return f"Metagenomics_GenePhylogenyProduct(gene_family={self.gene_family},mg_workflow_step={self.mg_workflow_step},sample_id={self.sample_id},provider_name={self.provider_name},raw_fasta_url={self.raw_fasta_url},additional_information={self.additional_information},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"Metagenomics_GenePhylogenyProduct(gene_family={self.gene_family},mg_workflow_step={self.mg_workflow_step},source_sample={self.source_sample},raw_fasta_url={self.raw_fasta_url},additional_information={self.additional_information},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},provider_name_id={self.provider_name_id},)"
 
 
 
@@ -7981,10 +8737,11 @@ class XCTProduct(XRayDataProduct):
     permeability_z_um2 = Column(Float())
     flow_rate_z_mm3_per_sec = Column(Float())
     tortuosity_z = Column(Float())
-    flag_xct = Column(Text())
+    flag_xct = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -7996,13 +8753,12 @@ class XCTProduct(XRayDataProduct):
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"XCTProduct(measure_type={self.measure_type},roi_x_voxel={self.roi_x_voxel},roi_y_voxel={self.roi_y_voxel},roi_z_voxel={self.roi_z_voxel},voxel_size_mm_per_voxel={self.voxel_size_mm_per_voxel},porosity_percent={self.porosity_percent},connected_pores_fraction={self.connected_pores_fraction},pore_connectivity_percent={self.pore_connectivity_percent},pore_equivalent_diameter_min_mm={self.pore_equivalent_diameter_min_mm},pore_equivalent_diameter_max_mm={self.pore_equivalent_diameter_max_mm},pore_equivalent_diameter_mean_mm={self.pore_equivalent_diameter_mean_mm},pore_equivalent_diameter_median_mm={self.pore_equivalent_diameter_median_mm},pore_equivalent_diameter_variance_mm2={self.pore_equivalent_diameter_variance_mm2},pore_volume_min_mm3={self.pore_volume_min_mm3},pore_volume_max_mm3={self.pore_volume_max_mm3},pore_volume_mean_mm3={self.pore_volume_mean_mm3},pore_volume_median_mm3={self.pore_volume_median_mm3},pore_volume_variance_mm6={self.pore_volume_variance_mm6},pore_area_min_mm2={self.pore_area_min_mm2},pore_area_max_mm2={self.pore_area_max_mm2},pore_area_mean_mm2={self.pore_area_mean_mm2},pore_area_median_mm2={self.pore_area_median_mm2},pore_area_variance_mm4={self.pore_area_variance_mm4},permeability_x_um2={self.permeability_x_um2},flow_rate_x_mm3_per_sec={self.flow_rate_x_mm3_per_sec},tortuosity_x={self.tortuosity_x},permeability_y_um2={self.permeability_y_um2},flow_rate_y_mm3_per_sec={self.flow_rate_y_mm3_per_sec},tortuosity_y={self.tortuosity_y},permeability_z_um2={self.permeability_z_um2},flow_rate_z_mm3_per_sec={self.flow_rate_z_mm3_per_sec},tortuosity_z={self.tortuosity_z},flag_xct={self.flag_xct},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"XCTProduct(measure_type={self.measure_type},roi_x_voxel={self.roi_x_voxel},roi_y_voxel={self.roi_y_voxel},roi_z_voxel={self.roi_z_voxel},voxel_size_mm_per_voxel={self.voxel_size_mm_per_voxel},porosity_percent={self.porosity_percent},connected_pores_fraction={self.connected_pores_fraction},pore_connectivity_percent={self.pore_connectivity_percent},pore_equivalent_diameter_min_mm={self.pore_equivalent_diameter_min_mm},pore_equivalent_diameter_max_mm={self.pore_equivalent_diameter_max_mm},pore_equivalent_diameter_mean_mm={self.pore_equivalent_diameter_mean_mm},pore_equivalent_diameter_median_mm={self.pore_equivalent_diameter_median_mm},pore_equivalent_diameter_variance_mm2={self.pore_equivalent_diameter_variance_mm2},pore_volume_min_mm3={self.pore_volume_min_mm3},pore_volume_max_mm3={self.pore_volume_max_mm3},pore_volume_mean_mm3={self.pore_volume_mean_mm3},pore_volume_median_mm3={self.pore_volume_median_mm3},pore_volume_variance_mm6={self.pore_volume_variance_mm6},pore_area_min_mm2={self.pore_area_min_mm2},pore_area_max_mm2={self.pore_area_max_mm2},pore_area_mean_mm2={self.pore_area_mean_mm2},pore_area_median_mm2={self.pore_area_median_mm2},pore_area_variance_mm4={self.pore_area_variance_mm4},permeability_x_um2={self.permeability_x_um2},flow_rate_x_mm3_per_sec={self.flow_rate_x_mm3_per_sec},tortuosity_x={self.tortuosity_x},permeability_y_um2={self.permeability_y_um2},flow_rate_y_mm3_per_sec={self.flow_rate_y_mm3_per_sec},tortuosity_y={self.tortuosity_y},permeability_z_um2={self.permeability_z_um2},flow_rate_z_mm3_per_sec={self.flow_rate_z_mm3_per_sec},tortuosity_z={self.tortuosity_z},flag_xct={self.flag_xct},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -8067,36 +8823,37 @@ Required enum additions to enums.yaml:
     pb_mg_per_kg = Column(Float())
     th_mg_per_kg = Column(Float())
     u_mg_per_kg = Column(Float())
-    flag_cl = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_v = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_cr = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_ni = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_cu = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_zn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_ga = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_as = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_se = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_br = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_rb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_sr = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_y = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_nb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_mo = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_ag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_cd = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_in = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_sn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_sb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_cs = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_ba = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_la = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_ce = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_pb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_th = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_u = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    flag_cl = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_v = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_cr = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_ni = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_cu = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_zn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_ga = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_as = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_se = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_br = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_rb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_sr = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_y = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_nb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_mo = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_ag = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_cd = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_in = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_sn = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_sb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_cs = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_ba = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_la = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_ce = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_pb = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_th = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_u = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -8108,13 +8865,12 @@ Required enum additions to enums.yaml:
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"XRFElementalProduct(measure_type={self.measure_type},cl_mg_per_kg={self.cl_mg_per_kg},v_mg_per_kg={self.v_mg_per_kg},cr_mg_per_kg={self.cr_mg_per_kg},ni_mg_per_kg={self.ni_mg_per_kg},cu_mg_per_kg={self.cu_mg_per_kg},zn_mg_per_kg={self.zn_mg_per_kg},ga_mg_per_kg={self.ga_mg_per_kg},as_mg_per_kg={self.as_mg_per_kg},se_mg_per_kg={self.se_mg_per_kg},br_mg_per_kg={self.br_mg_per_kg},rb_mg_per_kg={self.rb_mg_per_kg},sr_mg_per_kg={self.sr_mg_per_kg},y_mg_per_kg={self.y_mg_per_kg},nb_mg_per_kg={self.nb_mg_per_kg},mo_mg_per_kg={self.mo_mg_per_kg},ag_mg_per_kg={self.ag_mg_per_kg},cd_mg_per_kg={self.cd_mg_per_kg},in_mg_per_kg={self.in_mg_per_kg},sn_mg_per_kg={self.sn_mg_per_kg},sb_mg_per_kg={self.sb_mg_per_kg},cs_mg_per_kg={self.cs_mg_per_kg},ba_mg_per_kg={self.ba_mg_per_kg},la_mg_per_kg={self.la_mg_per_kg},ce_mg_per_kg={self.ce_mg_per_kg},pb_mg_per_kg={self.pb_mg_per_kg},th_mg_per_kg={self.th_mg_per_kg},u_mg_per_kg={self.u_mg_per_kg},flag_cl={self.flag_cl},flag_v={self.flag_v},flag_cr={self.flag_cr},flag_ni={self.flag_ni},flag_cu={self.flag_cu},flag_zn={self.flag_zn},flag_ga={self.flag_ga},flag_as={self.flag_as},flag_se={self.flag_se},flag_br={self.flag_br},flag_rb={self.flag_rb},flag_sr={self.flag_sr},flag_y={self.flag_y},flag_nb={self.flag_nb},flag_mo={self.flag_mo},flag_ag={self.flag_ag},flag_cd={self.flag_cd},flag_in={self.flag_in},flag_sn={self.flag_sn},flag_sb={self.flag_sb},flag_cs={self.flag_cs},flag_ba={self.flag_ba},flag_la={self.flag_la},flag_ce={self.flag_ce},flag_pb={self.flag_pb},flag_th={self.flag_th},flag_u={self.flag_u},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"XRFElementalProduct(measure_type={self.measure_type},cl_mg_per_kg={self.cl_mg_per_kg},v_mg_per_kg={self.v_mg_per_kg},cr_mg_per_kg={self.cr_mg_per_kg},ni_mg_per_kg={self.ni_mg_per_kg},cu_mg_per_kg={self.cu_mg_per_kg},zn_mg_per_kg={self.zn_mg_per_kg},ga_mg_per_kg={self.ga_mg_per_kg},as_mg_per_kg={self.as_mg_per_kg},se_mg_per_kg={self.se_mg_per_kg},br_mg_per_kg={self.br_mg_per_kg},rb_mg_per_kg={self.rb_mg_per_kg},sr_mg_per_kg={self.sr_mg_per_kg},y_mg_per_kg={self.y_mg_per_kg},nb_mg_per_kg={self.nb_mg_per_kg},mo_mg_per_kg={self.mo_mg_per_kg},ag_mg_per_kg={self.ag_mg_per_kg},cd_mg_per_kg={self.cd_mg_per_kg},in_mg_per_kg={self.in_mg_per_kg},sn_mg_per_kg={self.sn_mg_per_kg},sb_mg_per_kg={self.sb_mg_per_kg},cs_mg_per_kg={self.cs_mg_per_kg},ba_mg_per_kg={self.ba_mg_per_kg},la_mg_per_kg={self.la_mg_per_kg},ce_mg_per_kg={self.ce_mg_per_kg},pb_mg_per_kg={self.pb_mg_per_kg},th_mg_per_kg={self.th_mg_per_kg},u_mg_per_kg={self.u_mg_per_kg},flag_cl={self.flag_cl},flag_v={self.flag_v},flag_cr={self.flag_cr},flag_ni={self.flag_ni},flag_cu={self.flag_cu},flag_zn={self.flag_zn},flag_ga={self.flag_ga},flag_as={self.flag_as},flag_se={self.flag_se},flag_br={self.flag_br},flag_rb={self.flag_rb},flag_sr={self.flag_sr},flag_y={self.flag_y},flag_nb={self.flag_nb},flag_mo={self.flag_mo},flag_ag={self.flag_ag},flag_cd={self.flag_cd},flag_in={self.flag_in},flag_sn={self.flag_sn},flag_sb={self.flag_sb},flag_cs={self.flag_cs},flag_ba={self.flag_ba},flag_la={self.flag_la},flag_ce={self.flag_ce},flag_pb={self.flag_pb},flag_th={self.flag_th},flag_u={self.flag_u},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -8174,19 +8930,20 @@ Required enum additions to enums.yaml:
     pyrite_percent = Column(Float())
     halite_percent = Column(Float())
     gypsum_percent = Column(Float())
-    flag_quartz = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_albite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_microcline = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_muscovite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_kaolinite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_chlorite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_hornblende = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_pyrite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_halite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
-    flag_gypsum = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', name='ProcessedDataFlag'))
+    flag_quartz = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_albite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_microcline = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_muscovite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_kaolinite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_chlorite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_hornblende = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_pyrite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_halite = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
+    flag_gypsum = Column(Enum('Below_Detection', 'Below_Reporting_Limit', 'High_Background', 'Out_of_Range', 'Outlier', 'Data_not_available', 'Failed_QC', 'Insufficient_Material', 'In_Queue', 'No_Pore_Connectivity', 'Partial_Connected_Pores', name='ProcessedDataFlag'))
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -8198,13 +8955,12 @@ Required enum additions to enums.yaml:
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
 
     
 
     def __repr__(self):
-        return f"XRDPhaseProduct(measure_type={self.measure_type},quartz_percent={self.quartz_percent},albite_percent={self.albite_percent},microcline_percent={self.microcline_percent},muscovite_percent={self.muscovite_percent},kaolinite_percent={self.kaolinite_percent},chlorite_percent={self.chlorite_percent},hornblende_percent={self.hornblende_percent},pyrite_percent={self.pyrite_percent},halite_percent={self.halite_percent},gypsum_percent={self.gypsum_percent},flag_quartz={self.flag_quartz},flag_albite={self.flag_albite},flag_microcline={self.flag_microcline},flag_muscovite={self.flag_muscovite},flag_kaolinite={self.flag_kaolinite},flag_chlorite={self.flag_chlorite},flag_hornblende={self.flag_hornblende},flag_pyrite={self.flag_pyrite},flag_halite={self.flag_halite},flag_gypsum={self.flag_gypsum},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"XRDPhaseProduct(measure_type={self.measure_type},quartz_percent={self.quartz_percent},albite_percent={self.albite_percent},microcline_percent={self.microcline_percent},muscovite_percent={self.muscovite_percent},kaolinite_percent={self.kaolinite_percent},chlorite_percent={self.chlorite_percent},hornblende_percent={self.hornblende_percent},pyrite_percent={self.pyrite_percent},halite_percent={self.halite_percent},gypsum_percent={self.gypsum_percent},flag_quartz={self.flag_quartz},flag_albite={self.flag_albite},flag_microcline={self.flag_microcline},flag_muscovite={self.flag_muscovite},flag_kaolinite={self.flag_kaolinite},flag_chlorite={self.flag_chlorite},flag_hornblende={self.flag_hornblende},flag_pyrite={self.flag_pyrite},flag_halite={self.flag_halite},flag_gypsum={self.flag_gypsum},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 
@@ -8248,7 +9004,8 @@ through a typed processing slot.
     weights_sum = Column(Float())
     summary_metrics = Column(Text())
     lims_barcode = Column(Text())
-    sample_id = Column(UUID(), ForeignKey('Sample.id'))
+    source_sample = Column(UUID(), ForeignKey('Sample.id'))
+    id = Column(UUID(), primary_key=True, nullable=False )
     name = Column(Text(), nullable=False )
     description = Column(Text())
     project = Column(Integer())
@@ -8260,7 +9017,6 @@ through a typed processing slot.
     s3_key = Column(Text(), nullable=False )
     filesize = Column(Integer())
     md5checksum = Column(Text())
-    id = Column(UUID(), primary_key=True, nullable=False )
     
     
     # One-To-Many: OneToAnyMapping(source_class='XASLCFProduct', source_slot='standards', mapping_type=None, target_class='XASLCFStandard', target_slot='XASLCFProduct_id', join_class=None, uses_join_table=None, multivalued=False)
@@ -8278,7 +9034,7 @@ through a typed processing slot.
     
 
     def __repr__(self):
-        return f"XASLCFProduct(measure_type={self.measure_type},results_from_xas_processing={self.results_from_xas_processing},xas_filename={self.xas_filename},lcf_type={self.lcf_type},run_label={self.run_label},fit_label={self.fit_label},analysis_code={self.analysis_code},sample_nor_file={self.sample_nor_file},fit_range_min={self.fit_range_min},fit_range_max={self.fit_range_max},fit_range_unit={self.fit_range_unit},n_data_points={self.n_data_points},n_variables={self.n_variables},n_standards={self.n_standards},weights_sum_to_1={self.weights_sum_to_1},weights_bounded={self.weights_bounded},e0_shift_used={self.e0_shift_used},noise_added={self.noise_added},r_factor={self.r_factor},chi_square={self.chi_square},reduced_chi_square={self.reduced_chi_square},weights_sum={self.weights_sum},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},sample_id={self.sample_id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},id={self.id},)"
+        return f"XASLCFProduct(measure_type={self.measure_type},results_from_xas_processing={self.results_from_xas_processing},xas_filename={self.xas_filename},lcf_type={self.lcf_type},run_label={self.run_label},fit_label={self.fit_label},analysis_code={self.analysis_code},sample_nor_file={self.sample_nor_file},fit_range_min={self.fit_range_min},fit_range_max={self.fit_range_max},fit_range_unit={self.fit_range_unit},n_data_points={self.n_data_points},n_variables={self.n_variables},n_standards={self.n_standards},weights_sum_to_1={self.weights_sum_to_1},weights_bounded={self.weights_bounded},e0_shift_used={self.e0_shift_used},noise_added={self.noise_added},r_factor={self.r_factor},chi_square={self.chi_square},reduced_chi_square={self.reduced_chi_square},weights_sum={self.weights_sum},summary_metrics={self.summary_metrics},lims_barcode={self.lims_barcode},source_sample={self.source_sample},id={self.id},name={self.name},description={self.description},project={self.project},sampling_set={self.sampling_set},core_section={self.core_section},sample_name={self.sample_name},s3_base_url={self.s3_base_url},s3_bucket={self.s3_bucket},s3_key={self.s3_key},filesize={self.filesize},md5checksum={self.md5checksum},)"
 
 
 

@@ -128,7 +128,7 @@ def readings_block(values: dict[str, float], blank_wells: set[str],
         val  = values[well]
         flag = _flag(well, val, blank_wells)
         pos  = bad_pos if (bad_pos and well == "A1") else well
-        lines.append(f'{sp}- {{position: "{pos}", value: {val:.4f}, flag: "{flag}"}}')
+        lines.append(f'{sp}- {{position: "{pos}", value: {val:.4f}, well_flag: "{flag}"}}')
     return "\n".join(lines)
 
 
@@ -148,7 +148,7 @@ def vanilla_well_metadata(pad: int = 6) -> str:
                 lines.append(
                     f'{sp}- {{position: "{pos}", well_type: "sample",'
                     f' replicate_group: "rep_{c}", media_volume_ul: 180.0,'
-                    f' inoculum_volume_ul: 20.0, sample_id: "KT2440-{pos}"}}'
+                    f' inoculum_volume_ul: 20.0, source_sample: "KT2440-{pos}"}}'
                 )
     return "\n".join(lines)
 
@@ -179,14 +179,14 @@ def complex_well_metadata(pad: int = 6) -> str:
                 lines.append(
                     f'{sp}- {{position: "{pos}", well_type: "sample",'
                     f' media_ref: "{media_ref}", replicate_group: "{rep_group}",'
-                    f' media_volume_ul: 180.0, sample_id: "{strain_arm}-{pos}"}}'
+                    f' media_volume_ul: 180.0, source_sample: "{strain_arm}-{pos}"}}'
                 )
             else:
                 lines.append(
                     f'{sp}- {{position: "{pos}", well_type: "sample",'
                     f' media_ref: "{media_ref}", replicate_group: "{rep_group}",'
                     f' media_volume_ul: 180.0, inoculum_volume_ul: 20.0,'
-                    f' sample_id: "{strain_arm}-{pos}"}}'
+                    f' source_sample: "{strain_arm}-{pos}"}}'
                 )
     return "\n".join(lines)
 
@@ -271,7 +271,6 @@ media_preparations:
     ph_adjustment: true
     ph_target: 7.0
     creation_date: "2026-03-20"
-    storage_temperature: "4 C"
     media_additions:
       - "1% glucose (w/v)"
     output_sample_id: "urn:amp2:ps:M9-glucose-batch-001"
@@ -282,7 +281,7 @@ culture_growth_activities:
     name: "KT2440 pTE314 strain purity check"
     strain_ref: "urn:amp2:strain:KT2440-pTE314"
     media_ref: "urn:amp2:ps:M9-glucose-batch-001"
-    incubation_time_hours: 24.0
+    duration_hours: 24.0
     temperature_celsius: 30.0
     agitation_speed_rpm: 200
     oxygen_status: "aerobic"
@@ -297,7 +296,7 @@ culture_growth_activities:
     name: "KT2440 pTE314 stock culture preparation"
     strain_ref: "urn:amp2:strain:KT2440-pTE314"
     media_ref: "urn:amp2:ps:M9-glucose-batch-001"
-    incubation_time_hours: 16.0
+    duration_hours: 16.0
     temperature_celsius: 30.0
     agitation_speed_rpm: 200
     oxygen_status: "aerobic"
@@ -311,7 +310,7 @@ culture_growth_activities:
     name: "KT2440 pTE314 pre-culture"
     strain_ref: "urn:amp2:strain:KT2440-pTE314"
     media_ref: "urn:amp2:ps:M9-glucose-batch-001"
-    incubation_time_hours: 12.0
+    duration_hours: 12.0
     temperature_celsius: 30.0
     agitation_speed_rpm: 200
     oxygen_status: "aerobic"
@@ -324,13 +323,12 @@ culture_growth_activities:
     name: "KT2440 pTE314 experimental culture — no treatment"
     strain_ref: "urn:amp2:strain:KT2440-pTE314"
     media_ref: "urn:amp2:ps:M9-glucose-batch-001"
-    incubation_time_hours: 4.0
+    duration_hours: 4.0
     temperature_celsius: 30.0
     agitation_speed_rpm: 200
     oxygen_status: "aerobic"
     container_type: "flask"
     treatment_type: "none"
-    growth_time: "4 hours"
     input_sample_id: "urn:amp2:ps:KT2440-preculture-output-001"
     output_sample_id: "urn:amp2:ps:KT2440-experimental-output-001"
 
@@ -341,7 +339,7 @@ plate_setup_activities:
     plate_type: "Greiner_96well_flat_bottom"
     plate_barcode: "EPix1"
     # [V2] setup_date intentionally omitted — required field missing
-    setup_operator_id: "kapu336"
+    setup_operator: "kapu336"
     setup_instrument: "manual"
     sealing_method: "BreathEasy_membrane"
     media_ref: "urn:amp2:ps:M9-glucose-batch-001"
@@ -589,7 +587,7 @@ culture_growth_activities:
     name: "KT2440 pre-culture (complex)"
     strain_ref: "urn:amp2:strain:KT2440-pTE314"
     media_ref: "urn:amp2:ps:M9-glucose-batch-002"
-    incubation_time_hours: 12.0
+    duration_hours: 12.0
     temperature_celsius: 30.0
     agitation_speed_rpm: 200
     oxygen_status: "aerobic"
@@ -602,13 +600,12 @@ culture_growth_activities:
     name: "KT2440 experimental culture — nickel stress 0.5 mM"
     strain_ref: "urn:amp2:strain:KT2440-pTE314"
     media_ref: "urn:amp2:ps:M9-glucose-batch-002"
-    incubation_time_hours: 4.0
+    duration_hours: 4.0
     temperature_celsius: 30.0
     agitation_speed_rpm: 200
     oxygen_status: "aerobic"
     container_type: "flask"
     treatment_type: "nickel_stress"
-    growth_time: "4 hours"
     input_sample_id: "urn:amp2:ps:KT2440-exp-output-complex"
     output_sample_id: "urn:amp2:ps:KT2440-exp-output-complex"
 
@@ -617,13 +614,12 @@ culture_growth_activities:
     name: "BL21-DE3 experimental culture — nickel stress 0.5 mM"
     strain_ref: "urn:amp2:strain:BL21-DE3"
     media_ref: "urn:amp2:ps:NONEXISTENT-MEDIA-999"   # [C2] broken FK — ID does not exist
-    incubation_time_hours: 4.0
+    duration_hours: 4.0
     temperature_celsius: 37.0
     agitation_speed_rpm: 220
     oxygen_status: "aerobic"
     container_type: "flask"
     treatment_type: "nickel_stress"
-    growth_time: "4 hours"
     input_sample_id: null
     output_sample_id: "urn:amp2:ps:BL21-exp-output-complex"
 
@@ -634,7 +630,7 @@ plate_setup_activities:
     plate_type: "Greiner_96well_flat_bottom"
     plate_barcode: "EPix1-complex"
     setup_date: "2026-03-24T15:30:00"
-    setup_operator_id: "kapu336"
+    setup_operator: "kapu336"
     setup_instrument: "manual"
     sealing_method: "BreathEasy_membrane"
     # No plate-level media_ref — per-well overrides used instead
@@ -683,7 +679,7 @@ def write_vanilla_csvs(out_dir: Path) -> None:
     write_csv(out_dir / "02_media_preparations.csv",
               ["id", "name", "media_type", "volume_ml", "media_recipe",
                "media_formulation", "sterilization_method", "ph_adjustment",
-               "ph_target", "creation_date", "storage_temperature",
+               "ph_target", "creation_date",
                "media_additions", "output_sample_id"],
               [{"id": "urn:amp2:act:media-prep-M9-001",
                 "name": "M9 + 1% glucose preparation",
@@ -695,15 +691,14 @@ def write_vanilla_csvs(out_dir: Path) -> None:
                 "ph_adjustment": True,
                 "ph_target": 7.0,
                 "creation_date": "2026-03-20",
-                "storage_temperature": "4 C",
                 "media_additions": "1% glucose (w/v)",
                 "output_sample_id": "urn:amp2:ps:M9-glucose-batch-001"}])
 
     # 03 culture_activities
     write_csv(out_dir / "03_culture_activities.csv",
               ["id", "activity_type", "name", "strain_ref", "media_ref",
-               "incubation_time_hours", "temperature_celsius", "agitation_speed_rpm",
-               "oxygen_status", "container_type", "treatment_type", "growth_time",
+               "duration_hours", "temperature_celsius", "agitation_speed_rpm",
+               "oxygen_status", "container_type", "treatment_type",
                "preparation_date", "inspection_method", "target_strain",
                "input_sample_id", "output_sample_id"],
               [
@@ -712,7 +707,7 @@ def write_vanilla_csvs(out_dir: Path) -> None:
                    "name": "KT2440 pTE314 strain purity check",
                    "strain_ref": "urn:amp2:strain:KT2440-pTE314",
                    "media_ref": "urn:amp2:ps:M9-glucose-batch-001",
-                   "incubation_time_hours": 24.0,
+                   "duration_hours": 24.0,
                    "temperature_celsius": 30.0,
                    "agitation_speed_rpm": 200,
                    "oxygen_status": "aerobic",
@@ -726,7 +721,7 @@ def write_vanilla_csvs(out_dir: Path) -> None:
                    "name": "KT2440 pTE314 stock culture preparation",
                    "strain_ref": "urn:amp2:strain:KT2440-pTE314",
                    "media_ref": "urn:amp2:ps:M9-glucose-batch-001",
-                   "incubation_time_hours": 16.0,
+                   "duration_hours": 16.0,
                    "temperature_celsius": 30.0,
                    "agitation_speed_rpm": 200,
                    "oxygen_status": "aerobic",
@@ -739,7 +734,7 @@ def write_vanilla_csvs(out_dir: Path) -> None:
                    "name": "KT2440 pTE314 pre-culture",
                    "strain_ref": "urn:amp2:strain:KT2440-pTE314",
                    "media_ref": "urn:amp2:ps:M9-glucose-batch-001",
-                   "incubation_time_hours": 12.0,
+                   "duration_hours": 12.0,
                    "temperature_celsius": 30.0,
                    "agitation_speed_rpm": 200,
                    "oxygen_status": "aerobic",
@@ -751,13 +746,12 @@ def write_vanilla_csvs(out_dir: Path) -> None:
                    "name": "KT2440 pTE314 experimental culture — no treatment",
                    "strain_ref": "urn:amp2:strain:KT2440-pTE314",
                    "media_ref": "urn:amp2:ps:M9-glucose-batch-001",
-                   "incubation_time_hours": 4.0,
+                   "duration_hours": 4.0,
                    "temperature_celsius": 30.0,
                    "agitation_speed_rpm": 200,
                    "oxygen_status": "aerobic",
                    "container_type": "flask",
                    "treatment_type": "none",
-                   "growth_time": "4 hours",
                    "input_sample_id": "urn:amp2:ps:KT2440-preculture-output-001",
                    "output_sample_id": "urn:amp2:ps:KT2440-experimental-output-001"},
               ])
@@ -765,7 +759,7 @@ def write_vanilla_csvs(out_dir: Path) -> None:
     # 04 plate_setup
     write_csv(out_dir / "04_plate_setup.csv",
               ["id", "activity_type", "plate_type", "plate_barcode", "setup_date",
-               "setup_operator_id", "setup_instrument", "sealing_method",
+               "setup_operator", "setup_instrument", "sealing_method",
                "media_ref", "input_sample_id", "output_sample_id",
                "violation_note"],
               [{"id": "urn:amp2:act:plate-setup-EPix1-001",
@@ -773,7 +767,7 @@ def write_vanilla_csvs(out_dir: Path) -> None:
                 "plate_type": "Greiner_96well_flat_bottom",
                 "plate_barcode": "EPix1",
                 "setup_date": "",           # [V2] intentionally blank
-                "setup_operator_id": "kapu336",
+                "setup_operator": "kapu336",
                 "setup_instrument": "manual",
                 "sealing_method": "BreathEasy_membrane",
                 "media_ref": "urn:amp2:ps:M9-glucose-batch-001",
@@ -790,15 +784,15 @@ def write_vanilla_csvs(out_dir: Path) -> None:
                 wm_rows.append({"plate_barcode": "EPix1", "position": pos,
                                  "well_type": "blank", "replicate_group": "",
                                  "media_volume_ul": 200.0, "inoculum_volume_ul": 0.0,
-                                 "sample_id": "", "media_ref_override": ""})
+                                 "source_sample": "", "media_ref_override": ""})
             else:
                 wm_rows.append({"plate_barcode": "EPix1", "position": pos,
                                  "well_type": "sample", "replicate_group": f"rep_{c}",
                                  "media_volume_ul": 180.0, "inoculum_volume_ul": 20.0,
-                                 "sample_id": f"KT2440-{pos}", "media_ref_override": ""})
+                                 "source_sample": f"KT2440-{pos}", "media_ref_override": ""})
     write_csv(out_dir / "05_well_metadata.csv",
               ["plate_barcode", "position", "well_type", "replicate_group",
-               "media_volume_ul", "inoculum_volume_ul", "sample_id",
+               "media_volume_ul", "inoculum_volume_ul", "source_sample",
                "media_ref_override"],
               wm_rows)
 
@@ -858,12 +852,12 @@ def write_vanilla_csvs(out_dir: Path) -> None:
                 "timepoint_label": label if label != "t=24h" else "",  # [V3] propagated
                 "position": well,
                 "value": f"{val:.4f}",
-                "flag": flag,
+                "well_flag": flag,
                 "violation_note": violation,
             })
     write_csv(out_dir / "07_well_readings.csv",
               ["product_id", "plate_barcode", "timepoint_label", "position",
-               "value", "flag", "violation_note"],
+               "value", "well_flag", "violation_note"],
               wr_rows)
 
 
@@ -926,7 +920,7 @@ def write_complex_csvs(out_dir: Path) -> None:
     # 03 culture_activities
     write_csv(out_dir / "03_culture_activities.csv",
               ["id", "activity_type", "name", "strain_ref", "media_ref",
-               "incubation_time_hours", "temperature_celsius", "agitation_speed_rpm",
+               "duration_hours", "temperature_celsius", "agitation_speed_rpm",
                "oxygen_status", "container_type", "treatment_type",
                "input_sample_id", "output_sample_id", "violation_note"],
               [
@@ -935,7 +929,7 @@ def write_complex_csvs(out_dir: Path) -> None:
                    "name": "KT2440 pre-culture (complex)",
                    "strain_ref": "urn:amp2:strain:KT2440-pTE314",
                    "media_ref": "urn:amp2:ps:M9-glucose-batch-002",
-                   "incubation_time_hours": 12.0,
+                   "duration_hours": 12.0,
                    "temperature_celsius": 30.0, "agitation_speed_rpm": 200,
                    "oxygen_status": "aerobic", "container_type": "flask",
                    "input_sample_id": "", "output_sample_id": "urn:amp2:ps:KT2440-exp-output-complex",
@@ -945,7 +939,7 @@ def write_complex_csvs(out_dir: Path) -> None:
                    "name": "KT2440 experimental — nickel stress 0.5 mM",
                    "strain_ref": "urn:amp2:strain:KT2440-pTE314",
                    "media_ref": "urn:amp2:ps:M9-glucose-batch-002",
-                   "incubation_time_hours": 4.0,
+                   "duration_hours": 4.0,
                    "temperature_celsius": 30.0, "agitation_speed_rpm": 200,
                    "oxygen_status": "aerobic", "container_type": "flask",
                    "treatment_type": "nickel_stress",
@@ -957,7 +951,7 @@ def write_complex_csvs(out_dir: Path) -> None:
                    "name": "BL21-DE3 experimental — nickel stress 0.5 mM",
                    "strain_ref": "urn:amp2:strain:BL21-DE3",
                    "media_ref": "urn:amp2:ps:NONEXISTENT-MEDIA-999",  # [C2]
-                   "incubation_time_hours": 4.0,
+                   "duration_hours": 4.0,
                    "temperature_celsius": 37.0, "agitation_speed_rpm": 220,
                    "oxygen_status": "aerobic", "container_type": "flask",
                    "treatment_type": "nickel_stress",
@@ -968,14 +962,14 @@ def write_complex_csvs(out_dir: Path) -> None:
     # 04 plate_setup
     write_csv(out_dir / "04_plate_setup.csv",
               ["id", "activity_type", "plate_type", "plate_barcode", "setup_date",
-               "setup_operator_id", "setup_instrument", "sealing_method",
+               "setup_operator", "setup_instrument", "sealing_method",
                "media_ref", "input_sample_id", "output_sample_id", "violation_note"],
               [{"id": "urn:amp2:act:plate-setup-complex-001",
                 "activity_type": "AMP2PlateSetupActivity",
                 "plate_type": "Greiner_96well_flat_bottom",
                 "plate_barcode": "EPix1-complex",
                 "setup_date": "2026-03-24T15:30:00",
-                "setup_operator_id": "kapu336",
+                "setup_operator": "kapu336",
                 "setup_instrument": "manual",
                 "sealing_method": "BreathEasy_membrane",
                 "media_ref": "",   # no plate-level media; per-well overrides used
@@ -996,7 +990,7 @@ def write_complex_csvs(out_dir: Path) -> None:
                                  "well_type": "blank", "replicate_group": "",
                                  "media_ref_override": "",
                                  "media_volume_ul": 200.0, "inoculum_volume_ul": 0.0,
-                                 "sample_id": "", "strain_arm": "",
+                                 "source_sample": "", "strain_arm": "",
                                  "violation_note": ""})
             else:
                 media_ref = m9_id if c <= 6 else lb_id
@@ -1007,13 +1001,13 @@ def write_complex_csvs(out_dir: Path) -> None:
                                  "well_type": "sample", "replicate_group": f"rep_{c}",
                                  "media_ref_override": media_ref,
                                  "media_volume_ul": 180.0, "inoculum_volume_ul": vol,
-                                 "sample_id": f"{strain_arm}-{pos}",
+                                 "source_sample": f"{strain_arm}-{pos}",
                                  "strain_arm": strain_arm,
                                  "violation_note": note})
     write_csv(out_dir / "05_well_metadata.csv",
               ["plate_barcode", "position", "well_type", "replicate_group",
                "media_ref_override", "media_volume_ul", "inoculum_volume_ul",
-               "sample_id", "strain_arm", "violation_note"],
+               "source_sample", "strain_arm", "violation_note"],
               wm_rows)
 
     # 06 data_generation_activities (includes duplicate t=8h [C6])
@@ -1074,12 +1068,12 @@ def write_complex_csvs(out_dir: Path) -> None:
                 "timepoint_label": label,
                 "position": pos,
                 "value": f"{val:.4f}",
-                "flag": flag,
+                "well_flag": flag,
                 "violation_note": note,
             })
     write_csv(out_dir / "07_well_readings.csv",
               ["product_id", "plate_barcode", "timepoint_label", "position",
-               "value", "flag", "violation_note"],
+               "value", "well_flag", "violation_note"],
               wr_rows)
 
 
@@ -1101,7 +1095,7 @@ SQL_HARNESS = """\
 --   media_preparation(id, name, media_type, sterilization_method, ph_adjustment,
 --                     ph_target, creation_date, output_sample_id)
 --   culture_growth_activity(id, activity_type, name, strain_ref, media_ref,
---                            incubation_time_hours, temperature_celsius,
+--                            duration_hours, temperature_celsius,
 --                            treatment_type, input_sample_id, output_sample_id)
 --   plate_setup_activity(id, activity_type, plate_barcode, plate_type, setup_date,
 --                        media_ref, input_sample_id, output_sample_id,
@@ -1122,7 +1116,7 @@ SQL_HARNESS = """\
 SELECT
     wr->>'position'          AS position,
     (wr->>'value')::numeric  AS od_value,
-    wr->>'flag'              AS flag
+    wr->>'well_flag'              AS well_flag
 FROM plate_product pp,
      jsonb_array_elements(pp.well_readings) AS wr
 WHERE pp.plate_barcode  = 'EPix1'
@@ -1139,7 +1133,7 @@ SELECT
     pp.timepoint_label,
     dga.sequence_order,
     (wr->>'value')::numeric   AS od_value,
-    wr->>'flag'               AS flag
+    wr->>'well_flag'               AS well_flag
 FROM plate_product pp
 JOIN data_generation_activity dga ON dga.id = pp.activity_id
 JOIN plate_setup_activity     psa ON psa.id = dga.plate_setup_id,
@@ -1186,7 +1180,7 @@ WITH well_values AS (
         dga.sequence_order,
         wr->>'position'                   AS position,
         (wr->>'value')::numeric           AS od_value,
-        wr->>'flag'                       AS flag
+        wr->>'well_flag'                       AS well_flag
     FROM plate_product pp
     JOIN data_generation_activity dga ON dga.id = pp.activity_id,
          jsonb_array_elements(pp.well_readings) AS wr
@@ -1256,7 +1250,7 @@ ORDER BY psa.plate_barcode;
 
 -- ---------------------------------------------------------------------------
 -- Q6: Blank-corrected OD values per well per timepoint
---     Subtracts blank_mean (computed from flag='blank' wells) from each
+--     Subtracts blank_mean (computed from well_flag='blank' wells) from each
 --     sample well; flags negative-corrected values for review.
 -- ---------------------------------------------------------------------------
 WITH blank_means AS (
@@ -1266,7 +1260,7 @@ WITH blank_means AS (
         AVG((wr->>'value')::numeric) AS computed_blank_mean
     FROM plate_product pp,
          jsonb_array_elements(pp.well_readings) AS wr
-    WHERE wr->>'flag' = 'blank'
+    WHERE wr->>'well_flag' = 'blank'
     GROUP BY pp.id, pp.timepoint_label
 )
 SELECT
@@ -1287,7 +1281,7 @@ JOIN plate_setup_activity     psa ON psa.id = dga.plate_setup_id
 JOIN blank_means              bm  ON bm.product_id = pp.id,
      jsonb_array_elements(pp.well_readings) AS wr
 WHERE psa.plate_barcode = 'EPix1'
-  AND wr->>'flag'        != 'blank'
+  AND wr->>'well_flag'        != 'blank'
 ORDER BY wr->>'position', dga.sequence_order;
 
 

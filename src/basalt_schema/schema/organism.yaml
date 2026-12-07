@@ -5,7 +5,7 @@ title: BASALT Schema - Organism
 description: |-
   Reference data classes for biological identities (strains, isolates, engineered
   constructs) that can be instantiated by multiple physical samples.
-license: MIT
+license: CC0-1.0
 see_also:
   - https://emsl-computing.github.io/BASALT-Schema
   - https://github.com/EMSL-Computing/BASALT-Schema
@@ -24,7 +24,7 @@ imports:
 
 classes:
 
-  organism:
+  Organism:
     description: |-
       Reference data representing a biological identity (strain, isolate,
       engineered construct, etc.) that can be instantiated by multiple
@@ -42,6 +42,7 @@ classes:
         - AMP2UserSample.organism_ref points here
         - CultureGrowth activities reference via organism_ref (aliased as strain_ref)
     slots:
+      - id
       # Identity slots
       - name
       - description
@@ -79,12 +80,6 @@ classes:
       - host_spec_range
       - propagation
       
-    attributes:
-      id:
-        identifier: true
-        range: uuid
-        required: true
-        
     slot_usage:
       strain_identifier:
         required: true

@@ -5,7 +5,7 @@ title: Slot definitions for the BASALT Schema
 description: |-
   Slot definitions for basalt-schema in one file for better 
   maintainability and reusability.
-license: MIT
+license: CC0-1.0
 see_also:
   - https://emsl-computing.github.io/BASALT-Schema
   - https://github.com/EMSL-Computing/BASALT-Schema
@@ -127,9 +127,9 @@ slots:
     description: omics type for easier search, optional
     range: AnalyteCategoryEnum
   
-  analyte_id:
+  analyzed_sample:
     description: |-
-      FK reference to a ProcessedSample representing the substance analyzed in this activity.
+      The ProcessedSample representing the substance analyzed in this activity.
     range: ProcessedSample
 
   ances_data:
@@ -531,7 +531,7 @@ slots:
     title: DBTL cycle number
     description: >-
       Integer identifying the Design-Build-Test-Learn iteration this plate
-      belongs to. Together with the originating sample_id it uniquely
+      belongs to. Together with the originating sample it uniquely
       identifies an experiment design across repeated cycles.
     range: integer
 
@@ -577,6 +577,14 @@ slots:
       submission_pattern: ^\d+(\.\d+)?\s*ng/L$
     range: string
     title: diether lipids
+
+  dilution_factor:
+    description: Factor by which the sample was diluted.
+    range: float
+
+  dilution_analyte:
+    description: The analyte or compound whose concentration is being adjusted.
+    range: string
 
   diss_carb_dioxide:
     description: 'Concentration of dissolved carbon dioxide in the sample or liquid
@@ -662,6 +670,16 @@ slots:
     description: how long something took, in minutes
     range: float
 
+  duration_hours:
+    description: |-
+      How long material was held at a temperature (incubation, culture growth,
+      reaction, or storage), in hours. Shared by all HasTemperatureHold classes.
+    range: float
+    aliases:
+      - incubation_time_hours
+      - growth_time
+      - incubation_time
+
   efficiency_percent:
     description: percentage of volatile solids removed from the anaerobic digestor
     range: string
@@ -705,11 +723,11 @@ slots:
 
   env_broad_scale:
     description: >-
-      'Report the major environmental system the sample or specimen came
-      from. The system identified should have a coarse spatial grain to provide the
-      general environmental context of where the sampling was done (e.g. in the desert
-      or a rainforest). We recommend using subclasses of EnvO''s biome class: http://purl.obolibrary.org/obo/ENVO_00000428.
-      EnvO documentation about how to use the field: https://github.com/EnvironmentOntology/envo/wiki/Using-ENVO-with-MIxS'
+      The major environmental system the sample or specimen came from. The system
+      identified should have a coarse spatial grain, to provide the general
+      environmental context of where the sampling was done (e.g. in the desert or a
+      rainforest). Values should be terms from the Environment Ontology. See
+      https://github.com/EnvironmentOntology/envo/wiki/Using-ENVO-with-MIxS.
     annotations:
       submission_pattern: ^_*\s*[a-zA-Z\s]+\[ENVO:\d+\]$
     range: string
@@ -988,12 +1006,6 @@ slots:
     range: string
     title: growth medium
 
-  growth_time:
-    description: |-
-      Total growth time for the culture.
-      Required for ExperimentalCulture activities.
-    range: string
-
   guid_source:
     description: |-
       Source system for the sample GUID (e.g., "LIMS").
@@ -1017,6 +1029,14 @@ slots:
       treatment; can include multiple regimens
     range: string
     title: herbicide regimen
+
+  hold_end_time:
+    description: When the temperature hold (incubation, reaction, or storage) ended.
+    range: datetime
+
+  hold_start_time:
+    description: When the temperature hold (incubation, reaction, or storage) started.
+    range: datetime
 
   horizon_meth:
     description: Reference or method used in determining the horizon
@@ -1149,6 +1169,12 @@ slots:
     range: string
     title: humidity regimen
 
+  id:
+    description: Unique identifier for this record.
+    identifier: true
+    range: uuid
+    required: true
+
   iat:
     description: Ion accumulation time setting used in the mass spectrometry method.
     range: double
@@ -1169,10 +1195,6 @@ slots:
       step_number. Optional: a standalone StandardSampleProcessing needs no run,
       because its processing_id already identifies the whole group.
     range: SampleProcessingRun
-
-  incubation_time_hours:
-    description: Incubation duration in hours
-    range: float
 
   indust_eff_percent:
     description: percentage of industrial effluents received by wastewater treatment
@@ -1205,6 +1227,10 @@ slots:
       activity
     range: string
     title: infiltration notes
+  
+  informed_by_result:
+    description: A DataProduct that includes information used in this activity. For example, a dilution volume may be calculated from a concentration measurement included in a DataProduct. 
+    range: DataProduct
 
   initiation_date_inoculation:
     description: The date the sample was inoculated. This can be the date of inoculation,
@@ -1712,7 +1738,7 @@ slots:
       FK reference to an organism representing the biological identity
       strain, isolate, engineered construct) that this sample or activity
       is associated with.
-    range: organism
+    range: Organism
     required: false
     aliases:
       - strain_ref
@@ -1775,16 +1801,10 @@ slots:
       For example, ambient air is approximately 20.9%.
     range: float
 
-  parent_workflow_id:
+  parent_workflow:
     description: |-
-      Self-referential FK to the preceding DataProcessingActivity in a chain.
-      NULL -> first (or standalone) step.
-      Non-null -> this execution directly follows parent_workflow_id.
-      Enables single-hop chaining queries; full traversal via linkage_cache.
-
-      DDL: ALTER TABLE "DataProcessingActivity"
-             ADD COLUMN parent_workflow_id UUID
-             REFERENCES "DataProcessingActivity"(id);
+      The preceding DataProcessingActivity in a chain of processing steps.
+      Absent for the first (or a standalone) step.
     range: DataProcessingActivity
     required: false
 
@@ -1829,6 +1849,10 @@ slots:
     description: The height of the peak in a chromatogram or mass spectrum, which can be used to assess the concentration of the analyte.
     range: float
 
+  person:
+    description: A person associated with this record.
+    range: PersonValue
+
   perturbation:
     description: Type of perturbation, e.g. chemical administration, physical disturbance,
       etc.; coupled with perturbation regimen, including how many times the perturbation
@@ -1855,7 +1879,7 @@ slots:
   ph:
     description: pH measurement of the sample or liquid portion of sample or aqueous
       phase of the fluid
-    range: float
+    range: double
     title: pH
 
   ph_adjustment:
@@ -1891,7 +1915,7 @@ slots:
 
   phenotype:
     description: |-
-      Provide the intedned phenotype of hte modified organism. Observable characteristics of the organism.
+      Provide the intended phenotype of the modified organism. Observable characteristics of the organism.
       Example: "aprimycin resistance, gene knockdown dCas12a construct"
     range: string
     title: phenotype
@@ -2102,6 +2126,10 @@ slots:
   produced_by_uv_run:
     description: a reference to the data generation activity that produced this measurement.
     range: UVDataGenerationActivity
+
+  produced_by_toctn_run:
+    description: a reference to the TOC/TN data generation activity that produced this measurement.
+    range: TOC_TN_DataGenerationActivity
 
   product_name:
     description: Provide the name of the product used to create the synthetic material.
@@ -2367,7 +2395,7 @@ slots:
     range: string
     title: sample end time
 
-  sample_id:
+  source_sample:
     description: Link back to the originating sample
     range: Sample
     required: false
@@ -2411,7 +2439,7 @@ slots:
 
   sample_type:
     description: 'Requires a standardized ontology term to describe what your sample
-      is. Please search for your sample type via Ontology Lookup Sevice at https://www.ebi.ac.uk/ols4/ '
+      is. Please search for your sample type via Ontology Lookup Service at https://www.ebi.ac.uk/ols4/ '
     annotations:
       submission_pattern: ^_*\s*[a-zA-Z\-]+\s\[[a-zA-Z]+:\d+\]$
     range: string
@@ -2772,7 +2800,7 @@ slots:
     description: EPICS process variable name (e.g. 20bm:m28)
     range: string
 
-  position:
+  motor_position:
     description: Motor position value at scan start
     range: float
 
@@ -2955,7 +2983,7 @@ slots:
     description: Automated liquid handler (e.g. "Hamilton_STAR") or "manual"
     range: string
 
-  setup_operator_id:
+  setup_operator:
     description: Person who set up the plate
     range: PersonValue
 
@@ -3143,6 +3171,10 @@ slots:
     range: SterilizationMethodEnum
     required: false
 
+  starting_concentration_mg_per_ml:
+    range: float
+    description: The concentration of the sample or analyte in the input sample before this activity, in milligrams per milliliter.
+
   storage_condition:
     title: storage condition
     description: The storage condition of the sample. This field is NOT multivalued. If selecting other add the `other_storage_condt` attribute to provide additional detail.
@@ -3161,10 +3193,6 @@ slots:
       - other_storage_condt
       - storage_condt_other
   
-  storage_location:
-    range: string
-    description: The physical or digital location where the processed sample is stored (e.g., freezer location, database ID).
-
   storage_temperature:
     description: |-
       Storage temperature for the sample (e.g., "-80 C", "4 C").
@@ -3202,7 +3230,7 @@ slots:
     
   strain_ref:
     description: FK reference to a Strain purchasedMaterial used in the activity
-    range: organism
+    range: Organism
     required: false
 
   strain_source:
@@ -3233,8 +3261,10 @@ slots:
       - make this inlined/multivalued?
 
   substances_used:
-    range: SubstancesUsedLink
-    description: A reference to substances used in a SampleProcessing activity.
+    range: SampleProcessingSubstance
+    multivalued: true
+    inlined_as_list: true
+    description: The substances used in this activity, with their volumes and concentrations.
 
   sulfate:
     description: 'Concentration of sulfate in the sample. (Unit: umol/L or mg/L or ppm)'
@@ -3325,6 +3355,10 @@ slots:
     range: string
     title: synthetic environment start date
 
+  target_concentration_ug_per_ul:
+    description: The desired final concentration of the analyte or compound after dilution, in micrograms per microliter.
+    range: float
+
   target_strain:
     description: Target strain identifier for purity checks
     range: string
@@ -3349,6 +3383,13 @@ slots:
       submission_pattern: ^-?\d+(\.\d+)?\s*C$
     range: string
     title: temperature
+
+  temperature_category:
+    description: |-
+      Categorical temperature for a hold, for use when only a nominal condition
+      (e.g., "-80 C", "room temperature") is known. Record the numeric value in
+      temperature_celsius when available.
+    range: TemperatureCategoryEnum
 
   temperature_celsius:
     description: Temperature at which the method/process/activity was performed

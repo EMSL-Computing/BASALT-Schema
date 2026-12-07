@@ -4,7 +4,7 @@ name: basalt-schema-enums
 title: BASALT Schema - Enumerations
 description: |-
   Enumerated values used throughout the BASALT Schema
-license: MIT
+license: CC0-1.0
 
 prefixes:
   basalt_schema: https://emsl-computing.github.io/BASALT-Schema/elements/
@@ -12,6 +12,7 @@ prefixes:
   schema: http://schema.org/
   CHEBI: http://purl.obolibrary.org/obo/CHEBI_
   OBI: http://purl.obolibrary.org/obo/OBI_
+  CHMO: http://purl.obolibrary.org/obo/CHMO_
   PO: http://purl.obolibrary.org/obo/PO_
   BTO: http://purl.obolibrary.org/obo/BTO_
   MS: http://purl.obolibrary.org/obo/MS_
@@ -57,7 +58,7 @@ enums:
       - unknown
 
   AnalyteCategoryEnum:
-    description: bundling common terms for different omics types by biomolecule being analyzed
+    description: Bundling terms for common analytes
     permissible_values:
       dna:
         aliases:
@@ -94,6 +95,9 @@ enums:
       natural_organic_matter:
         aliases:
         - NOM
+      cmm:
+        aliases:
+        - critical minerals and materials
       unknown:
 
   AnnotationDatabaseEnum:
@@ -186,6 +190,11 @@ enums:
         description: an enzymatic cleavage which relies on an enzyme with protease activity
           to act on proteins and to produce polypeptides (protein fragments).
         meaning: OBI:0600056
+      microwave_digestion:
+        text: microwave_digestion
+        description: a digestion process that uses microwave energy to heat
+          the sample and reagents to accelerate the digestion of the sample.
+        meaning: CHMO:0001496
 
   ChemicalEntityEnum:
     description: Common names or identifiers for chemical entities.
@@ -244,6 +253,13 @@ enums:
         - Deionized water used as a volume normalizer or diluent.
           Distinct from the general "water" entry to mark its specific role
           in automated dispensing workflows.
+      DTPA:
+        text: DTPA
+        aliases: 
+        - diethylenetriaminepentaacetic acid
+        meaning: CHEBI:35739
+        comments:
+        - A chelating agent used in extracting micronutrients from soil, full name diethylenetriaminepentaacetic acid.
       ethanol:
         text: ethanol
         meaning: CHEBI:16236
@@ -399,7 +415,7 @@ enums:
       orbital_shaker:
       thermomixer:
 
-  DigestionMethodEnum:
+  ProteinDigestionMethodEnum:
     description: Named protein digestion methods used in sample preparation.
     permissible_values:
       urea:
@@ -575,6 +591,13 @@ enums:
       other:
         text: other
         description: Other extraction method not otherwise specified.
+      monet_weom:
+        description: Water extraction method for organic matter used for MONet samples
+        aliases: [WEOM]
+      monet_heom:
+        description: Hydrochloric acid extraction method for organic matter used for MONet samples
+        aliases: [HEOM]
+  
 
   FAOClassEnum:
     description: FAO soil classification system
@@ -720,7 +743,7 @@ enums:
       spreading:
       prostrate:
 
-  InstitutionEnum: #speak with Maya!!! for removal/ We may need this enum to accomodate the masspectrometry class # found in file #double check basalt-schema
+  InstitutionEnum: #speak with Maya!!! for removal/ We may need this enum to accommodate the masspectrometry class # found in file #double check basalt-schema
     description: The organization that processed the sample / ran the pipeline / participated in the project.
     permissible_values:
       nmdc:
@@ -788,6 +811,10 @@ enums:
         text: electron_ionization
         aliases:
         - EI
+      plasma_ionization:
+        text: plasma_ionization
+        aliases:
+        - PI
 
   LabelingMethodEnum:
     description: The chemical labeling strategy applied to peptides or proteins.
@@ -1072,6 +1099,14 @@ enums:
         aliases:
         - 7980A GC-MS
         - Agilent GC MS
+      agilent_7500:
+        text: agilent_7500
+        aliases:
+          - Agilent 7500 Series
+      thermo_element_xr:
+        text: thermo_element_xr
+        aliases:
+          - Thermo Element XR
       vortex_genie_2:
         text: vortex_genie_2
         aliases:
@@ -1525,15 +1560,44 @@ enums:
         text: negative
 
   ProcessedDataFlag:
+    description: >-
+      Data quality flags for processed data product values; a blank flag means
+      no flag. Definitions follow the Flag_Definitions tab of the lab column
+      sheet (Column_Descriptions.xlsx).
     permissible_values:
       Below_Detection:
+        description: All replicates for the sample were below the method detection limit.
       Below_Reporting_Limit:
+        description: Value was below the reporting limit of the analytical method.
       High_Background:
       Out_of_Range:
+        description: >-
+          Measured value fell outside the physically plausible range for the
+          variable and was removed.
       Outlier:
       Data_not_available:
+        description: >-
+          Data are not available for this sample (e.g., sample not received, not
+          analyzed, or not scanned).
+        aliases:
+          - Data_Not_Available
       Failed_QC:
+        description: No replicate passed quality control, so no value is reported.
       Insufficient_Material:
+        description: Not enough sample material was available to run the analysis.
+      In_Queue:
+        description: >-
+          Sample is awaiting analysis or processing; data will be added in a
+          future release.
+      No_Pore_Connectivity:
+        description: >-
+          XCT: no connected pore network was detected at the measured resolution,
+          so connectivity, permeability, flow rate, and tortuosity are blank.
+      Partial_Connected_Pores:
+        description: >-
+          XCT: permeability, flow rate and tortuosity are blank for the directions
+          with no connected flow path (X, Y and/or Z). Values for the other
+          directions and all other pore metrics are reported.
 
   ProductMeasureType:
     permissible_values:
@@ -1974,6 +2038,30 @@ enums:
         title: 3-D Bioprinted Synthetic Soil Aggregates
       pore2chip:
         title: Pore2Chip
+
+  TemperatureCategoryEnum:
+    description: |-
+      Nominal temperature conditions for a temperature hold (storage, incubation,
+      reaction). Use with temperature_category; record the numeric value in
+      temperature_celsius when known.
+    permissible_values:
+      room_temperature:
+        description: Room temperature (~20-25°C)
+        aliases: ["room temperature", "RT", "freshroom"]
+      refrigerated:
+        description: Refrigerated at 4°C
+        aliases: ["4 C", "fresh4"]
+      frozen_minus20:
+        description: Frozen at -20°C
+        aliases: ["-20 C", "frozen20"]
+      frozen_minus80:
+        description: Frozen at -80°C
+        aliases: ["-80 C", "frozen80"]
+      liquid_nitrogen:
+        description: Cryogenic storage in liquid nitrogen (~-196°C)
+        aliases: ["LN2"]
+      other:
+        description: Other temperature condition
 
   TidalStageEnum:
     permissible_values:

@@ -1,5 +1,5 @@
 # Auto generated from basalt_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-09-25T08:51:10
+# Generation date: 2026-11-20T12:37:44
 # Schema: basalt-schema
 #
 # id: https://emsl-computing.github.io/BASALT-Schema
@@ -63,7 +63,7 @@ from linkml_runtime.linkml_model.types import Boolean, Date, Datetime, Double, F
 from linkml_runtime.utils.metamodelcore import Bool, URIorCURIE, XSDDate, XSDDateTime
 
 metamodel_version = "1.7.0"
-version = "0.1.0"
+version = "0.2.0"
 
 # Namespaces
 BTO = CurieNamespace('BTO', 'http://purl.obolibrary.org/obo/BTO_')
@@ -82,6 +82,7 @@ DEFAULT_ = BASALT_SCHEMA
 
 # Types
 class Uuid(String):
+    """ A universally unique identifier. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "uuid"
@@ -89,6 +90,7 @@ class Uuid(String):
 
 
 class TimestampTz(Datetime):
+    """ A date and time. """
     type_class_uri = XSD["dateTime"]
     type_class_curie = "xsd:dateTime"
     type_name = "timestamp_tz"
@@ -149,10 +151,6 @@ class ContainerTypeId(Uuid):
 
 
 class CustodianId(Uuid):
-    pass
-
-
-class InstrumentAlternativeIdentifierId(Uuid):
     pass
 
 
@@ -376,6 +374,14 @@ class BulkDensityProductId(ProcessedDataId):
     pass
 
 
+class CMMICPMSDigestionProductId(ProcessedDataId):
+    pass
+
+
+class CMMICPMSExtractionProductId(ProcessedDataId):
+    pass
+
+
 class ElementalAnalysisProductId(ProcessedDataId):
     pass
 
@@ -396,7 +402,7 @@ class IonsAnalysisProductId(ProcessedDataId):
     pass
 
 
-class MAOMProductId(ProcessedDataId):
+class HClExtOMProductId(ProcessedDataId):
     pass
 
 
@@ -413,6 +419,14 @@ class PhosphorusAnalysisProductId(ProcessedDataId):
 
 
 class RespirationProductId(ProcessedDataId):
+    pass
+
+
+class RhizoICPMSDigestionProductId(ProcessedDataId):
+    pass
+
+
+class RhizoICPMSExtractionProductId(ProcessedDataId):
     pass
 
 
@@ -457,6 +471,42 @@ class UVSpectroscopyProductId(ProcessedDataId):
 
 
 class RIProductId(ProcessedDataId):
+    pass
+
+
+class RevisionId(Uuid):
+    pass
+
+
+class DataProductRevisionId(RevisionId):
+    pass
+
+
+class DataProcessingActivityRevisionId(RevisionId):
+    pass
+
+
+class InstrumentDataRevisionId(RevisionId):
+    pass
+
+
+class DataGenerationActivityRevisionId(RevisionId):
+    pass
+
+
+class ProcessedSampleRevisionId(RevisionId):
+    pass
+
+
+class SampleProcessingActivityRevisionId(RevisionId):
+    pass
+
+
+class SampleRevisionId(RevisionId):
+    pass
+
+
+class SamplingActivityRevisionId(RevisionId):
     pass
 
 
@@ -541,6 +591,10 @@ class WaterSampleId(SampleId):
 
 
 class ProcessedSampleId(SampleId):
+    pass
+
+
+class SampleStorageId(Uuid):
     pass
 
 
@@ -632,6 +686,10 @@ class ChemicalConversionProcessId(SampleProcessingId):
     pass
 
 
+class DilutionId(SampleProcessingId):
+    pass
+
+
 class ExtractionId(SampleProcessingId):
     pass
 
@@ -649,10 +707,6 @@ class NormalizationProcessId(SampleProcessingId):
 
 
 class PoolingProcessId(SampleProcessingId):
-    pass
-
-
-class SubstancesUsedLinkId(Uuid):
     pass
 
 
@@ -684,35 +738,7 @@ class ProjectParticipantId(Uuid):
     pass
 
 
-class TimestampValueId(extended_str):
-    pass
-
-
-class TextValueId(extended_str):
-    pass
-
-
-class SoftwareControlledTermValueId(extended_str):
-    pass
-
-
-class ControlledTermValueId(extended_str):
-    pass
-
-
 class PersonValueId(Uuid):
-    pass
-
-
-class QuantityValueId(Uuid):
-    pass
-
-
-class ConditioningValueId(extended_str):
-    pass
-
-
-class ZipDownloadId(Uuid):
     pass
 
 
@@ -737,15 +763,15 @@ class Activity(YAMLRoot):
     started_at_time: Optional[Union[str, XSDDateTime]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.name):
-            self.MissingRequiredField("name")
-        if not isinstance(self.name, str):
-            self.name = str(self.name)
-
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
         if not isinstance(self.id, ActivityId):
             self.id = ActivityId(self.id)
+
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, str):
+            self.name = str(self.name)
 
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
@@ -782,15 +808,15 @@ class Entity(YAMLRoot):
     description: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.name):
-            self.MissingRequiredField("name")
-        if not isinstance(self.name, str):
-            self.name = str(self.name)
-
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
         if not isinstance(self.id, EntityId):
             self.id = EntityId(self.id)
+
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, str):
+            self.name = str(self.name)
 
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
@@ -827,6 +853,11 @@ class DataProduct(YAMLRoot):
     md5checksum: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, DataProductId):
+            self.id = DataProductId(self.id)
+
         if self._is_empty(self.name):
             self.MissingRequiredField("name")
         if not isinstance(self.name, str):
@@ -836,11 +867,6 @@ class DataProduct(YAMLRoot):
             self.MissingRequiredField("s3_key")
         if not isinstance(self.s3_key, str):
             self.s3_key = str(self.s3_key)
-
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, DataProductId):
-            self.id = DataProductId(self.id)
 
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
@@ -889,7 +915,7 @@ class ProcessedData(DataProduct):
     s3_key: str = None
     summary_metrics: Optional[str] = None
     lims_barcode: Optional[str] = None
-    sample_id: Optional[Union[str, SampleId]] = None
+    source_sample: Optional[Union[str, SampleId]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self.summary_metrics is not None and not isinstance(self.summary_metrics, str):
@@ -898,8 +924,8 @@ class ProcessedData(DataProduct):
         if self.lims_barcode is not None and not isinstance(self.lims_barcode, str):
             self.lims_barcode = str(self.lims_barcode)
 
-        if self.sample_id is not None and not isinstance(self.sample_id, SampleId):
-            self.sample_id = SampleId(self.sample_id)
+        if self.source_sample is not None and not isinstance(self.source_sample, SampleId):
+            self.source_sample = SampleId(self.source_sample)
 
         super().__post_init__(**kwargs)
 
@@ -1002,7 +1028,7 @@ class DataGenerationActivity(YAMLRoot):
     name: str = None
     sequence_order: Optional[int] = None
     description: Optional[str] = None
-    analyte_id: Optional[Union[str, ProcessedSampleId]] = None
+    analyzed_sample: Optional[Union[str, ProcessedSampleId]] = None
     protocol_url: Optional[str] = None
     protocol_version: Optional[str] = None
     acquisition_start_time: Optional[Union[str, XSDDateTime]] = None
@@ -1011,15 +1037,15 @@ class DataGenerationActivity(YAMLRoot):
     instrument_operator: Optional[Union[str, PersonValueId]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.name):
-            self.MissingRequiredField("name")
-        if not isinstance(self.name, str):
-            self.name = str(self.name)
-
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
         if not isinstance(self.id, DataGenerationActivityId):
             self.id = DataGenerationActivityId(self.id)
+
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, str):
+            self.name = str(self.name)
 
         if self.sequence_order is not None and not isinstance(self.sequence_order, int):
             self.sequence_order = int(self.sequence_order)
@@ -1027,8 +1053,8 @@ class DataGenerationActivity(YAMLRoot):
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
-        if self.analyte_id is not None and not isinstance(self.analyte_id, ProcessedSampleId):
-            self.analyte_id = ProcessedSampleId(self.analyte_id)
+        if self.analyzed_sample is not None and not isinstance(self.analyzed_sample, ProcessedSampleId):
+            self.analyzed_sample = ProcessedSampleId(self.analyzed_sample)
 
         if self.protocol_url is not None and not isinstance(self.protocol_url, str):
             self.protocol_url = str(self.protocol_url)
@@ -1066,7 +1092,7 @@ class DataProcessingActivity(YAMLRoot):
 
     id: Union[str, DataProcessingActivityId] = None
     started_at_time: Union[str, XSDDateTime] = None
-    parent_workflow_id: Optional[Union[str, DataProcessingActivityId]] = None
+    parent_workflow: Optional[Union[str, DataProcessingActivityId]] = None
     workflow_steps: Optional[str] = None
     description: Optional[str] = None
     ended_at_time: Optional[Union[str, XSDDateTime]] = None
@@ -1074,6 +1100,7 @@ class DataProcessingActivity(YAMLRoot):
     software_version: Optional[str] = None
     software_poc: Optional[str] = None
     execution_resource: Optional[Union[str, "ExecutionResourceEnum"]] = None
+    functional_annotations: Optional[Union[Union[dict, "FunctionalAnnotationCount"], list[Union[dict, "FunctionalAnnotationCount"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -1086,8 +1113,8 @@ class DataProcessingActivity(YAMLRoot):
         if not isinstance(self.started_at_time, XSDDateTime):
             self.started_at_time = XSDDateTime(self.started_at_time)
 
-        if self.parent_workflow_id is not None and not isinstance(self.parent_workflow_id, DataProcessingActivityId):
-            self.parent_workflow_id = DataProcessingActivityId(self.parent_workflow_id)
+        if self.parent_workflow is not None and not isinstance(self.parent_workflow, DataProcessingActivityId):
+            self.parent_workflow = DataProcessingActivityId(self.parent_workflow)
 
         if self.workflow_steps is not None and not isinstance(self.workflow_steps, str):
             self.workflow_steps = str(self.workflow_steps)
@@ -1110,11 +1137,18 @@ class DataProcessingActivity(YAMLRoot):
         if self.execution_resource is not None and not isinstance(self.execution_resource, ExecutionResourceEnum):
             self.execution_resource = ExecutionResourceEnum(self.execution_resource)
 
+        if not isinstance(self.functional_annotations, list):
+            self.functional_annotations = [self.functional_annotations] if self.functional_annotations is not None else []
+        self.functional_annotations = [v if isinstance(v, FunctionalAnnotationCount) else FunctionalAnnotationCount(**as_dict(v)) for v in self.functional_annotations]
+
         super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
 class AlternativeIdentifier(YAMLRoot):
+    """
+    An identifier for a record issued by another system or provider, stored together with the type of identifier it is.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["AlternativeIdentifier"]
@@ -1125,6 +1159,7 @@ class AlternativeIdentifier(YAMLRoot):
     id: Union[str, AlternativeIdentifierId] = None
     alternate_id: str = None
     alternate_identifier_type: Union[str, "AlternateIdentifierType"] = None
+    provider: Optional[Union[str, "InstrumentAltIdProviderEnum"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -1142,11 +1177,18 @@ class AlternativeIdentifier(YAMLRoot):
         if not isinstance(self.alternate_identifier_type, AlternateIdentifierType):
             self.alternate_identifier_type = AlternateIdentifierType(self.alternate_identifier_type)
 
+        if self.provider is not None and not isinstance(self.provider, InstrumentAltIdProviderEnum):
+            self.provider = InstrumentAltIdProviderEnum(self.provider)
+
         super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
 class FunctionalAnnotationIdentifier(YAMLRoot):
+    """
+    An identifier for a functional annotation term (e.g. a KEGG, COG or Pfam entry) together with the reference
+    database that issued it.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["FunctionalAnnotationIdentifier"]
@@ -1204,6 +1246,8 @@ class Instrument(YAMLRoot):
     instrument_parameters: Optional[str] = None
     mass_analyzer_type: Optional[Union[str, "MassAnalyzerEnum"]] = None
     other_properties: Optional[str] = None
+    alternative_identifiers: Optional[Union[dict[Union[str, AlternativeIdentifierId], Union[dict, AlternativeIdentifier]], list[Union[dict, AlternativeIdentifier]]]] = empty_dict()
+    custodians: Optional[Union[Union[str, CustodianId], list[Union[str, CustodianId]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -1246,11 +1290,20 @@ class Instrument(YAMLRoot):
         if self.other_properties is not None and not isinstance(self.other_properties, str):
             self.other_properties = str(self.other_properties)
 
+        self._normalize_inlined_as_list(slot_name="alternative_identifiers", slot_type=AlternativeIdentifier, key_name="id", keyed=True)
+
+        if not isinstance(self.custodians, list):
+            self.custodians = [self.custodians] if self.custodians is not None else []
+        self.custodians = [v if isinstance(v, CustodianId) else CustodianId(v) for v in self.custodians]
+
         super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
 class OntologyClass(YAMLRoot):
+    """
+    A term from an external ontology, with its name, description and any alternative identifiers.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["OntologyClass"]
@@ -1283,6 +1336,10 @@ class OntologyClass(YAMLRoot):
 
 @dataclass(repr=False)
 class ContainerType(YAMLRoot):
+    """
+    A kind of physical container (e.g. a tube, plate or vial), described by its type, size and the axes used to
+    address positions within it.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["ContainerType"]
@@ -1291,9 +1348,9 @@ class ContainerType(YAMLRoot):
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.ContainerType
 
     id: Union[str, ContainerTypeId] = None
-    description: Optional[str] = None
     container_type: Optional[Union[str, "ContainerTypeEnum"]] = None
-    container_size_id: Optional[Union[str, QuantityValueId]] = None
+    description: Optional[str] = None
+    container_size_id: Optional[Union[dict, "QuantityValue"]] = None
     axes: Optional[Union[Union[dict, "ContainerAxis"], list[Union[dict, "ContainerAxis"]]]] = empty_list()
     contains: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
     label_format: Optional[str] = None
@@ -1306,14 +1363,14 @@ class ContainerType(YAMLRoot):
         if not isinstance(self.id, ContainerTypeId):
             self.id = ContainerTypeId(self.id)
 
-        if self.description is not None and not isinstance(self.description, str):
-            self.description = str(self.description)
-
         if self.container_type is not None and not isinstance(self.container_type, ContainerTypeEnum):
             self.container_type = ContainerTypeEnum(self.container_type)
 
-        if self.container_size_id is not None and not isinstance(self.container_size_id, QuantityValueId):
-            self.container_size_id = QuantityValueId(self.container_size_id)
+        if self.description is not None and not isinstance(self.description, str):
+            self.description = str(self.description)
+
+        if self.container_size_id is not None and not isinstance(self.container_size_id, QuantityValue):
+            self.container_size_id = QuantityValue(**as_dict(self.container_size_id))
 
         if not isinstance(self.axes, list):
             self.axes = [self.axes] if self.axes is not None else []
@@ -1337,6 +1394,9 @@ class ContainerType(YAMLRoot):
 
 @dataclass(repr=False)
 class ContainerAxis(YAMLRoot):
+    """
+    One addressable dimension of a container (e.g. the rows or columns of a well plate) and the labels used along it.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["ContainerAxis"]
@@ -1360,6 +1420,9 @@ class ContainerAxis(YAMLRoot):
 
 @dataclass(repr=False)
 class Custodian(YAMLRoot):
+    """
+    A person responsible for an instrument, including its maintenance, calibration and proper use.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["Custodian"]
@@ -1368,7 +1431,7 @@ class Custodian(YAMLRoot):
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.Custodian
 
     id: Union[str, CustodianId] = None
-    person_id: Optional[Union[str, PersonValueId]] = None
+    person: Optional[Union[str, PersonValueId]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -1376,42 +1439,8 @@ class Custodian(YAMLRoot):
         if not isinstance(self.id, CustodianId):
             self.id = CustodianId(self.id)
 
-        if self.person_id is not None and not isinstance(self.person_id, PersonValueId):
-            self.person_id = PersonValueId(self.person_id)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class InstrumentAlternativeIdentifier(YAMLRoot):
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["InstrumentAlternativeIdentifier"]
-    class_class_curie: ClassVar[str] = "basalt_schema:InstrumentAlternativeIdentifier"
-    class_name: ClassVar[str] = "InstrumentAlternativeIdentifier"
-    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.InstrumentAlternativeIdentifier
-
-    id: Union[str, InstrumentAlternativeIdentifierId] = None
-    instrument_id: Union[str, InstrumentId] = None
-    alt_id: Optional[Union[str, AlternativeIdentifierId]] = None
-    instrument_alt_id_provider: Optional[Union[str, "InstrumentAltIdProviderEnum"]] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, InstrumentAlternativeIdentifierId):
-            self.id = InstrumentAlternativeIdentifierId(self.id)
-
-        if self._is_empty(self.instrument_id):
-            self.MissingRequiredField("instrument_id")
-        if not isinstance(self.instrument_id, InstrumentId):
-            self.instrument_id = InstrumentId(self.instrument_id)
-
-        if self.alt_id is not None and not isinstance(self.alt_id, AlternativeIdentifierId):
-            self.alt_id = AlternativeIdentifierId(self.alt_id)
-
-        if self.instrument_alt_id_provider is not None and not isinstance(self.instrument_alt_id_provider, InstrumentAltIdProviderEnum):
-            self.instrument_alt_id_provider = InstrumentAltIdProviderEnum(self.instrument_alt_id_provider)
+        if self.person is not None and not isinstance(self.person, PersonValueId):
+            self.person = PersonValueId(self.person)
 
         super().__post_init__(**kwargs)
 
@@ -1434,8 +1463,8 @@ class LabDevice(YAMLRoot):
     id: Union[str, LabDeviceId] = None
     description: Optional[str] = None
     device_type: Optional[Union[str, "DeviceTypeEnum"]] = None
-    activity_time_id: Optional[Union[str, QuantityValueId]] = None
-    activity_speed_id: Optional[Union[str, QuantityValueId]] = None
+    activity_time_id: Optional[Union[dict, "QuantityValue"]] = None
+    activity_speed_id: Optional[Union[dict, "QuantityValue"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -1449,11 +1478,11 @@ class LabDevice(YAMLRoot):
         if self.device_type is not None and not isinstance(self.device_type, DeviceTypeEnum):
             self.device_type = DeviceTypeEnum(self.device_type)
 
-        if self.activity_time_id is not None and not isinstance(self.activity_time_id, QuantityValueId):
-            self.activity_time_id = QuantityValueId(self.activity_time_id)
+        if self.activity_time_id is not None and not isinstance(self.activity_time_id, QuantityValue):
+            self.activity_time_id = QuantityValue(**as_dict(self.activity_time_id))
 
-        if self.activity_speed_id is not None and not isinstance(self.activity_speed_id, QuantityValueId):
-            self.activity_speed_id = QuantityValueId(self.activity_speed_id)
+        if self.activity_speed_id is not None and not isinstance(self.activity_speed_id, QuantityValue):
+            self.activity_speed_id = QuantityValue(**as_dict(self.activity_speed_id))
 
         super().__post_init__(**kwargs)
 
@@ -1486,21 +1515,63 @@ class SampleProcessing(YAMLRoot):
     in_protocol: Optional[Union[str, SampleProcessingProtocolId]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.name):
-            self.MissingRequiredField("name")
-        if not isinstance(self.name, str):
-            self.name = str(self.name)
-
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
         if not isinstance(self.id, SampleProcessingId):
             self.id = SampleProcessingId(self.id)
+
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, str):
+            self.name = str(self.name)
 
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
         if self.in_protocol is not None and not isinstance(self.in_protocol, SampleProcessingProtocolId):
             self.in_protocol = SampleProcessingProtocolId(self.in_protocol)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class HasTemperatureHold(YAMLRoot):
+    """
+    Mixin for anything that holds material at a temperature for a period of time:
+    storage (SampleStorage), incubation and culture growth (HasIncubationConditions),
+    chemical reactions (ChemicalConversionProcess), and assay incubations. It shares
+    the vocabulary only; the purpose of the hold (preservation vs. experimental
+    treatment) is carried by the class that uses it, so class-specific required
+    fields (e.g., organism, media) stay enforceable.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["HasTemperatureHold"]
+    class_class_curie: ClassVar[str] = "basalt_schema:HasTemperatureHold"
+    class_name: ClassVar[str] = "HasTemperatureHold"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.HasTemperatureHold
+
+    temperature_celsius: Optional[float] = None
+    temperature_category: Optional[Union[str, "TemperatureCategoryEnum"]] = None
+    duration_hours: Optional[float] = None
+    hold_start_time: Optional[Union[str, XSDDateTime]] = None
+    hold_end_time: Optional[Union[str, XSDDateTime]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.temperature_celsius is not None and not isinstance(self.temperature_celsius, float):
+            self.temperature_celsius = float(self.temperature_celsius)
+
+        if self.temperature_category is not None and not isinstance(self.temperature_category, TemperatureCategoryEnum):
+            self.temperature_category = TemperatureCategoryEnum(self.temperature_category)
+
+        if self.duration_hours is not None and not isinstance(self.duration_hours, float):
+            self.duration_hours = float(self.duration_hours)
+
+        if self.hold_start_time is not None and not isinstance(self.hold_start_time, XSDDateTime):
+            self.hold_start_time = XSDDateTime(self.hold_start_time)
+
+        if self.hold_end_time is not None and not isinstance(self.hold_end_time, XSDDateTime):
+            self.hold_end_time = XSDDateTime(self.hold_end_time)
 
         super().__post_init__(**kwargs)
 
@@ -1577,64 +1648,26 @@ class ProcessingSampleLink(YAMLRoot):
 
 
 @dataclass(repr=False)
-class InstrumentCustodian(YAMLRoot):
+class FunctionalAnnotationCount(YAMLRoot):
     """
-    A link between an instrument and a custodian (person) responsible for it.
-    This class captures the relationship between an instrument and the person
-    who is responsible for its maintenance, calibration, and proper use.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["InstrumentCustodian"]
-    class_class_curie: ClassVar[str] = "basalt_schema:InstrumentCustodian"
-    class_name: ClassVar[str] = "InstrumentCustodian"
-    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.InstrumentCustodian
-
-    instrument_id: Union[str, InstrumentId] = None
-    custodian_id: Union[str, CustodianId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.instrument_id):
-            self.MissingRequiredField("instrument_id")
-        if not isinstance(self.instrument_id, InstrumentId):
-            self.instrument_id = InstrumentId(self.instrument_id)
-
-        if self._is_empty(self.custodian_id):
-            self.MissingRequiredField("custodian_id")
-        if not isinstance(self.custodian_id, CustodianId):
-            self.custodian_id = CustodianId(self.custodian_id)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class WorkflowExecutionFunctionalAnnotation(YAMLRoot):
-    """
-    A link between a workflow execution and a functional annotation identifier.
-    This class captures the relationship between a workflow execution and the
-    functional annotation identifier that was used in the analysis.
+    One functional annotation identifier used by a DataProcessingActivity, with
+    its count. Owned by the activity through its functional_annotations slot.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["WorkflowExecutionFunctionalAnnotation"]
-    class_class_curie: ClassVar[str] = "basalt_schema:WorkflowExecutionFunctionalAnnotation"
-    class_name: ClassVar[str] = "WorkflowExecutionFunctionalAnnotation"
-    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.WorkflowExecutionFunctionalAnnotation
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["FunctionalAnnotationCount"]
+    class_class_curie: ClassVar[str] = "basalt_schema:FunctionalAnnotationCount"
+    class_name: ClassVar[str] = "FunctionalAnnotationCount"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.FunctionalAnnotationCount
 
-    workflow_id: Union[str, DataProcessingActivityId] = None
-    functional_annotation_id: Union[str, FunctionalAnnotationIdentifierId] = None
+    annotation: Union[str, FunctionalAnnotationIdentifierId] = None
     count: Optional[float] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.workflow_id):
-            self.MissingRequiredField("workflow_id")
-        if not isinstance(self.workflow_id, DataProcessingActivityId):
-            self.workflow_id = DataProcessingActivityId(self.workflow_id)
-
-        if self._is_empty(self.functional_annotation_id):
-            self.MissingRequiredField("functional_annotation_id")
-        if not isinstance(self.functional_annotation_id, FunctionalAnnotationIdentifierId):
-            self.functional_annotation_id = FunctionalAnnotationIdentifierId(self.functional_annotation_id)
+        if self._is_empty(self.annotation):
+            self.MissingRequiredField("annotation")
+        if not isinstance(self.annotation, FunctionalAnnotationIdentifierId):
+            self.annotation = FunctionalAnnotationIdentifierId(self.annotation)
 
         if self.count is not None and not isinstance(self.count, float):
             self.count = float(self.count)
@@ -1648,7 +1681,7 @@ class XRayDataGenerationActivity(DataGenerationActivity):
     Abstract base class for X-ray analytical methods including XRF (elemental),
     XRD (mineralogical), and XAS (absorption spectroscopy) analysis. Inherits
     acquisition_start_time, acquisition_end_time, instrument_used, protocol_url,
-    analyte_id, and other core metadata from DataGenerationActivity.
+    analyzed_sample, and other core metadata from DataGenerationActivity.
 
     Concrete subclasses define method-specific measurement parameters.
     Future X-ray methods (e.g., XCT) can extend this class.
@@ -2801,6 +2834,7 @@ class HasIncubationConditions(YAMLRoot):
     Used by CultureGrowth activities AND PlateSetupActivity, which share
     temperature and agitation parameters but live in different branches
     of the sampleProcessing is_a tree.
+    Temperature and duration come from HasTemperatureHold.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -2809,19 +2843,35 @@ class HasIncubationConditions(YAMLRoot):
     class_name: ClassVar[str] = "HasIncubationConditions"
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.HasIncubationConditions
 
-    temperature_celsius: Optional[float] = None
     agitation_speed_rpm: Optional[int] = None
     oxygen_saturation_pct: Optional[float] = None
+    temperature_celsius: Optional[float] = None
+    temperature_category: Optional[Union[str, "TemperatureCategoryEnum"]] = None
+    duration_hours: Optional[float] = None
+    hold_start_time: Optional[Union[str, XSDDateTime]] = None
+    hold_end_time: Optional[Union[str, XSDDateTime]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.temperature_celsius is not None and not isinstance(self.temperature_celsius, float):
-            self.temperature_celsius = float(self.temperature_celsius)
-
         if self.agitation_speed_rpm is not None and not isinstance(self.agitation_speed_rpm, int):
             self.agitation_speed_rpm = int(self.agitation_speed_rpm)
 
         if self.oxygen_saturation_pct is not None and not isinstance(self.oxygen_saturation_pct, float):
             self.oxygen_saturation_pct = float(self.oxygen_saturation_pct)
+
+        if self.temperature_celsius is not None and not isinstance(self.temperature_celsius, float):
+            self.temperature_celsius = float(self.temperature_celsius)
+
+        if self.temperature_category is not None and not isinstance(self.temperature_category, TemperatureCategoryEnum):
+            self.temperature_category = TemperatureCategoryEnum(self.temperature_category)
+
+        if self.duration_hours is not None and not isinstance(self.duration_hours, float):
+            self.duration_hours = float(self.duration_hours)
+
+        if self.hold_start_time is not None and not isinstance(self.hold_start_time, XSDDateTime):
+            self.hold_start_time = XSDDateTime(self.hold_start_time)
+
+        if self.hold_end_time is not None and not isinstance(self.hold_end_time, XSDDateTime):
+            self.hold_end_time = XSDDateTime(self.hold_end_time)
 
         super().__post_init__(**kwargs)
 
@@ -2846,6 +2896,11 @@ class PurchasedMaterial(YAMLRoot):
     description: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, PurchasedMaterialId):
+            self.id = PurchasedMaterialId(self.id)
+
         if self._is_empty(self.purchased_material_type):
             self.MissingRequiredField("purchased_material_type")
         if not isinstance(self.purchased_material_type, str):
@@ -2855,11 +2910,6 @@ class PurchasedMaterial(YAMLRoot):
             self.MissingRequiredField("name")
         if not isinstance(self.name, str):
             self.name = str(self.name)
-
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, PurchasedMaterialId):
-            self.id = PurchasedMaterialId(self.id)
 
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
@@ -2884,6 +2934,10 @@ class MediaPreparation(SampleProcessing):
     -> processingSampleLink(role=output_sample)
     -> processedSample(type='prepared_media'); media_ref points here
     -> CultureGrowth / AMP2PlateSetupActivity.media_ref
+
+    Storage of the prepared media batch is recorded as SampleStorage rows on the
+    prepared_media processedSample (storage_condition from StorageConditionEnum,
+    temperature via temperature_celsius / temperature_category).
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -2904,7 +2958,6 @@ class MediaPreparation(SampleProcessing):
     ph_target: Optional[float] = None
     exposure_sensitivity: Optional[Union[str, list[str]]] = empty_list()
     media_additions: Optional[Union[str, list[str]]] = empty_list()
-    storage_temperature: Optional[str] = None
     creation_date: Optional[Union[str, XSDDate]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -2945,9 +2998,6 @@ class MediaPreparation(SampleProcessing):
             self.media_additions = [self.media_additions] if self.media_additions is not None else []
         self.media_additions = [v if isinstance(v, str) else str(v) for v in self.media_additions]
 
-        if self.storage_temperature is not None and not isinstance(self.storage_temperature, str):
-            self.storage_temperature = str(self.storage_temperature)
-
         if self.creation_date is not None and not isinstance(self.creation_date, XSDDate):
             self.creation_date = XSDDate(self.creation_date)
 
@@ -2972,9 +3022,7 @@ class CultureGrowth(SampleProcessing):
     name: str = None
     organism_ref: Optional[Union[str, OrganismId]] = None
     growth_medium: Optional[str] = None
-    incubation_time_hours: Optional[float] = None
     container_type: Optional[str] = None
-    temperature_celsius: Optional[float] = None
     agitation_speed_rpm: Optional[int] = None
     oxygen_saturation_pct: Optional[float] = None
 
@@ -2985,14 +3033,8 @@ class CultureGrowth(SampleProcessing):
         if self.growth_medium is not None and not isinstance(self.growth_medium, str):
             self.growth_medium = str(self.growth_medium)
 
-        if self.incubation_time_hours is not None and not isinstance(self.incubation_time_hours, float):
-            self.incubation_time_hours = float(self.incubation_time_hours)
-
         if self.container_type is not None and not isinstance(self.container_type, str):
             self.container_type = str(self.container_type)
-
-        if self.temperature_celsius is not None and not isinstance(self.temperature_celsius, float):
-            self.temperature_celsius = float(self.temperature_celsius)
 
         if self.agitation_speed_rpm is not None and not isinstance(self.agitation_speed_rpm, int):
             self.agitation_speed_rpm = int(self.agitation_speed_rpm)
@@ -3052,6 +3094,9 @@ class StockCulturePreparation(CultureGrowth):
     Input:  sample(s) via processingSampleLink (role: input_sample)
     Output: processedSample(type='stock_culture') via processingSampleLink
     Refs:   Media (growth medium), Strain
+
+    Long-term storage of the stock (e.g., -80 C in glycerol) is recorded as a
+    SampleStorage row on the stock_culture processedSample, not on this activity.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -3125,7 +3170,6 @@ class ExperimentalCulture(CultureGrowth):
     id: Union[str, ExperimentalCultureId] = None
     name: str = None
     treatment_type: Optional[str] = None
-    growth_time: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -3135,9 +3179,6 @@ class ExperimentalCulture(CultureGrowth):
 
         if self.treatment_type is not None and not isinstance(self.treatment_type, str):
             self.treatment_type = str(self.treatment_type)
-
-        if self.growth_time is not None and not isinstance(self.growth_time, str):
-            self.growth_time = str(self.growth_time)
 
         super().__post_init__(**kwargs)
 
@@ -3167,11 +3208,10 @@ class PlateSetupActivity(SampleProcessing):
     plate_type: str = None
     setup_date: Union[str, XSDDateTime] = None
     plate_barcode: Optional[str] = None
-    setup_operator_id: Optional[Union[str, PersonValueId]] = None
+    setup_operator: Optional[Union[str, PersonValueId]] = None
     setup_instrument: Optional[str] = None
     sealing_method: Optional[str] = None
     well_metadata: Optional[Union[Union[dict, "WellMetadata"], list[Union[dict, "WellMetadata"]]]] = empty_list()
-    temperature_celsius: Optional[float] = None
     agitation_speed_rpm: Optional[int] = None
     oxygen_saturation_pct: Optional[float] = None
 
@@ -3189,8 +3229,8 @@ class PlateSetupActivity(SampleProcessing):
         if self.plate_barcode is not None and not isinstance(self.plate_barcode, str):
             self.plate_barcode = str(self.plate_barcode)
 
-        if self.setup_operator_id is not None and not isinstance(self.setup_operator_id, PersonValueId):
-            self.setup_operator_id = PersonValueId(self.setup_operator_id)
+        if self.setup_operator is not None and not isinstance(self.setup_operator, PersonValueId):
+            self.setup_operator = PersonValueId(self.setup_operator)
 
         if self.setup_instrument is not None and not isinstance(self.setup_instrument, str):
             self.setup_instrument = str(self.setup_instrument)
@@ -3199,9 +3239,6 @@ class PlateSetupActivity(SampleProcessing):
             self.sealing_method = str(self.sealing_method)
 
         self._normalize_inlined_as_list(slot_name="well_metadata", slot_type=WellMetadata, key_name="position", keyed=False)
-
-        if self.temperature_celsius is not None and not isinstance(self.temperature_celsius, float):
-            self.temperature_celsius = float(self.temperature_celsius)
 
         if self.agitation_speed_rpm is not None and not isinstance(self.agitation_speed_rpm, int):
             self.agitation_speed_rpm = int(self.agitation_speed_rpm)
@@ -3321,9 +3358,9 @@ class PlateDataGenerationActivity(DataGenerationActivity):
 class AMP2DataGenerationActivity(PlateDataGenerationActivity):
     """
     AMP2 plate measurement (OD, fluorescence, flow cytometry).
-    analyte_id -> processedSample(type='amp2_96well_plate')
+    analyzed_sample -> processedSample(type='amp2_96well_plate')
 
-    Chained via DataProcessingActivity.parent_workflow_id to track
+    Chained via DataProcessingActivity.parent_workflow to track
     multi-timepoint series on the same plate.
 
     v1 origin: plate-general.yaml AMP2DataGenerationActivity
@@ -3362,7 +3399,7 @@ class AMP2DataGenerationActivity(PlateDataGenerationActivity):
 class EcoplateDataGenerationActivity(PlateDataGenerationActivity):
     """
     Ecoplate absorbance measurement at a single timepoint.
-    analyte_id -> processedSample(type='ecoplate_plate')
+    analyzed_sample -> processedSample(type='ecoplate_plate')
     wavelength_nm typically 590 for Biolog EcoPlates.
 
     v1 origin: plate-general.yaml EcoplateDataGenerationActivity
@@ -3620,7 +3657,7 @@ class AMP2WellMetadata(WellMetadata):
     position: str = None
     media_volume_ul: float = None
     inoculum_volume_ul: float = None
-    sample_id: Optional[Union[str, SampleId]] = None
+    source_sample: Optional[Union[str, SampleId]] = None
     media_ref: Optional[Union[str, ProcessedSampleId]] = None
     reagent_additions: Optional[Union[Union[dict, WellReagentAddition], list[Union[dict, WellReagentAddition]]]] = empty_list()
 
@@ -3635,8 +3672,8 @@ class AMP2WellMetadata(WellMetadata):
         if not isinstance(self.inoculum_volume_ul, float):
             self.inoculum_volume_ul = float(self.inoculum_volume_ul)
 
-        if self.sample_id is not None and not isinstance(self.sample_id, SampleId):
-            self.sample_id = SampleId(self.sample_id)
+        if self.source_sample is not None and not isinstance(self.source_sample, SampleId):
+            self.source_sample = SampleId(self.source_sample)
 
         if self.media_ref is not None and not isinstance(self.media_ref, ProcessedSampleId):
             self.media_ref = ProcessedSampleId(self.media_ref)
@@ -3703,7 +3740,7 @@ class WellReading(YAMLRoot):
 
     position: str = None
     value: float = None
-    flag: Optional[str] = None
+    well_flag: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.position):
@@ -3716,8 +3753,8 @@ class WellReading(YAMLRoot):
         if not isinstance(self.value, float):
             self.value = float(self.value)
 
-        if self.flag is not None and not isinstance(self.flag, str):
-            self.flag = str(self.flag)
+        if self.well_flag is not None and not isinstance(self.well_flag, str):
+            self.well_flag = str(self.well_flag)
 
         super().__post_init__(**kwargs)
 
@@ -3804,8 +3841,8 @@ class MetagenomicsProduct(ProcessedData):
     name: str = None
     s3_key: str = None
     mg_workflow_step: Optional[Union[str, "MetagenomicsSteps"]] = None
-    sample_id: Optional[Union[str, SampleId]] = None
-    provider_name: Optional[Union[str, ControlledTermValueId]] = None
+    source_sample: Optional[Union[str, SampleId]] = None
+    provider_name: Optional[Union[dict, "ControlledTermValue"]] = None
     raw_fasta_url: Optional[str] = None
     additional_information: Optional[str] = None
 
@@ -3813,11 +3850,11 @@ class MetagenomicsProduct(ProcessedData):
         if self.mg_workflow_step is not None and not isinstance(self.mg_workflow_step, MetagenomicsSteps):
             self.mg_workflow_step = MetagenomicsSteps(self.mg_workflow_step)
 
-        if self.sample_id is not None and not isinstance(self.sample_id, SampleId):
-            self.sample_id = SampleId(self.sample_id)
+        if self.source_sample is not None and not isinstance(self.source_sample, SampleId):
+            self.source_sample = SampleId(self.source_sample)
 
-        if self.provider_name is not None and not isinstance(self.provider_name, ControlledTermValueId):
-            self.provider_name = ControlledTermValueId(self.provider_name)
+        if self.provider_name is not None and not isinstance(self.provider_name, ControlledTermValue):
+            self.provider_name = ControlledTermValue(**as_dict(self.provider_name))
 
         if self.raw_fasta_url is not None and not isinstance(self.raw_fasta_url, str):
             self.raw_fasta_url = str(self.raw_fasta_url)
@@ -3918,7 +3955,7 @@ class MetagenomicsGenePhylogenyProduct(MetagenomicsProduct):
 class MetagenomicsDataProcessingActivity(DataProcessingActivity):
     """
     Concrete metagenomics workflow run. Inherits all DataProcessingActivity
-    slots including parent_workflow_id (chain link) and workflow_steps
+    slots including parent_workflow (chain link) and workflow_steps
     (key-value, schema TBD). Specific workflow step type is captured via the
     inherited type attribute (string); expected values:
     'metagenomics_annotation', 'metagenomics_binning', 'metagenomics_phylogeny'.
@@ -3995,9 +4032,12 @@ class EnzymeActivityDataGenerationActivity(DataGenerationActivity):
 
     id: Union[str, EnzymeActivityDataGenerationActivityId] = None
     name: str = None
-    incubation_temp_c: Optional[float] = None
-    incubation_time: Optional[str] = None
     wavelength: Optional[float] = None
+    temperature_celsius: Optional[float] = None
+    temperature_category: Optional[Union[str, "TemperatureCategoryEnum"]] = None
+    duration_hours: Optional[float] = None
+    hold_start_time: Optional[Union[str, XSDDateTime]] = None
+    hold_end_time: Optional[Union[str, XSDDateTime]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -4005,14 +4045,23 @@ class EnzymeActivityDataGenerationActivity(DataGenerationActivity):
         if not isinstance(self.id, EnzymeActivityDataGenerationActivityId):
             self.id = EnzymeActivityDataGenerationActivityId(self.id)
 
-        if self.incubation_temp_c is not None and not isinstance(self.incubation_temp_c, float):
-            self.incubation_temp_c = float(self.incubation_temp_c)
-
-        if self.incubation_time is not None and not isinstance(self.incubation_time, str):
-            self.incubation_time = str(self.incubation_time)
-
         if self.wavelength is not None and not isinstance(self.wavelength, float):
             self.wavelength = float(self.wavelength)
+
+        if self.temperature_celsius is not None and not isinstance(self.temperature_celsius, float):
+            self.temperature_celsius = float(self.temperature_celsius)
+
+        if self.temperature_category is not None and not isinstance(self.temperature_category, TemperatureCategoryEnum):
+            self.temperature_category = TemperatureCategoryEnum(self.temperature_category)
+
+        if self.duration_hours is not None and not isinstance(self.duration_hours, float):
+            self.duration_hours = float(self.duration_hours)
+
+        if self.hold_start_time is not None and not isinstance(self.hold_start_time, XSDDateTime):
+            self.hold_start_time = XSDDateTime(self.hold_start_time)
+
+        if self.hold_end_time is not None and not isinstance(self.hold_end_time, XSDDateTime):
+            self.hold_end_time = XSDDateTime(self.hold_end_time)
 
         super().__post_init__(**kwargs)
 
@@ -4360,7 +4409,7 @@ class BulkDensityProduct(ProcessedData):
     name: str = None
     s3_key: str = None
     measure_type: Optional[Union[str, "ProductMeasureType"]] = None
-    bulk_density_id: Optional[Union[str, QuantityValueId]] = None
+    bulk_density: Optional[float] = None
     flag: Optional[Union[str, "ProcessedDataFlag"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -4372,11 +4421,589 @@ class BulkDensityProduct(ProcessedData):
         if self.measure_type is not None and not isinstance(self.measure_type, ProductMeasureType):
             self.measure_type = ProductMeasureType(self.measure_type)
 
-        if self.bulk_density_id is not None and not isinstance(self.bulk_density_id, QuantityValueId):
-            self.bulk_density_id = QuantityValueId(self.bulk_density_id)
+        if self.bulk_density is not None and not isinstance(self.bulk_density, float):
+            self.bulk_density = float(self.bulk_density)
 
         if self.flag is not None and not isinstance(self.flag, ProcessedDataFlag):
             self.flag = ProcessedDataFlag(self.flag)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CMMICPMSDigestionProduct(ProcessedData):
+    """
+    ICP-MS results from a sample digestion targeting critical minerals and materials.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["CMMICPMSDigestionProduct"]
+    class_class_curie: ClassVar[str] = "basalt_schema:CMMICPMSDigestionProduct"
+    class_name: ClassVar[str] = "CMM_ICPMS_DigestionProduct"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.CMMICPMSDigestionProduct
+
+    id: Union[str, CMMICPMSDigestionProductId] = None
+    name: str = None
+    s3_key: str = None
+    measure_type: Optional[Union[str, "ProductMeasureType"]] = None
+    results_from_ms_processing: Optional[Union[str, MassSpectrometryDataProcessingActivityId]] = None
+    Al_ug_per_g: Optional[float] = None
+    Ba_ug_per_g: Optional[float] = None
+    Ca_ug_per_g: Optional[float] = None
+    Ce_ug_per_g: Optional[float] = None
+    Co_ug_per_g: Optional[float] = None
+    Cr_ug_per_g: Optional[float] = None
+    Cu_ug_per_g: Optional[float] = None
+    Dy_ug_per_g: Optional[float] = None
+    Er_ug_per_g: Optional[float] = None
+    Eu_ug_per_g: Optional[float] = None
+    Fe_ug_per_g: Optional[float] = None
+    Gd_ug_per_g: Optional[float] = None
+    Ho_ug_per_g: Optional[float] = None
+    K_ug_per_g: Optional[float] = None
+    La_ug_per_g: Optional[float] = None
+    Li_ug_per_g: Optional[float] = None
+    Lu_ug_per_g: Optional[float] = None
+    Mg_ug_per_g: Optional[float] = None
+    Mn_ug_per_g: Optional[float] = None
+    Mo_ug_per_g: Optional[float] = None
+    Nd_ug_per_g: Optional[float] = None
+    Ni_ug_per_g: Optional[float] = None
+    Pr_ug_per_g: Optional[float] = None
+    Sc_ug_per_g: Optional[float] = None
+    Si_ug_per_g: Optional[float] = None
+    Sm_ug_per_g: Optional[float] = None
+    Sr_ug_per_g: Optional[float] = None
+    Tb_ug_per_g: Optional[float] = None
+    Tm_ug_per_g: Optional[float] = None
+    Y_ug_per_g: Optional[float] = None
+    Yb_ug_per_g: Optional[float] = None
+    Zn_ug_per_g: Optional[float] = None
+    flag_Al: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ba: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ca: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ce: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Co: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Cr: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Cu: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Dy: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Er: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Eu: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Fe: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Gd: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ho: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_K: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_La: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Li: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Lu: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Mg: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Mn: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Mo: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Nd: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ni: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Pr: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Sc: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Si: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Sm: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Sr: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Tb: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Tm: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Y: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Yb: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Zn: Optional[Union[str, "ProcessedDataFlag"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, CMMICPMSDigestionProductId):
+            self.id = CMMICPMSDigestionProductId(self.id)
+
+        if self.measure_type is not None and not isinstance(self.measure_type, ProductMeasureType):
+            self.measure_type = ProductMeasureType(self.measure_type)
+
+        if self.results_from_ms_processing is not None and not isinstance(self.results_from_ms_processing, MassSpectrometryDataProcessingActivityId):
+            self.results_from_ms_processing = MassSpectrometryDataProcessingActivityId(self.results_from_ms_processing)
+
+        if self.Al_ug_per_g is not None and not isinstance(self.Al_ug_per_g, float):
+            self.Al_ug_per_g = float(self.Al_ug_per_g)
+
+        if self.Ba_ug_per_g is not None and not isinstance(self.Ba_ug_per_g, float):
+            self.Ba_ug_per_g = float(self.Ba_ug_per_g)
+
+        if self.Ca_ug_per_g is not None and not isinstance(self.Ca_ug_per_g, float):
+            self.Ca_ug_per_g = float(self.Ca_ug_per_g)
+
+        if self.Ce_ug_per_g is not None and not isinstance(self.Ce_ug_per_g, float):
+            self.Ce_ug_per_g = float(self.Ce_ug_per_g)
+
+        if self.Co_ug_per_g is not None and not isinstance(self.Co_ug_per_g, float):
+            self.Co_ug_per_g = float(self.Co_ug_per_g)
+
+        if self.Cr_ug_per_g is not None and not isinstance(self.Cr_ug_per_g, float):
+            self.Cr_ug_per_g = float(self.Cr_ug_per_g)
+
+        if self.Cu_ug_per_g is not None and not isinstance(self.Cu_ug_per_g, float):
+            self.Cu_ug_per_g = float(self.Cu_ug_per_g)
+
+        if self.Dy_ug_per_g is not None and not isinstance(self.Dy_ug_per_g, float):
+            self.Dy_ug_per_g = float(self.Dy_ug_per_g)
+
+        if self.Er_ug_per_g is not None and not isinstance(self.Er_ug_per_g, float):
+            self.Er_ug_per_g = float(self.Er_ug_per_g)
+
+        if self.Eu_ug_per_g is not None and not isinstance(self.Eu_ug_per_g, float):
+            self.Eu_ug_per_g = float(self.Eu_ug_per_g)
+
+        if self.Fe_ug_per_g is not None and not isinstance(self.Fe_ug_per_g, float):
+            self.Fe_ug_per_g = float(self.Fe_ug_per_g)
+
+        if self.Gd_ug_per_g is not None and not isinstance(self.Gd_ug_per_g, float):
+            self.Gd_ug_per_g = float(self.Gd_ug_per_g)
+
+        if self.Ho_ug_per_g is not None and not isinstance(self.Ho_ug_per_g, float):
+            self.Ho_ug_per_g = float(self.Ho_ug_per_g)
+
+        if self.K_ug_per_g is not None and not isinstance(self.K_ug_per_g, float):
+            self.K_ug_per_g = float(self.K_ug_per_g)
+
+        if self.La_ug_per_g is not None and not isinstance(self.La_ug_per_g, float):
+            self.La_ug_per_g = float(self.La_ug_per_g)
+
+        if self.Li_ug_per_g is not None and not isinstance(self.Li_ug_per_g, float):
+            self.Li_ug_per_g = float(self.Li_ug_per_g)
+
+        if self.Lu_ug_per_g is not None and not isinstance(self.Lu_ug_per_g, float):
+            self.Lu_ug_per_g = float(self.Lu_ug_per_g)
+
+        if self.Mg_ug_per_g is not None and not isinstance(self.Mg_ug_per_g, float):
+            self.Mg_ug_per_g = float(self.Mg_ug_per_g)
+
+        if self.Mn_ug_per_g is not None and not isinstance(self.Mn_ug_per_g, float):
+            self.Mn_ug_per_g = float(self.Mn_ug_per_g)
+
+        if self.Mo_ug_per_g is not None and not isinstance(self.Mo_ug_per_g, float):
+            self.Mo_ug_per_g = float(self.Mo_ug_per_g)
+
+        if self.Nd_ug_per_g is not None and not isinstance(self.Nd_ug_per_g, float):
+            self.Nd_ug_per_g = float(self.Nd_ug_per_g)
+
+        if self.Ni_ug_per_g is not None and not isinstance(self.Ni_ug_per_g, float):
+            self.Ni_ug_per_g = float(self.Ni_ug_per_g)
+
+        if self.Pr_ug_per_g is not None and not isinstance(self.Pr_ug_per_g, float):
+            self.Pr_ug_per_g = float(self.Pr_ug_per_g)
+
+        if self.Sc_ug_per_g is not None and not isinstance(self.Sc_ug_per_g, float):
+            self.Sc_ug_per_g = float(self.Sc_ug_per_g)
+
+        if self.Si_ug_per_g is not None and not isinstance(self.Si_ug_per_g, float):
+            self.Si_ug_per_g = float(self.Si_ug_per_g)
+
+        if self.Sm_ug_per_g is not None and not isinstance(self.Sm_ug_per_g, float):
+            self.Sm_ug_per_g = float(self.Sm_ug_per_g)
+
+        if self.Sr_ug_per_g is not None and not isinstance(self.Sr_ug_per_g, float):
+            self.Sr_ug_per_g = float(self.Sr_ug_per_g)
+
+        if self.Tb_ug_per_g is not None and not isinstance(self.Tb_ug_per_g, float):
+            self.Tb_ug_per_g = float(self.Tb_ug_per_g)
+
+        if self.Tm_ug_per_g is not None and not isinstance(self.Tm_ug_per_g, float):
+            self.Tm_ug_per_g = float(self.Tm_ug_per_g)
+
+        if self.Y_ug_per_g is not None and not isinstance(self.Y_ug_per_g, float):
+            self.Y_ug_per_g = float(self.Y_ug_per_g)
+
+        if self.Yb_ug_per_g is not None and not isinstance(self.Yb_ug_per_g, float):
+            self.Yb_ug_per_g = float(self.Yb_ug_per_g)
+
+        if self.Zn_ug_per_g is not None and not isinstance(self.Zn_ug_per_g, float):
+            self.Zn_ug_per_g = float(self.Zn_ug_per_g)
+
+        if self.flag_Al is not None and not isinstance(self.flag_Al, ProcessedDataFlag):
+            self.flag_Al = ProcessedDataFlag(self.flag_Al)
+
+        if self.flag_Ba is not None and not isinstance(self.flag_Ba, ProcessedDataFlag):
+            self.flag_Ba = ProcessedDataFlag(self.flag_Ba)
+
+        if self.flag_Ca is not None and not isinstance(self.flag_Ca, ProcessedDataFlag):
+            self.flag_Ca = ProcessedDataFlag(self.flag_Ca)
+
+        if self.flag_Ce is not None and not isinstance(self.flag_Ce, ProcessedDataFlag):
+            self.flag_Ce = ProcessedDataFlag(self.flag_Ce)
+
+        if self.flag_Co is not None and not isinstance(self.flag_Co, ProcessedDataFlag):
+            self.flag_Co = ProcessedDataFlag(self.flag_Co)
+
+        if self.flag_Cr is not None and not isinstance(self.flag_Cr, ProcessedDataFlag):
+            self.flag_Cr = ProcessedDataFlag(self.flag_Cr)
+
+        if self.flag_Cu is not None and not isinstance(self.flag_Cu, ProcessedDataFlag):
+            self.flag_Cu = ProcessedDataFlag(self.flag_Cu)
+
+        if self.flag_Dy is not None and not isinstance(self.flag_Dy, ProcessedDataFlag):
+            self.flag_Dy = ProcessedDataFlag(self.flag_Dy)
+
+        if self.flag_Er is not None and not isinstance(self.flag_Er, ProcessedDataFlag):
+            self.flag_Er = ProcessedDataFlag(self.flag_Er)
+
+        if self.flag_Eu is not None and not isinstance(self.flag_Eu, ProcessedDataFlag):
+            self.flag_Eu = ProcessedDataFlag(self.flag_Eu)
+
+        if self.flag_Fe is not None and not isinstance(self.flag_Fe, ProcessedDataFlag):
+            self.flag_Fe = ProcessedDataFlag(self.flag_Fe)
+
+        if self.flag_Gd is not None and not isinstance(self.flag_Gd, ProcessedDataFlag):
+            self.flag_Gd = ProcessedDataFlag(self.flag_Gd)
+
+        if self.flag_Ho is not None and not isinstance(self.flag_Ho, ProcessedDataFlag):
+            self.flag_Ho = ProcessedDataFlag(self.flag_Ho)
+
+        if self.flag_K is not None and not isinstance(self.flag_K, ProcessedDataFlag):
+            self.flag_K = ProcessedDataFlag(self.flag_K)
+
+        if self.flag_La is not None and not isinstance(self.flag_La, ProcessedDataFlag):
+            self.flag_La = ProcessedDataFlag(self.flag_La)
+
+        if self.flag_Li is not None and not isinstance(self.flag_Li, ProcessedDataFlag):
+            self.flag_Li = ProcessedDataFlag(self.flag_Li)
+
+        if self.flag_Lu is not None and not isinstance(self.flag_Lu, ProcessedDataFlag):
+            self.flag_Lu = ProcessedDataFlag(self.flag_Lu)
+
+        if self.flag_Mg is not None and not isinstance(self.flag_Mg, ProcessedDataFlag):
+            self.flag_Mg = ProcessedDataFlag(self.flag_Mg)
+
+        if self.flag_Mn is not None and not isinstance(self.flag_Mn, ProcessedDataFlag):
+            self.flag_Mn = ProcessedDataFlag(self.flag_Mn)
+
+        if self.flag_Mo is not None and not isinstance(self.flag_Mo, ProcessedDataFlag):
+            self.flag_Mo = ProcessedDataFlag(self.flag_Mo)
+
+        if self.flag_Nd is not None and not isinstance(self.flag_Nd, ProcessedDataFlag):
+            self.flag_Nd = ProcessedDataFlag(self.flag_Nd)
+
+        if self.flag_Ni is not None and not isinstance(self.flag_Ni, ProcessedDataFlag):
+            self.flag_Ni = ProcessedDataFlag(self.flag_Ni)
+
+        if self.flag_Pr is not None and not isinstance(self.flag_Pr, ProcessedDataFlag):
+            self.flag_Pr = ProcessedDataFlag(self.flag_Pr)
+
+        if self.flag_Sc is not None and not isinstance(self.flag_Sc, ProcessedDataFlag):
+            self.flag_Sc = ProcessedDataFlag(self.flag_Sc)
+
+        if self.flag_Si is not None and not isinstance(self.flag_Si, ProcessedDataFlag):
+            self.flag_Si = ProcessedDataFlag(self.flag_Si)
+
+        if self.flag_Sm is not None and not isinstance(self.flag_Sm, ProcessedDataFlag):
+            self.flag_Sm = ProcessedDataFlag(self.flag_Sm)
+
+        if self.flag_Sr is not None and not isinstance(self.flag_Sr, ProcessedDataFlag):
+            self.flag_Sr = ProcessedDataFlag(self.flag_Sr)
+
+        if self.flag_Tb is not None and not isinstance(self.flag_Tb, ProcessedDataFlag):
+            self.flag_Tb = ProcessedDataFlag(self.flag_Tb)
+
+        if self.flag_Tm is not None and not isinstance(self.flag_Tm, ProcessedDataFlag):
+            self.flag_Tm = ProcessedDataFlag(self.flag_Tm)
+
+        if self.flag_Y is not None and not isinstance(self.flag_Y, ProcessedDataFlag):
+            self.flag_Y = ProcessedDataFlag(self.flag_Y)
+
+        if self.flag_Yb is not None and not isinstance(self.flag_Yb, ProcessedDataFlag):
+            self.flag_Yb = ProcessedDataFlag(self.flag_Yb)
+
+        if self.flag_Zn is not None and not isinstance(self.flag_Zn, ProcessedDataFlag):
+            self.flag_Zn = ProcessedDataFlag(self.flag_Zn)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CMMICPMSExtractionProduct(ProcessedData):
+    """
+    ICP-MS results from a sample extraction targeting critical minerals and materials.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["CMMICPMSExtractionProduct"]
+    class_class_curie: ClassVar[str] = "basalt_schema:CMMICPMSExtractionProduct"
+    class_name: ClassVar[str] = "CMM_ICPMS_ExtractionProduct"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.CMMICPMSExtractionProduct
+
+    id: Union[str, CMMICPMSExtractionProductId] = None
+    name: str = None
+    s3_key: str = None
+    measure_type: Optional[Union[str, "ProductMeasureType"]] = None
+    results_from_ms_processing: Optional[Union[str, MassSpectrometryDataProcessingActivityId]] = None
+    Al_ug_per_g: Optional[float] = None
+    Ba_ug_per_g: Optional[float] = None
+    Ca_ug_per_g: Optional[float] = None
+    Ce_ug_per_g: Optional[float] = None
+    Co_ug_per_g: Optional[float] = None
+    Cr_ug_per_g: Optional[float] = None
+    Cu_ug_per_g: Optional[float] = None
+    Dy_ug_per_g: Optional[float] = None
+    Er_ug_per_g: Optional[float] = None
+    Eu_ug_per_g: Optional[float] = None
+    Fe_ug_per_g: Optional[float] = None
+    Gd_ug_per_g: Optional[float] = None
+    Ho_ug_per_g: Optional[float] = None
+    K_ug_per_g: Optional[float] = None
+    La_ug_per_g: Optional[float] = None
+    Li_ug_per_g: Optional[float] = None
+    Lu_ug_per_g: Optional[float] = None
+    Mg_ug_per_g: Optional[float] = None
+    Mn_ug_per_g: Optional[float] = None
+    Mo_ug_per_g: Optional[float] = None
+    Nd_ug_per_g: Optional[float] = None
+    Ni_ug_per_g: Optional[float] = None
+    Pr_ug_per_g: Optional[float] = None
+    Sc_ug_per_g: Optional[float] = None
+    Si_ug_per_g: Optional[float] = None
+    Sm_ug_per_g: Optional[float] = None
+    Sr_ug_per_g: Optional[float] = None
+    Tb_ug_per_g: Optional[float] = None
+    Tm_ug_per_g: Optional[float] = None
+    Y_ug_per_g: Optional[float] = None
+    Yb_ug_per_g: Optional[float] = None
+    Zn_ug_per_g: Optional[float] = None
+    flag_Al: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ba: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ca: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ce: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Co: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Cr: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Cu: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Dy: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Er: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Eu: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Fe: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Gd: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ho: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_K: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_La: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Li: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Lu: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Mg: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Mn: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Mo: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Nd: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ni: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Pr: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Sc: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Si: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Sm: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Sr: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Tb: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Tm: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Y: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Yb: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Zn: Optional[Union[str, "ProcessedDataFlag"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, CMMICPMSExtractionProductId):
+            self.id = CMMICPMSExtractionProductId(self.id)
+
+        if self.measure_type is not None and not isinstance(self.measure_type, ProductMeasureType):
+            self.measure_type = ProductMeasureType(self.measure_type)
+
+        if self.results_from_ms_processing is not None and not isinstance(self.results_from_ms_processing, MassSpectrometryDataProcessingActivityId):
+            self.results_from_ms_processing = MassSpectrometryDataProcessingActivityId(self.results_from_ms_processing)
+
+        if self.Al_ug_per_g is not None and not isinstance(self.Al_ug_per_g, float):
+            self.Al_ug_per_g = float(self.Al_ug_per_g)
+
+        if self.Ba_ug_per_g is not None and not isinstance(self.Ba_ug_per_g, float):
+            self.Ba_ug_per_g = float(self.Ba_ug_per_g)
+
+        if self.Ca_ug_per_g is not None and not isinstance(self.Ca_ug_per_g, float):
+            self.Ca_ug_per_g = float(self.Ca_ug_per_g)
+
+        if self.Ce_ug_per_g is not None and not isinstance(self.Ce_ug_per_g, float):
+            self.Ce_ug_per_g = float(self.Ce_ug_per_g)
+
+        if self.Co_ug_per_g is not None and not isinstance(self.Co_ug_per_g, float):
+            self.Co_ug_per_g = float(self.Co_ug_per_g)
+
+        if self.Cr_ug_per_g is not None and not isinstance(self.Cr_ug_per_g, float):
+            self.Cr_ug_per_g = float(self.Cr_ug_per_g)
+
+        if self.Cu_ug_per_g is not None and not isinstance(self.Cu_ug_per_g, float):
+            self.Cu_ug_per_g = float(self.Cu_ug_per_g)
+
+        if self.Dy_ug_per_g is not None and not isinstance(self.Dy_ug_per_g, float):
+            self.Dy_ug_per_g = float(self.Dy_ug_per_g)
+
+        if self.Er_ug_per_g is not None and not isinstance(self.Er_ug_per_g, float):
+            self.Er_ug_per_g = float(self.Er_ug_per_g)
+
+        if self.Eu_ug_per_g is not None and not isinstance(self.Eu_ug_per_g, float):
+            self.Eu_ug_per_g = float(self.Eu_ug_per_g)
+
+        if self.Fe_ug_per_g is not None and not isinstance(self.Fe_ug_per_g, float):
+            self.Fe_ug_per_g = float(self.Fe_ug_per_g)
+
+        if self.Gd_ug_per_g is not None and not isinstance(self.Gd_ug_per_g, float):
+            self.Gd_ug_per_g = float(self.Gd_ug_per_g)
+
+        if self.Ho_ug_per_g is not None and not isinstance(self.Ho_ug_per_g, float):
+            self.Ho_ug_per_g = float(self.Ho_ug_per_g)
+
+        if self.K_ug_per_g is not None and not isinstance(self.K_ug_per_g, float):
+            self.K_ug_per_g = float(self.K_ug_per_g)
+
+        if self.La_ug_per_g is not None and not isinstance(self.La_ug_per_g, float):
+            self.La_ug_per_g = float(self.La_ug_per_g)
+
+        if self.Li_ug_per_g is not None and not isinstance(self.Li_ug_per_g, float):
+            self.Li_ug_per_g = float(self.Li_ug_per_g)
+
+        if self.Lu_ug_per_g is not None and not isinstance(self.Lu_ug_per_g, float):
+            self.Lu_ug_per_g = float(self.Lu_ug_per_g)
+
+        if self.Mg_ug_per_g is not None and not isinstance(self.Mg_ug_per_g, float):
+            self.Mg_ug_per_g = float(self.Mg_ug_per_g)
+
+        if self.Mn_ug_per_g is not None and not isinstance(self.Mn_ug_per_g, float):
+            self.Mn_ug_per_g = float(self.Mn_ug_per_g)
+
+        if self.Mo_ug_per_g is not None and not isinstance(self.Mo_ug_per_g, float):
+            self.Mo_ug_per_g = float(self.Mo_ug_per_g)
+
+        if self.Nd_ug_per_g is not None and not isinstance(self.Nd_ug_per_g, float):
+            self.Nd_ug_per_g = float(self.Nd_ug_per_g)
+
+        if self.Ni_ug_per_g is not None and not isinstance(self.Ni_ug_per_g, float):
+            self.Ni_ug_per_g = float(self.Ni_ug_per_g)
+
+        if self.Pr_ug_per_g is not None and not isinstance(self.Pr_ug_per_g, float):
+            self.Pr_ug_per_g = float(self.Pr_ug_per_g)
+
+        if self.Sc_ug_per_g is not None and not isinstance(self.Sc_ug_per_g, float):
+            self.Sc_ug_per_g = float(self.Sc_ug_per_g)
+
+        if self.Si_ug_per_g is not None and not isinstance(self.Si_ug_per_g, float):
+            self.Si_ug_per_g = float(self.Si_ug_per_g)
+
+        if self.Sm_ug_per_g is not None and not isinstance(self.Sm_ug_per_g, float):
+            self.Sm_ug_per_g = float(self.Sm_ug_per_g)
+
+        if self.Sr_ug_per_g is not None and not isinstance(self.Sr_ug_per_g, float):
+            self.Sr_ug_per_g = float(self.Sr_ug_per_g)
+
+        if self.Tb_ug_per_g is not None and not isinstance(self.Tb_ug_per_g, float):
+            self.Tb_ug_per_g = float(self.Tb_ug_per_g)
+
+        if self.Tm_ug_per_g is not None and not isinstance(self.Tm_ug_per_g, float):
+            self.Tm_ug_per_g = float(self.Tm_ug_per_g)
+
+        if self.Y_ug_per_g is not None and not isinstance(self.Y_ug_per_g, float):
+            self.Y_ug_per_g = float(self.Y_ug_per_g)
+
+        if self.Yb_ug_per_g is not None and not isinstance(self.Yb_ug_per_g, float):
+            self.Yb_ug_per_g = float(self.Yb_ug_per_g)
+
+        if self.Zn_ug_per_g is not None and not isinstance(self.Zn_ug_per_g, float):
+            self.Zn_ug_per_g = float(self.Zn_ug_per_g)
+
+        if self.flag_Al is not None and not isinstance(self.flag_Al, ProcessedDataFlag):
+            self.flag_Al = ProcessedDataFlag(self.flag_Al)
+
+        if self.flag_Ba is not None and not isinstance(self.flag_Ba, ProcessedDataFlag):
+            self.flag_Ba = ProcessedDataFlag(self.flag_Ba)
+
+        if self.flag_Ca is not None and not isinstance(self.flag_Ca, ProcessedDataFlag):
+            self.flag_Ca = ProcessedDataFlag(self.flag_Ca)
+
+        if self.flag_Ce is not None and not isinstance(self.flag_Ce, ProcessedDataFlag):
+            self.flag_Ce = ProcessedDataFlag(self.flag_Ce)
+
+        if self.flag_Co is not None and not isinstance(self.flag_Co, ProcessedDataFlag):
+            self.flag_Co = ProcessedDataFlag(self.flag_Co)
+
+        if self.flag_Cr is not None and not isinstance(self.flag_Cr, ProcessedDataFlag):
+            self.flag_Cr = ProcessedDataFlag(self.flag_Cr)
+
+        if self.flag_Cu is not None and not isinstance(self.flag_Cu, ProcessedDataFlag):
+            self.flag_Cu = ProcessedDataFlag(self.flag_Cu)
+
+        if self.flag_Dy is not None and not isinstance(self.flag_Dy, ProcessedDataFlag):
+            self.flag_Dy = ProcessedDataFlag(self.flag_Dy)
+
+        if self.flag_Er is not None and not isinstance(self.flag_Er, ProcessedDataFlag):
+            self.flag_Er = ProcessedDataFlag(self.flag_Er)
+
+        if self.flag_Eu is not None and not isinstance(self.flag_Eu, ProcessedDataFlag):
+            self.flag_Eu = ProcessedDataFlag(self.flag_Eu)
+
+        if self.flag_Fe is not None and not isinstance(self.flag_Fe, ProcessedDataFlag):
+            self.flag_Fe = ProcessedDataFlag(self.flag_Fe)
+
+        if self.flag_Gd is not None and not isinstance(self.flag_Gd, ProcessedDataFlag):
+            self.flag_Gd = ProcessedDataFlag(self.flag_Gd)
+
+        if self.flag_Ho is not None and not isinstance(self.flag_Ho, ProcessedDataFlag):
+            self.flag_Ho = ProcessedDataFlag(self.flag_Ho)
+
+        if self.flag_K is not None and not isinstance(self.flag_K, ProcessedDataFlag):
+            self.flag_K = ProcessedDataFlag(self.flag_K)
+
+        if self.flag_La is not None and not isinstance(self.flag_La, ProcessedDataFlag):
+            self.flag_La = ProcessedDataFlag(self.flag_La)
+
+        if self.flag_Li is not None and not isinstance(self.flag_Li, ProcessedDataFlag):
+            self.flag_Li = ProcessedDataFlag(self.flag_Li)
+
+        if self.flag_Lu is not None and not isinstance(self.flag_Lu, ProcessedDataFlag):
+            self.flag_Lu = ProcessedDataFlag(self.flag_Lu)
+
+        if self.flag_Mg is not None and not isinstance(self.flag_Mg, ProcessedDataFlag):
+            self.flag_Mg = ProcessedDataFlag(self.flag_Mg)
+
+        if self.flag_Mn is not None and not isinstance(self.flag_Mn, ProcessedDataFlag):
+            self.flag_Mn = ProcessedDataFlag(self.flag_Mn)
+
+        if self.flag_Mo is not None and not isinstance(self.flag_Mo, ProcessedDataFlag):
+            self.flag_Mo = ProcessedDataFlag(self.flag_Mo)
+
+        if self.flag_Nd is not None and not isinstance(self.flag_Nd, ProcessedDataFlag):
+            self.flag_Nd = ProcessedDataFlag(self.flag_Nd)
+
+        if self.flag_Ni is not None and not isinstance(self.flag_Ni, ProcessedDataFlag):
+            self.flag_Ni = ProcessedDataFlag(self.flag_Ni)
+
+        if self.flag_Pr is not None and not isinstance(self.flag_Pr, ProcessedDataFlag):
+            self.flag_Pr = ProcessedDataFlag(self.flag_Pr)
+
+        if self.flag_Sc is not None and not isinstance(self.flag_Sc, ProcessedDataFlag):
+            self.flag_Sc = ProcessedDataFlag(self.flag_Sc)
+
+        if self.flag_Si is not None and not isinstance(self.flag_Si, ProcessedDataFlag):
+            self.flag_Si = ProcessedDataFlag(self.flag_Si)
+
+        if self.flag_Sm is not None and not isinstance(self.flag_Sm, ProcessedDataFlag):
+            self.flag_Sm = ProcessedDataFlag(self.flag_Sm)
+
+        if self.flag_Sr is not None and not isinstance(self.flag_Sr, ProcessedDataFlag):
+            self.flag_Sr = ProcessedDataFlag(self.flag_Sr)
+
+        if self.flag_Tb is not None and not isinstance(self.flag_Tb, ProcessedDataFlag):
+            self.flag_Tb = ProcessedDataFlag(self.flag_Tb)
+
+        if self.flag_Tm is not None and not isinstance(self.flag_Tm, ProcessedDataFlag):
+            self.flag_Tm = ProcessedDataFlag(self.flag_Tm)
+
+        if self.flag_Y is not None and not isinstance(self.flag_Y, ProcessedDataFlag):
+            self.flag_Y = ProcessedDataFlag(self.flag_Y)
+
+        if self.flag_Yb is not None and not isinstance(self.flag_Yb, ProcessedDataFlag):
+            self.flag_Yb = ProcessedDataFlag(self.flag_Yb)
+
+        if self.flag_Zn is not None and not isinstance(self.flag_Zn, ProcessedDataFlag):
+            self.flag_Zn = ProcessedDataFlag(self.flag_Zn)
 
         super().__post_init__(**kwargs)
 
@@ -4398,10 +5025,10 @@ class ElementalAnalysisProduct(ProcessedData):
     name: str = None
     s3_key: str = None
     measure_type: Optional[Union[str, "ProductMeasureType"]] = None
-    total_carbon_id: Optional[Union[str, QuantityValueId]] = None
-    total_nitrogen_id: Optional[Union[str, QuantityValueId]] = None
-    total_kjeldahl_nitrogen_id: Optional[Union[str, QuantityValueId]] = None
-    total_sulfur_id: Optional[Union[str, QuantityValueId]] = None
+    total_carbon: Optional[float] = None
+    total_nitrogen: Optional[float] = None
+    total_kjeldahl_nitrogen: Optional[float] = None
+    total_sulfur: Optional[float] = None
     flag_total_carbon: Optional[Union[str, "ProcessedDataFlag"]] = None
     flag_total_nitrogen: Optional[Union[str, "ProcessedDataFlag"]] = None
     flag_tkn: Optional[Union[str, "ProcessedDataFlag"]] = None
@@ -4416,17 +5043,17 @@ class ElementalAnalysisProduct(ProcessedData):
         if self.measure_type is not None and not isinstance(self.measure_type, ProductMeasureType):
             self.measure_type = ProductMeasureType(self.measure_type)
 
-        if self.total_carbon_id is not None and not isinstance(self.total_carbon_id, QuantityValueId):
-            self.total_carbon_id = QuantityValueId(self.total_carbon_id)
+        if self.total_carbon is not None and not isinstance(self.total_carbon, float):
+            self.total_carbon = float(self.total_carbon)
 
-        if self.total_nitrogen_id is not None and not isinstance(self.total_nitrogen_id, QuantityValueId):
-            self.total_nitrogen_id = QuantityValueId(self.total_nitrogen_id)
+        if self.total_nitrogen is not None and not isinstance(self.total_nitrogen, float):
+            self.total_nitrogen = float(self.total_nitrogen)
 
-        if self.total_kjeldahl_nitrogen_id is not None and not isinstance(self.total_kjeldahl_nitrogen_id, QuantityValueId):
-            self.total_kjeldahl_nitrogen_id = QuantityValueId(self.total_kjeldahl_nitrogen_id)
+        if self.total_kjeldahl_nitrogen is not None and not isinstance(self.total_kjeldahl_nitrogen, float):
+            self.total_kjeldahl_nitrogen = float(self.total_kjeldahl_nitrogen)
 
-        if self.total_sulfur_id is not None and not isinstance(self.total_sulfur_id, QuantityValueId):
-            self.total_sulfur_id = QuantityValueId(self.total_sulfur_id)
+        if self.total_sulfur is not None and not isinstance(self.total_sulfur, float):
+            self.total_sulfur = float(self.total_sulfur)
 
         if self.flag_total_carbon is not None and not isinstance(self.flag_total_carbon, ProcessedDataFlag):
             self.flag_total_carbon = ProcessedDataFlag(self.flag_total_carbon)
@@ -4459,7 +5086,7 @@ class EnzymeProduct(ProcessedData):
     name: str = None
     s3_key: str = None
     measure_type: Optional[Union[str, "ProductMeasureType"]] = None
-    beta_glucosidase_ug_pnp_per_g_per_h_id: Optional[Union[str, QuantityValueId]] = None
+    beta_glucosidase_ug_pnp_per_g_per_h: Optional[float] = None
     flag: Optional[Union[str, "ProcessedDataFlag"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -4471,8 +5098,8 @@ class EnzymeProduct(ProcessedData):
         if self.measure_type is not None and not isinstance(self.measure_type, ProductMeasureType):
             self.measure_type = ProductMeasureType(self.measure_type)
 
-        if self.beta_glucosidase_ug_pnp_per_g_per_h_id is not None and not isinstance(self.beta_glucosidase_ug_pnp_per_g_per_h_id, QuantityValueId):
-            self.beta_glucosidase_ug_pnp_per_g_per_h_id = QuantityValueId(self.beta_glucosidase_ug_pnp_per_g_per_h_id)
+        if self.beta_glucosidase_ug_pnp_per_g_per_h is not None and not isinstance(self.beta_glucosidase_ug_pnp_per_g_per_h, float):
+            self.beta_glucosidase_ug_pnp_per_g_per_h = float(self.beta_glucosidase_ug_pnp_per_g_per_h)
 
         if self.flag is not None and not isinstance(self.flag, ProcessedDataFlag):
             self.flag = ProcessedDataFlag(self.flag)
@@ -4497,7 +5124,7 @@ class GWCMoistureProduct(ProcessedData):
     name: str = None
     s3_key: str = None
     measure_type: Optional[Union[str, "ProductMeasureType"]] = None
-    gwc_percent_id: Optional[Union[str, QuantityValueId]] = None
+    gwc_percent: Optional[float] = None
     flag: Optional[Union[str, "ProcessedDataFlag"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -4509,8 +5136,8 @@ class GWCMoistureProduct(ProcessedData):
         if self.measure_type is not None and not isinstance(self.measure_type, ProductMeasureType):
             self.measure_type = ProductMeasureType(self.measure_type)
 
-        if self.gwc_percent_id is not None and not isinstance(self.gwc_percent_id, QuantityValueId):
-            self.gwc_percent_id = QuantityValueId(self.gwc_percent_id)
+        if self.gwc_percent is not None and not isinstance(self.gwc_percent, float):
+            self.gwc_percent = float(self.gwc_percent)
 
         if self.flag is not None and not isinstance(self.flag, ProcessedDataFlag):
             self.flag = ProcessedDataFlag(self.flag)
@@ -4585,18 +5212,18 @@ class IonsAnalysisProduct(ProcessedData):
     name: str = None
     s3_key: str = None
     measure_type: Optional[Union[str, "ProductMeasureType"]] = None
-    sulfate_id: Optional[Union[str, QuantityValueId]] = None
-    boron_id: Optional[Union[str, QuantityValueId]] = None
-    zinc_id: Optional[Union[str, QuantityValueId]] = None
-    manganate_id: Optional[Union[str, QuantityValueId]] = None
-    copper_id: Optional[Union[str, QuantityValueId]] = None
-    iron_id: Optional[Union[str, QuantityValueId]] = None
-    calcium_id: Optional[Union[str, QuantityValueId]] = None
-    magnesium_id: Optional[Union[str, QuantityValueId]] = None
-    sodium_id: Optional[Union[str, QuantityValueId]] = None
-    potassium_id: Optional[Union[str, QuantityValueId]] = None
-    total_bases_id: Optional[Union[str, QuantityValueId]] = None
-    cation_exchange_capacity_id: Optional[Union[str, QuantityValueId]] = None
+    sulfate: Optional[float] = None
+    boron: Optional[float] = None
+    zinc: Optional[float] = None
+    manganate: Optional[float] = None
+    copper: Optional[float] = None
+    iron: Optional[float] = None
+    calcium: Optional[float] = None
+    magnesium: Optional[float] = None
+    sodium: Optional[float] = None
+    potassium: Optional[float] = None
+    total_bases: Optional[float] = None
+    cation_exchange_capacity: Optional[float] = None
     flag_sulfate: Optional[Union[str, "ProcessedDataFlag"]] = None
     flag_boron: Optional[Union[str, "ProcessedDataFlag"]] = None
     flag_zinc: Optional[Union[str, "ProcessedDataFlag"]] = None
@@ -4619,41 +5246,41 @@ class IonsAnalysisProduct(ProcessedData):
         if self.measure_type is not None and not isinstance(self.measure_type, ProductMeasureType):
             self.measure_type = ProductMeasureType(self.measure_type)
 
-        if self.sulfate_id is not None and not isinstance(self.sulfate_id, QuantityValueId):
-            self.sulfate_id = QuantityValueId(self.sulfate_id)
+        if self.sulfate is not None and not isinstance(self.sulfate, float):
+            self.sulfate = float(self.sulfate)
 
-        if self.boron_id is not None and not isinstance(self.boron_id, QuantityValueId):
-            self.boron_id = QuantityValueId(self.boron_id)
+        if self.boron is not None and not isinstance(self.boron, float):
+            self.boron = float(self.boron)
 
-        if self.zinc_id is not None and not isinstance(self.zinc_id, QuantityValueId):
-            self.zinc_id = QuantityValueId(self.zinc_id)
+        if self.zinc is not None and not isinstance(self.zinc, float):
+            self.zinc = float(self.zinc)
 
-        if self.manganate_id is not None and not isinstance(self.manganate_id, QuantityValueId):
-            self.manganate_id = QuantityValueId(self.manganate_id)
+        if self.manganate is not None and not isinstance(self.manganate, float):
+            self.manganate = float(self.manganate)
 
-        if self.copper_id is not None and not isinstance(self.copper_id, QuantityValueId):
-            self.copper_id = QuantityValueId(self.copper_id)
+        if self.copper is not None and not isinstance(self.copper, float):
+            self.copper = float(self.copper)
 
-        if self.iron_id is not None and not isinstance(self.iron_id, QuantityValueId):
-            self.iron_id = QuantityValueId(self.iron_id)
+        if self.iron is not None and not isinstance(self.iron, float):
+            self.iron = float(self.iron)
 
-        if self.calcium_id is not None and not isinstance(self.calcium_id, QuantityValueId):
-            self.calcium_id = QuantityValueId(self.calcium_id)
+        if self.calcium is not None and not isinstance(self.calcium, float):
+            self.calcium = float(self.calcium)
 
-        if self.magnesium_id is not None and not isinstance(self.magnesium_id, QuantityValueId):
-            self.magnesium_id = QuantityValueId(self.magnesium_id)
+        if self.magnesium is not None and not isinstance(self.magnesium, float):
+            self.magnesium = float(self.magnesium)
 
-        if self.sodium_id is not None and not isinstance(self.sodium_id, QuantityValueId):
-            self.sodium_id = QuantityValueId(self.sodium_id)
+        if self.sodium is not None and not isinstance(self.sodium, float):
+            self.sodium = float(self.sodium)
 
-        if self.potassium_id is not None and not isinstance(self.potassium_id, QuantityValueId):
-            self.potassium_id = QuantityValueId(self.potassium_id)
+        if self.potassium is not None and not isinstance(self.potassium, float):
+            self.potassium = float(self.potassium)
 
-        if self.total_bases_id is not None and not isinstance(self.total_bases_id, QuantityValueId):
-            self.total_bases_id = QuantityValueId(self.total_bases_id)
+        if self.total_bases is not None and not isinstance(self.total_bases, float):
+            self.total_bases = float(self.total_bases)
 
-        if self.cation_exchange_capacity_id is not None and not isinstance(self.cation_exchange_capacity_id, QuantityValueId):
-            self.cation_exchange_capacity_id = QuantityValueId(self.cation_exchange_capacity_id)
+        if self.cation_exchange_capacity is not None and not isinstance(self.cation_exchange_capacity, float):
+            self.cation_exchange_capacity = float(self.cation_exchange_capacity)
 
         if self.flag_sulfate is not None and not isinstance(self.flag_sulfate, ProcessedDataFlag):
             self.flag_sulfate = ProcessedDataFlag(self.flag_sulfate)
@@ -4695,25 +5322,28 @@ class IonsAnalysisProduct(ProcessedData):
 
 
 @dataclass(repr=False)
-class MAOMProduct(YAMLRoot):
+class HClExtOMProduct(ProcessedData):
     """
-    Mineral-Associated Organic Matter (MAOM) analysis product, typically derived via HCl extraction and TOC/TN
+    HCl-extractable organic matter (HClExtOM) analysis product, typically derived via HCl extraction and TOC/TN
     measurement.
-    Individual QC flags for each measurement using ProcessedDataFlag enum. TO BE RENAMED TO HClExtOMProduct
+    Individual QC flags for each measurement using ProcessedDataFlag enum.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["MAOMProduct"]
-    class_class_curie: ClassVar[str] = "basalt_schema:MAOMProduct"
-    class_name: ClassVar[str] = "MAOMProduct"
-    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.MAOMProduct
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["HClExtOMProduct"]
+    class_class_curie: ClassVar[str] = "basalt_schema:HClExtOMProduct"
+    class_name: ClassVar[str] = "HClExtOMProduct"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.HClExtOMProduct
 
-    id: Union[str, MAOMProductId] = None
+    id: Union[str, HClExtOMProductId] = None
+    name: str = None
+    s3_key: str = None
     measure_type: Optional[Union[str, "ProductMeasureType"]] = None
     replicate: Optional[int] = None
-    total_organic_carbon_id: Optional[Union[str, QuantityValueId]] = None
+    produced_by_toctn_run: Optional[Union[str, TOCTNDataGenerationActivityId]] = None
+    total_organic_carbon: Optional[float] = None
     total_organic_carbon_avg: Optional[float] = None
-    total_nitrogen_id: Optional[Union[str, QuantityValueId]] = None
+    total_nitrogen: Optional[float] = None
     total_nitrogen_avg: Optional[float] = None
     flag_toc: Optional[Union[str, "ProcessedDataFlag"]] = None
     flag_tn: Optional[Union[str, "ProcessedDataFlag"]] = None
@@ -4723,8 +5353,8 @@ class MAOMProduct(YAMLRoot):
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
-        if not isinstance(self.id, MAOMProductId):
-            self.id = MAOMProductId(self.id)
+        if not isinstance(self.id, HClExtOMProductId):
+            self.id = HClExtOMProductId(self.id)
 
         if self.measure_type is not None and not isinstance(self.measure_type, ProductMeasureType):
             self.measure_type = ProductMeasureType(self.measure_type)
@@ -4732,14 +5362,17 @@ class MAOMProduct(YAMLRoot):
         if self.replicate is not None and not isinstance(self.replicate, int):
             self.replicate = int(self.replicate)
 
-        if self.total_organic_carbon_id is not None and not isinstance(self.total_organic_carbon_id, QuantityValueId):
-            self.total_organic_carbon_id = QuantityValueId(self.total_organic_carbon_id)
+        if self.produced_by_toctn_run is not None and not isinstance(self.produced_by_toctn_run, TOCTNDataGenerationActivityId):
+            self.produced_by_toctn_run = TOCTNDataGenerationActivityId(self.produced_by_toctn_run)
+
+        if self.total_organic_carbon is not None and not isinstance(self.total_organic_carbon, float):
+            self.total_organic_carbon = float(self.total_organic_carbon)
 
         if self.total_organic_carbon_avg is not None and not isinstance(self.total_organic_carbon_avg, float):
             self.total_organic_carbon_avg = float(self.total_organic_carbon_avg)
 
-        if self.total_nitrogen_id is not None and not isinstance(self.total_nitrogen_id, QuantityValueId):
-            self.total_nitrogen_id = QuantityValueId(self.total_nitrogen_id)
+        if self.total_nitrogen is not None and not isinstance(self.total_nitrogen, float):
+            self.total_nitrogen = float(self.total_nitrogen)
 
         if self.total_nitrogen_avg is not None and not isinstance(self.total_nitrogen_avg, float):
             self.total_nitrogen_avg = float(self.total_nitrogen_avg)
@@ -4778,9 +5411,9 @@ class MicrobialBiomassProduct(ProcessedData):
     s3_key: str = None
     measure_type: Optional[Union[str, "ProductMeasureType"]] = None
     replicate: Optional[int] = None
-    mbc_id: Optional[Union[str, QuantityValueId]] = None
+    mbc: Optional[float] = None
     mbc_avg: Optional[float] = None
-    mbn_id: Optional[Union[str, QuantityValueId]] = None
+    mbn: Optional[float] = None
     mbn_avg: Optional[float] = None
     flag_mbc: Optional[Union[str, "ProcessedDataFlag"]] = None
     flag_mbn: Optional[Union[str, "ProcessedDataFlag"]] = None
@@ -4799,14 +5432,14 @@ class MicrobialBiomassProduct(ProcessedData):
         if self.replicate is not None and not isinstance(self.replicate, int):
             self.replicate = int(self.replicate)
 
-        if self.mbc_id is not None and not isinstance(self.mbc_id, QuantityValueId):
-            self.mbc_id = QuantityValueId(self.mbc_id)
+        if self.mbc is not None and not isinstance(self.mbc, float):
+            self.mbc = float(self.mbc)
 
         if self.mbc_avg is not None and not isinstance(self.mbc_avg, float):
             self.mbc_avg = float(self.mbc_avg)
 
-        if self.mbn_id is not None and not isinstance(self.mbn_id, QuantityValueId):
-            self.mbn_id = QuantityValueId(self.mbn_id)
+        if self.mbn is not None and not isinstance(self.mbn, float):
+            self.mbn = float(self.mbn)
 
         if self.mbn_avg is not None and not isinstance(self.mbn_avg, float):
             self.mbn_avg = float(self.mbn_avg)
@@ -4844,9 +5477,9 @@ class NitrogenAnalysisProduct(ProcessedData):
     s3_key: str = None
     measure_type: Optional[Union[str, "ProductMeasureType"]] = None
     replicate: Optional[int] = None
-    no3_n_id: Optional[Union[str, QuantityValueId]] = None
+    no3_n: Optional[float] = None
     no3_n_avg: Optional[float] = None
-    nh4_n_id: Optional[Union[str, QuantityValueId]] = None
+    nh4_n: Optional[float] = None
     nh4_n_avg: Optional[float] = None
     flag_no3n: Optional[Union[str, "ProcessedDataFlag"]] = None
     flag_nh4n: Optional[Union[str, "ProcessedDataFlag"]] = None
@@ -4865,14 +5498,14 @@ class NitrogenAnalysisProduct(ProcessedData):
         if self.replicate is not None and not isinstance(self.replicate, int):
             self.replicate = int(self.replicate)
 
-        if self.no3_n_id is not None and not isinstance(self.no3_n_id, QuantityValueId):
-            self.no3_n_id = QuantityValueId(self.no3_n_id)
+        if self.no3_n is not None and not isinstance(self.no3_n, float):
+            self.no3_n = float(self.no3_n)
 
         if self.no3_n_avg is not None and not isinstance(self.no3_n_avg, float):
             self.no3_n_avg = float(self.no3_n_avg)
 
-        if self.nh4_n_id is not None and not isinstance(self.nh4_n_id, QuantityValueId):
-            self.nh4_n_id = QuantityValueId(self.nh4_n_id)
+        if self.nh4_n is not None and not isinstance(self.nh4_n, float):
+            self.nh4_n = float(self.nh4_n)
 
         if self.nh4_n_avg is not None and not isinstance(self.nh4_n_avg, float):
             self.nh4_n_avg = float(self.nh4_n_avg)
@@ -4911,7 +5544,7 @@ class PhosphorusAnalysisProduct(ProcessedData):
     measure_type: Optional[Union[str, "ProductMeasureType"]] = None
     replicate: Optional[int] = None
     extraction_method: Optional[str] = None
-    phosphorus_id: Optional[Union[str, QuantityValueId]] = None
+    phosphorus: Optional[float] = None
     phosphorus_avg: Optional[float] = None
     flag: Optional[Union[str, "ProcessedDataFlag"]] = None
     flag_avg: Optional[Union[str, "ProcessedDataFlag"]] = None
@@ -4931,8 +5564,8 @@ class PhosphorusAnalysisProduct(ProcessedData):
         if self.extraction_method is not None and not isinstance(self.extraction_method, str):
             self.extraction_method = str(self.extraction_method)
 
-        if self.phosphorus_id is not None and not isinstance(self.phosphorus_id, QuantityValueId):
-            self.phosphorus_id = QuantityValueId(self.phosphorus_id)
+        if self.phosphorus is not None and not isinstance(self.phosphorus, float):
+            self.phosphorus = float(self.phosphorus)
 
         if self.phosphorus_avg is not None and not isinstance(self.phosphorus_avg, float):
             self.phosphorus_avg = float(self.phosphorus_avg)
@@ -4984,6 +5617,184 @@ class RespirationProduct(ProcessedData):
 
 
 @dataclass(repr=False)
+class RhizoICPMSDigestionProduct(ProcessedData):
+    """
+    ICP-MS results from a sample digestion targeting critical minerals and materials in rhizosphere samples.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["RhizoICPMSDigestionProduct"]
+    class_class_curie: ClassVar[str] = "basalt_schema:RhizoICPMSDigestionProduct"
+    class_name: ClassVar[str] = "Rhizo_ICPMS_DigestionProduct"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.RhizoICPMSDigestionProduct
+
+    id: Union[str, RhizoICPMSDigestionProductId] = None
+    name: str = None
+    s3_key: str = None
+    measure_type: Optional[Union[str, "ProductMeasureType"]] = None
+    results_from_ms_processing: Optional[Union[str, MassSpectrometryDataProcessingActivityId]] = None
+    Al_ug_per_g: Optional[float] = None
+    Ca_ug_per_g: Optional[float] = None
+    Co_ug_per_g: Optional[float] = None
+    Cu_ug_per_g: Optional[float] = None
+    Fe_ug_per_g: Optional[float] = None
+    K_ug_per_g: Optional[float] = None
+    Mg_ug_per_g: Optional[float] = None
+    Mn_ug_per_g: Optional[float] = None
+    Ni_ug_per_g: Optional[float] = None
+    P_ug_per_g: Optional[float] = None
+    S_ug_per_g: Optional[float] = None
+    Zn_ug_per_g: Optional[float] = None
+    flag_Al: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ca: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Co: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Cu: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Fe: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_K: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Mg: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Mn: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ni: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_P: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_S: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Zn: Optional[Union[str, "ProcessedDataFlag"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, RhizoICPMSDigestionProductId):
+            self.id = RhizoICPMSDigestionProductId(self.id)
+
+        if self.measure_type is not None and not isinstance(self.measure_type, ProductMeasureType):
+            self.measure_type = ProductMeasureType(self.measure_type)
+
+        if self.results_from_ms_processing is not None and not isinstance(self.results_from_ms_processing, MassSpectrometryDataProcessingActivityId):
+            self.results_from_ms_processing = MassSpectrometryDataProcessingActivityId(self.results_from_ms_processing)
+
+        if self.Al_ug_per_g is not None and not isinstance(self.Al_ug_per_g, float):
+            self.Al_ug_per_g = float(self.Al_ug_per_g)
+
+        if self.Ca_ug_per_g is not None and not isinstance(self.Ca_ug_per_g, float):
+            self.Ca_ug_per_g = float(self.Ca_ug_per_g)
+
+        if self.Co_ug_per_g is not None and not isinstance(self.Co_ug_per_g, float):
+            self.Co_ug_per_g = float(self.Co_ug_per_g)
+
+        if self.Cu_ug_per_g is not None and not isinstance(self.Cu_ug_per_g, float):
+            self.Cu_ug_per_g = float(self.Cu_ug_per_g)
+
+        if self.Fe_ug_per_g is not None and not isinstance(self.Fe_ug_per_g, float):
+            self.Fe_ug_per_g = float(self.Fe_ug_per_g)
+
+        if self.K_ug_per_g is not None and not isinstance(self.K_ug_per_g, float):
+            self.K_ug_per_g = float(self.K_ug_per_g)
+
+        if self.Mg_ug_per_g is not None and not isinstance(self.Mg_ug_per_g, float):
+            self.Mg_ug_per_g = float(self.Mg_ug_per_g)
+
+        if self.Mn_ug_per_g is not None and not isinstance(self.Mn_ug_per_g, float):
+            self.Mn_ug_per_g = float(self.Mn_ug_per_g)
+
+        if self.Ni_ug_per_g is not None and not isinstance(self.Ni_ug_per_g, float):
+            self.Ni_ug_per_g = float(self.Ni_ug_per_g)
+
+        if self.P_ug_per_g is not None and not isinstance(self.P_ug_per_g, float):
+            self.P_ug_per_g = float(self.P_ug_per_g)
+
+        if self.S_ug_per_g is not None and not isinstance(self.S_ug_per_g, float):
+            self.S_ug_per_g = float(self.S_ug_per_g)
+
+        if self.Zn_ug_per_g is not None and not isinstance(self.Zn_ug_per_g, float):
+            self.Zn_ug_per_g = float(self.Zn_ug_per_g)
+
+        if self.flag_Al is not None and not isinstance(self.flag_Al, ProcessedDataFlag):
+            self.flag_Al = ProcessedDataFlag(self.flag_Al)
+
+        if self.flag_Ca is not None and not isinstance(self.flag_Ca, ProcessedDataFlag):
+            self.flag_Ca = ProcessedDataFlag(self.flag_Ca)
+
+        if self.flag_Co is not None and not isinstance(self.flag_Co, ProcessedDataFlag):
+            self.flag_Co = ProcessedDataFlag(self.flag_Co)
+
+        if self.flag_Cu is not None and not isinstance(self.flag_Cu, ProcessedDataFlag):
+            self.flag_Cu = ProcessedDataFlag(self.flag_Cu)
+
+        if self.flag_Fe is not None and not isinstance(self.flag_Fe, ProcessedDataFlag):
+            self.flag_Fe = ProcessedDataFlag(self.flag_Fe)
+
+        if self.flag_K is not None and not isinstance(self.flag_K, ProcessedDataFlag):
+            self.flag_K = ProcessedDataFlag(self.flag_K)
+
+        if self.flag_Mg is not None and not isinstance(self.flag_Mg, ProcessedDataFlag):
+            self.flag_Mg = ProcessedDataFlag(self.flag_Mg)
+
+        if self.flag_Mn is not None and not isinstance(self.flag_Mn, ProcessedDataFlag):
+            self.flag_Mn = ProcessedDataFlag(self.flag_Mn)
+
+        if self.flag_Ni is not None and not isinstance(self.flag_Ni, ProcessedDataFlag):
+            self.flag_Ni = ProcessedDataFlag(self.flag_Ni)
+
+        if self.flag_P is not None and not isinstance(self.flag_P, ProcessedDataFlag):
+            self.flag_P = ProcessedDataFlag(self.flag_P)
+
+        if self.flag_S is not None and not isinstance(self.flag_S, ProcessedDataFlag):
+            self.flag_S = ProcessedDataFlag(self.flag_S)
+
+        if self.flag_Zn is not None and not isinstance(self.flag_Zn, ProcessedDataFlag):
+            self.flag_Zn = ProcessedDataFlag(self.flag_Zn)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class RhizoICPMSExtractionProduct(ProcessedData):
+    """
+    ICP-MS results from a sample extraction targeting critical minerals and materials in rhizosphere samples.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["RhizoICPMSExtractionProduct"]
+    class_class_curie: ClassVar[str] = "basalt_schema:RhizoICPMSExtractionProduct"
+    class_name: ClassVar[str] = "Rhizo_ICPMS_ExtractionProduct"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.RhizoICPMSExtractionProduct
+
+    id: Union[str, RhizoICPMSExtractionProductId] = None
+    name: str = None
+    s3_key: str = None
+    measure_type: Optional[Union[str, "ProductMeasureType"]] = None
+    results_from_ms_processing: Optional[Union[str, MassSpectrometryDataProcessingActivityId]] = None
+    Co_ug_per_g: Optional[float] = None
+    Ni_ug_per_g: Optional[float] = None
+    flag_Co: Optional[Union[str, "ProcessedDataFlag"]] = None
+    flag_Ni: Optional[Union[str, "ProcessedDataFlag"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, RhizoICPMSExtractionProductId):
+            self.id = RhizoICPMSExtractionProductId(self.id)
+
+        if self.measure_type is not None and not isinstance(self.measure_type, ProductMeasureType):
+            self.measure_type = ProductMeasureType(self.measure_type)
+
+        if self.results_from_ms_processing is not None and not isinstance(self.results_from_ms_processing, MassSpectrometryDataProcessingActivityId):
+            self.results_from_ms_processing = MassSpectrometryDataProcessingActivityId(self.results_from_ms_processing)
+
+        if self.Co_ug_per_g is not None and not isinstance(self.Co_ug_per_g, float):
+            self.Co_ug_per_g = float(self.Co_ug_per_g)
+
+        if self.Ni_ug_per_g is not None and not isinstance(self.Ni_ug_per_g, float):
+            self.Ni_ug_per_g = float(self.Ni_ug_per_g)
+
+        if self.flag_Co is not None and not isinstance(self.flag_Co, ProcessedDataFlag):
+            self.flag_Co = ProcessedDataFlag(self.flag_Co)
+
+        if self.flag_Ni is not None and not isinstance(self.flag_Ni, ProcessedDataFlag):
+            self.flag_Ni = ProcessedDataFlag(self.flag_Ni)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class TextureProduct(ProcessedData):
     """
     Soil texture analysis product, typically derived via hydrometer or similar instrument.
@@ -5000,9 +5811,9 @@ class TextureProduct(ProcessedData):
     name: str = None
     s3_key: str = None
     measure_type: Optional[Union[str, "ProductMeasureType"]] = None
-    sand_pct_id: Optional[Union[str, QuantityValueId]] = None
-    silt_pct_id: Optional[Union[str, QuantityValueId]] = None
-    clay_pct_id: Optional[Union[str, QuantityValueId]] = None
+    sand_pct: Optional[float] = None
+    silt_pct: Optional[float] = None
+    clay_pct: Optional[float] = None
     flag: Optional[Union[str, "ProcessedDataFlag"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -5014,14 +5825,14 @@ class TextureProduct(ProcessedData):
         if self.measure_type is not None and not isinstance(self.measure_type, ProductMeasureType):
             self.measure_type = ProductMeasureType(self.measure_type)
 
-        if self.sand_pct_id is not None and not isinstance(self.sand_pct_id, QuantityValueId):
-            self.sand_pct_id = QuantityValueId(self.sand_pct_id)
+        if self.sand_pct is not None and not isinstance(self.sand_pct, float):
+            self.sand_pct = float(self.sand_pct)
 
-        if self.silt_pct_id is not None and not isinstance(self.silt_pct_id, QuantityValueId):
-            self.silt_pct_id = QuantityValueId(self.silt_pct_id)
+        if self.silt_pct is not None and not isinstance(self.silt_pct, float):
+            self.silt_pct = float(self.silt_pct)
 
-        if self.clay_pct_id is not None and not isinstance(self.clay_pct_id, QuantityValueId):
-            self.clay_pct_id = QuantityValueId(self.clay_pct_id)
+        if self.clay_pct is not None and not isinstance(self.clay_pct, float):
+            self.clay_pct = float(self.clay_pct)
 
         if self.flag is not None and not isinstance(self.flag, ProcessedDataFlag):
             self.flag = ProcessedDataFlag(self.flag)
@@ -5030,7 +5841,7 @@ class TextureProduct(ProcessedData):
 
 
 @dataclass(repr=False)
-class WEOMProduct(YAMLRoot):
+class WEOMProduct(ProcessedData):
     """
     Water Extractable Organic Matter (WEOM) analysis product, typically derived via Shimadzu TOC-L or similar
     instrument.
@@ -5044,11 +5855,14 @@ class WEOMProduct(YAMLRoot):
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.WEOMProduct
 
     id: Union[str, WEOMProductId] = None
+    name: str = None
+    s3_key: str = None
     measure_type: Optional[Union[str, "ProductMeasureType"]] = None
     replicate: Optional[int] = None
-    total_organic_carbon_id: Optional[Union[str, QuantityValueId]] = None
+    produced_by_toctn_run: Optional[Union[str, TOCTNDataGenerationActivityId]] = None
+    total_organic_carbon: Optional[float] = None
     total_organic_carbon_avg: Optional[float] = None
-    total_nitrogen_id: Optional[Union[str, QuantityValueId]] = None
+    total_nitrogen: Optional[float] = None
     total_nitrogen_avg: Optional[float] = None
     flag_toc: Optional[Union[str, "ProcessedDataFlag"]] = None
     flag_tn: Optional[Union[str, "ProcessedDataFlag"]] = None
@@ -5067,14 +5881,17 @@ class WEOMProduct(YAMLRoot):
         if self.replicate is not None and not isinstance(self.replicate, int):
             self.replicate = int(self.replicate)
 
-        if self.total_organic_carbon_id is not None and not isinstance(self.total_organic_carbon_id, QuantityValueId):
-            self.total_organic_carbon_id = QuantityValueId(self.total_organic_carbon_id)
+        if self.produced_by_toctn_run is not None and not isinstance(self.produced_by_toctn_run, TOCTNDataGenerationActivityId):
+            self.produced_by_toctn_run = TOCTNDataGenerationActivityId(self.produced_by_toctn_run)
+
+        if self.total_organic_carbon is not None and not isinstance(self.total_organic_carbon, float):
+            self.total_organic_carbon = float(self.total_organic_carbon)
 
         if self.total_organic_carbon_avg is not None and not isinstance(self.total_organic_carbon_avg, float):
             self.total_organic_carbon_avg = float(self.total_organic_carbon_avg)
 
-        if self.total_nitrogen_id is not None and not isinstance(self.total_nitrogen_id, QuantityValueId):
-            self.total_nitrogen_id = QuantityValueId(self.total_nitrogen_id)
+        if self.total_nitrogen is not None and not isinstance(self.total_nitrogen, float):
+            self.total_nitrogen = float(self.total_nitrogen)
 
         if self.total_nitrogen_avg is not None and not isinstance(self.total_nitrogen_avg, float):
             self.total_nitrogen_avg = float(self.total_nitrogen_avg)
@@ -5212,7 +6029,7 @@ class XCTProduct(XRayDataProduct):
     permeability_z_um2: Optional[float] = None
     flow_rate_z_mm3_per_sec: Optional[float] = None
     tortuosity_z: Optional[float] = None
-    flag_xct: Optional[str] = None
+    flag_xct: Optional[Union[str, "ProcessedDataFlag"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -5316,8 +6133,8 @@ class XCTProduct(XRayDataProduct):
         if self.tortuosity_z is not None and not isinstance(self.tortuosity_z, float):
             self.tortuosity_z = float(self.tortuosity_z)
 
-        if self.flag_xct is not None and not isinstance(self.flag_xct, str):
-            self.flag_xct = str(self.flag_xct)
+        if self.flag_xct is not None and not isinstance(self.flag_xct, ProcessedDataFlag):
+            self.flag_xct = ProcessedDataFlag(self.flag_xct)
 
         super().__post_init__(**kwargs)
 
@@ -5896,7 +6713,7 @@ class XASMotorPosition(YAMLRoot):
     motor_index: int = None
     motor_name: Optional[str] = None
     pv: Optional[str] = None
-    position: Optional[float] = None
+    motor_position: Optional[float] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.motor_index):
@@ -5910,8 +6727,8 @@ class XASMotorPosition(YAMLRoot):
         if self.pv is not None and not isinstance(self.pv, str):
             self.pv = str(self.pv)
 
-        if self.position is not None and not isinstance(self.position, float):
-            self.position = float(self.position)
+        if self.motor_position is not None and not isinstance(self.motor_position, float):
+            self.motor_position = float(self.motor_position)
 
         super().__post_init__(**kwargs)
 
@@ -6377,6 +7194,285 @@ class RIProduct(ProcessedData):
 
 
 @dataclass(repr=False)
+class Revision(YAMLRoot):
+    """
+    Abstract base for one versioned snapshot of a processed data product for one
+    sample. Revisions are immutable; a correction is appended as a new revision.
+    Subclasses exist per data product.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["Revision"]
+    class_class_curie: ClassVar[str] = "basalt_schema:Revision"
+    class_name: ClassVar[str] = "Revision"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.Revision
+
+    id: Union[str, RevisionId] = None
+    revises: Union[str, ProcessedDataId] = None
+    version_number: int = None
+    is_current: Union[bool, Bool] = None
+    revision_date: Union[str, XSDDateTime] = None
+    schema_version: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.revises):
+            self.MissingRequiredField("revises")
+        if not isinstance(self.revises, ProcessedDataId):
+            self.revises = ProcessedDataId(self.revises)
+
+        if self._is_empty(self.version_number):
+            self.MissingRequiredField("version_number")
+        if not isinstance(self.version_number, int):
+            self.version_number = int(self.version_number)
+
+        if self._is_empty(self.is_current):
+            self.MissingRequiredField("is_current")
+        if not isinstance(self.is_current, Bool):
+            self.is_current = Bool(self.is_current)
+
+        if self._is_empty(self.revision_date):
+            self.MissingRequiredField("revision_date")
+        if not isinstance(self.revision_date, XSDDateTime):
+            self.revision_date = XSDDateTime(self.revision_date)
+
+        if self._is_empty(self.schema_version):
+            self.MissingRequiredField("schema_version")
+        if not isinstance(self.schema_version, str):
+            self.schema_version = str(self.schema_version)
+
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, RevisionId):
+            self.id = RevisionId(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class DataProductRevision(Revision):
+    """
+    A revision of a generic data product (DataProduct).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["DataProductRevision"]
+    class_class_curie: ClassVar[str] = "basalt_schema:DataProductRevision"
+    class_name: ClassVar[str] = "DataProductRevision"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.DataProductRevision
+
+    id: Union[str, DataProductRevisionId] = None
+    revises: Union[str, ProcessedDataId] = None
+    version_number: int = None
+    is_current: Union[bool, Bool] = None
+    revision_date: Union[str, XSDDateTime] = None
+    schema_version: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, DataProductRevisionId):
+            self.id = DataProductRevisionId(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class DataProcessingActivityRevision(Revision):
+    """
+    A revision of a data processing activity (DataProcessingActivity).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["DataProcessingActivityRevision"]
+    class_class_curie: ClassVar[str] = "basalt_schema:DataProcessingActivityRevision"
+    class_name: ClassVar[str] = "DataProcessingActivityRevision"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.DataProcessingActivityRevision
+
+    id: Union[str, DataProcessingActivityRevisionId] = None
+    revises: Union[str, ProcessedDataId] = None
+    version_number: int = None
+    is_current: Union[bool, Bool] = None
+    revision_date: Union[str, XSDDateTime] = None
+    schema_version: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, DataProcessingActivityRevisionId):
+            self.id = DataProcessingActivityRevisionId(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class InstrumentDataRevision(Revision):
+    """
+    A revision of an instrument (Instrument).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["InstrumentDataRevision"]
+    class_class_curie: ClassVar[str] = "basalt_schema:InstrumentDataRevision"
+    class_name: ClassVar[str] = "InstrumentDataRevision"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.InstrumentDataRevision
+
+    id: Union[str, InstrumentDataRevisionId] = None
+    revises: Union[str, ProcessedDataId] = None
+    version_number: int = None
+    is_current: Union[bool, Bool] = None
+    revision_date: Union[str, XSDDateTime] = None
+    schema_version: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, InstrumentDataRevisionId):
+            self.id = InstrumentDataRevisionId(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class DataGenerationActivityRevision(Revision):
+    """
+    A revision of a data generation activity (DataGenerationActivity).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["DataGenerationActivityRevision"]
+    class_class_curie: ClassVar[str] = "basalt_schema:DataGenerationActivityRevision"
+    class_name: ClassVar[str] = "DataGenerationActivityRevision"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.DataGenerationActivityRevision
+
+    id: Union[str, DataGenerationActivityRevisionId] = None
+    revises: Union[str, ProcessedDataId] = None
+    version_number: int = None
+    is_current: Union[bool, Bool] = None
+    revision_date: Union[str, XSDDateTime] = None
+    schema_version: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, DataGenerationActivityRevisionId):
+            self.id = DataGenerationActivityRevisionId(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class ProcessedSampleRevision(Revision):
+    """
+    A revision of a processed sample (ProcessedSample).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["ProcessedSampleRevision"]
+    class_class_curie: ClassVar[str] = "basalt_schema:ProcessedSampleRevision"
+    class_name: ClassVar[str] = "ProcessedSampleRevision"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.ProcessedSampleRevision
+
+    id: Union[str, ProcessedSampleRevisionId] = None
+    revises: Union[str, ProcessedDataId] = None
+    version_number: int = None
+    is_current: Union[bool, Bool] = None
+    revision_date: Union[str, XSDDateTime] = None
+    schema_version: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, ProcessedSampleRevisionId):
+            self.id = ProcessedSampleRevisionId(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class SampleProcessingActivityRevision(Revision):
+    """
+    A revision of a sample processing activity (SampleProcessingActivity).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["SampleProcessingActivityRevision"]
+    class_class_curie: ClassVar[str] = "basalt_schema:SampleProcessingActivityRevision"
+    class_name: ClassVar[str] = "SampleProcessingActivityRevision"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.SampleProcessingActivityRevision
+
+    id: Union[str, SampleProcessingActivityRevisionId] = None
+    revises: Union[str, ProcessedDataId] = None
+    version_number: int = None
+    is_current: Union[bool, Bool] = None
+    revision_date: Union[str, XSDDateTime] = None
+    schema_version: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, SampleProcessingActivityRevisionId):
+            self.id = SampleProcessingActivityRevisionId(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class SampleRevision(Revision):
+    """
+    A revision of a sample (Sample).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["SampleRevision"]
+    class_class_curie: ClassVar[str] = "basalt_schema:SampleRevision"
+    class_name: ClassVar[str] = "SampleRevision"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.SampleRevision
+
+    id: Union[str, SampleRevisionId] = None
+    revises: Union[str, ProcessedDataId] = None
+    version_number: int = None
+    is_current: Union[bool, Bool] = None
+    revision_date: Union[str, XSDDateTime] = None
+    schema_version: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, SampleRevisionId):
+            self.id = SampleRevisionId(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class SamplingActivityRevision(Revision):
+    """
+    A revision of a sampling activity (SamplingActivity).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["SamplingActivityRevision"]
+    class_class_curie: ClassVar[str] = "basalt_schema:SamplingActivityRevision"
+    class_name: ClassVar[str] = "SamplingActivityRevision"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.SamplingActivityRevision
+
+    id: Union[str, SamplingActivityRevisionId] = None
+    revises: Union[str, ProcessedDataId] = None
+    version_number: int = None
+    is_current: Union[bool, Bool] = None
+    revision_date: Union[str, XSDDateTime] = None
+    schema_version: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, SamplingActivityRevisionId):
+            self.id = SamplingActivityRevisionId(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class Organism(YAMLRoot):
     """
     Reference data representing a biological identity (strain, isolate,
@@ -6399,13 +7495,14 @@ class Organism(YAMLRoot):
 
     class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["Organism"]
     class_class_curie: ClassVar[str] = "basalt_schema:Organism"
-    class_name: ClassVar[str] = "organism"
+    class_name: ClassVar[str] = "Organism"
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.Organism
 
     id: Union[str, OrganismId] = None
     name: str = None
     strain_identifier: str = None
     description: Optional[str] = None
+    organism_name: Optional[str] = None
     taxonomy_id: Optional[str] = None
     host_common_name: Optional[str] = None
     host_taxid: Optional[str] = None
@@ -6446,6 +7543,9 @@ class Organism(YAMLRoot):
 
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
+
+        if self.organism_name is not None and not isinstance(self.organism_name, str):
+            self.organism_name = str(self.organism_name)
 
         if self.taxonomy_id is not None and not isinstance(self.taxonomy_id, str):
             self.taxonomy_id = str(self.taxonomy_id)
@@ -6708,15 +7808,15 @@ class Sample(YAMLRoot):
     lims_barcode: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.name):
-            self.MissingRequiredField("name")
-        if not isinstance(self.name, str):
-            self.name = str(self.name)
-
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
         if not isinstance(self.id, SampleId):
             self.id = SampleId(self.id)
+
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, str):
+            self.name = str(self.name)
 
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
@@ -11798,7 +12898,6 @@ class ProcessedSample(Sample):
 
     id: Union[str, ProcessedSampleId] = None
     name: str = None
-    storage_location: Optional[str] = None
     label_text: Optional[str] = None
     concentration_ug_per_uL: Optional[float] = None
     total_amount_ug: Optional[float] = None
@@ -11811,9 +12910,6 @@ class ProcessedSample(Sample):
             self.MissingRequiredField("id")
         if not isinstance(self.id, ProcessedSampleId):
             self.id = ProcessedSampleId(self.id)
-
-        if self.storage_location is not None and not isinstance(self.storage_location, str):
-            self.storage_location = str(self.storage_location)
 
         if self.label_text is not None and not isinstance(self.label_text, str):
             self.label_text = str(self.label_text)
@@ -11832,6 +12928,81 @@ class ProcessedSample(Sample):
 
         if self.replicate is not None and not isinstance(self.replicate, int):
             self.replicate = int(self.replicate)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class SampleStorage(YAMLRoot):
+    """
+    A record of a sample being held in storage at a temperature. One sample can
+    have many SampleStorage rows (e.g., received at 4 C, then moved to -80 C).
+
+    This is NOT a SampleProcessing step and does not go through
+    ProcessingSampleLink: storing, freezing, or thawing a sample does not change
+    its identity, so no new sample ID is issued. Freezing or drying that changes
+    the material (e.g., lyophilization, preparing a glycerol stock) is modelled
+    as SampleProcessing instead, and the resulting ProcessedSample can then have
+    its own SampleStorage rows.
+
+    This records storage at EMSL. It is separate from the submission metadata
+    on the sample itself (samp_store_temp, storage_condition, etc.), which
+    records what the submitter reported and requested.
+
+    Temperature and timing come from the HasTemperatureHold mixin, shared with
+    incubation, culture growth, and reaction steps.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["SampleStorage"]
+    class_class_curie: ClassVar[str] = "basalt_schema:SampleStorage"
+    class_name: ClassVar[str] = "SampleStorage"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.SampleStorage
+
+    id: Union[str, SampleStorageId] = None
+    source_sample: Union[str, SampleId] = None
+    storage_condition: Optional[Union[str, "StorageConditionEnum"]] = None
+    storage_condition_other: Optional[str] = None
+    substances_used: Optional[Union[dict[Union[str, SampleProcessingSubstanceId], Union[dict, "SampleProcessingSubstance"]], list[Union[dict, "SampleProcessingSubstance"]]]] = empty_dict()
+    temperature_celsius: Optional[float] = None
+    temperature_category: Optional[Union[str, "TemperatureCategoryEnum"]] = None
+    duration_hours: Optional[float] = None
+    hold_start_time: Optional[Union[str, XSDDateTime]] = None
+    hold_end_time: Optional[Union[str, XSDDateTime]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, SampleStorageId):
+            self.id = SampleStorageId(self.id)
+
+        if self._is_empty(self.source_sample):
+            self.MissingRequiredField("source_sample")
+        if not isinstance(self.source_sample, SampleId):
+            self.source_sample = SampleId(self.source_sample)
+
+        if self.storage_condition is not None and not isinstance(self.storage_condition, StorageConditionEnum):
+            self.storage_condition = StorageConditionEnum(self.storage_condition)
+
+        if self.storage_condition_other is not None and not isinstance(self.storage_condition_other, str):
+            self.storage_condition_other = str(self.storage_condition_other)
+
+        self._normalize_inlined_as_list(slot_name="substances_used", slot_type=SampleProcessingSubstance, key_name="id", keyed=True)
+
+        if self.temperature_celsius is not None and not isinstance(self.temperature_celsius, float):
+            self.temperature_celsius = float(self.temperature_celsius)
+
+        if self.temperature_category is not None and not isinstance(self.temperature_category, TemperatureCategoryEnum):
+            self.temperature_category = TemperatureCategoryEnum(self.temperature_category)
+
+        if self.duration_hours is not None and not isinstance(self.duration_hours, float):
+            self.duration_hours = float(self.duration_hours)
+
+        if self.hold_start_time is not None and not isinstance(self.hold_start_time, XSDDateTime):
+            self.hold_start_time = XSDDateTime(self.hold_start_time)
+
+        if self.hold_end_time is not None and not isinstance(self.hold_end_time, XSDDateTime):
+            self.hold_end_time = XSDDateTime(self.hold_end_time)
 
         super().__post_init__(**kwargs)
 
@@ -11889,15 +13060,15 @@ class SamplingActivity(YAMLRoot):
     sampled_at_site: Optional[Union[str, SiteId]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.name):
-            self.MissingRequiredField("name")
-        if not isinstance(self.name, str):
-            self.name = str(self.name)
-
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
         if not isinstance(self.id, SamplingActivityId):
             self.id = SamplingActivityId(self.id)
+
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, str):
+            self.name = str(self.name)
 
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
@@ -12722,13 +13893,16 @@ class ChemicalConversionProcess(SampleProcessing):
 
     id: Union[str, ChemicalConversionProcessId] = None
     name: str = None
-    duration_min: Optional[float] = None
-    temperature_celsius: Optional[float] = None
-    substances_used: Optional[Union[str, SubstancesUsedLinkId]] = None
+    substances_used: Optional[Union[dict[Union[str, SampleProcessingSubstanceId], Union[dict, "SampleProcessingSubstance"]], list[Union[dict, "SampleProcessingSubstance"]]]] = empty_dict()
     chemical_conversion_category: Optional[Union[str, "ChemicalConversionCategoryEnum"]] = None
-    digestion_method: Optional[Union[str, "DigestionMethodEnum"]] = None
+    protein_digestion_method: Optional[Union[str, "ProteinDigestionMethodEnum"]] = None
     enrichment_type: Optional[Union[str, "EnrichmentTypeEnum"]] = None
     labeling_method: Optional[Union[str, "LabelingMethodEnum"]] = None
+    temperature_celsius: Optional[float] = None
+    temperature_category: Optional[Union[str, "TemperatureCategoryEnum"]] = None
+    duration_hours: Optional[float] = None
+    hold_start_time: Optional[Union[str, XSDDateTime]] = None
+    hold_end_time: Optional[Union[str, XSDDateTime]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -12736,26 +13910,88 @@ class ChemicalConversionProcess(SampleProcessing):
         if not isinstance(self.id, ChemicalConversionProcessId):
             self.id = ChemicalConversionProcessId(self.id)
 
-        if self.duration_min is not None and not isinstance(self.duration_min, float):
-            self.duration_min = float(self.duration_min)
-
-        if self.temperature_celsius is not None and not isinstance(self.temperature_celsius, float):
-            self.temperature_celsius = float(self.temperature_celsius)
-
-        if self.substances_used is not None and not isinstance(self.substances_used, SubstancesUsedLinkId):
-            self.substances_used = SubstancesUsedLinkId(self.substances_used)
+        self._normalize_inlined_as_list(slot_name="substances_used", slot_type=SampleProcessingSubstance, key_name="id", keyed=True)
 
         if self.chemical_conversion_category is not None and not isinstance(self.chemical_conversion_category, ChemicalConversionCategoryEnum):
             self.chemical_conversion_category = ChemicalConversionCategoryEnum(self.chemical_conversion_category)
 
-        if self.digestion_method is not None and not isinstance(self.digestion_method, DigestionMethodEnum):
-            self.digestion_method = DigestionMethodEnum(self.digestion_method)
+        if self.protein_digestion_method is not None and not isinstance(self.protein_digestion_method, ProteinDigestionMethodEnum):
+            self.protein_digestion_method = ProteinDigestionMethodEnum(self.protein_digestion_method)
 
         if self.enrichment_type is not None and not isinstance(self.enrichment_type, EnrichmentTypeEnum):
             self.enrichment_type = EnrichmentTypeEnum(self.enrichment_type)
 
         if self.labeling_method is not None and not isinstance(self.labeling_method, LabelingMethodEnum):
             self.labeling_method = LabelingMethodEnum(self.labeling_method)
+
+        if self.temperature_celsius is not None and not isinstance(self.temperature_celsius, float):
+            self.temperature_celsius = float(self.temperature_celsius)
+
+        if self.temperature_category is not None and not isinstance(self.temperature_category, TemperatureCategoryEnum):
+            self.temperature_category = TemperatureCategoryEnum(self.temperature_category)
+
+        if self.duration_hours is not None and not isinstance(self.duration_hours, float):
+            self.duration_hours = float(self.duration_hours)
+
+        if self.hold_start_time is not None and not isinstance(self.hold_start_time, XSDDateTime):
+            self.hold_start_time = XSDDateTime(self.hold_start_time)
+
+        if self.hold_end_time is not None and not isinstance(self.hold_end_time, XSDDateTime):
+            self.hold_end_time = XSDDateTime(self.hold_end_time)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class Dilution(SampleProcessing):
+    """
+    A process that reduces the concentration of a target analyte in a sample by adding a diluent (e.g., water, buffer,
+    etc.). All slots may be populated; generally either starting/final concentration or dilution factor is provided.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["Dilution"]
+    class_class_curie: ClassVar[str] = "basalt_schema:Dilution"
+    class_name: ClassVar[str] = "Dilution"
+    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.Dilution
+
+    id: Union[str, DilutionId] = None
+    name: str = None
+    dilution_analyte: str = None
+    target_concentration_ug_per_ul: Optional[float] = None
+    starting_concentration_mg_per_ml: Optional[float] = None
+    final_concentration_mg_per_ml: Optional[float] = None
+    dilution_factor: Optional[float] = None
+    substances_used: Optional[Union[dict[Union[str, SampleProcessingSubstanceId], Union[dict, "SampleProcessingSubstance"]], list[Union[dict, "SampleProcessingSubstance"]]]] = empty_dict()
+    informed_by_result: Optional[Union[str, DataProductId]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, DilutionId):
+            self.id = DilutionId(self.id)
+
+        if self._is_empty(self.dilution_analyte):
+            self.MissingRequiredField("dilution_analyte")
+        if not isinstance(self.dilution_analyte, str):
+            self.dilution_analyte = str(self.dilution_analyte)
+
+        if self.target_concentration_ug_per_ul is not None and not isinstance(self.target_concentration_ug_per_ul, float):
+            self.target_concentration_ug_per_ul = float(self.target_concentration_ug_per_ul)
+
+        if self.starting_concentration_mg_per_ml is not None and not isinstance(self.starting_concentration_mg_per_ml, float):
+            self.starting_concentration_mg_per_ml = float(self.starting_concentration_mg_per_ml)
+
+        if self.final_concentration_mg_per_ml is not None and not isinstance(self.final_concentration_mg_per_ml, float):
+            self.final_concentration_mg_per_ml = float(self.final_concentration_mg_per_ml)
+
+        if self.dilution_factor is not None and not isinstance(self.dilution_factor, float):
+            self.dilution_factor = float(self.dilution_factor)
+
+        self._normalize_inlined_as_list(slot_name="substances_used", slot_type=SampleProcessingSubstance, key_name="id", keyed=True)
+
+        if self.informed_by_result is not None and not isinstance(self.informed_by_result, DataProductId):
+            self.informed_by_result = DataProductId(self.informed_by_result)
 
         super().__post_init__(**kwargs)
 
@@ -12774,10 +14010,10 @@ class Extraction(SampleProcessing):
 
     id: Union[str, ExtractionId] = None
     name: str = None
-    substances_used: Optional[Union[str, SubstancesUsedLinkId]] = None
+    substances_used: Optional[Union[dict[Union[str, SampleProcessingSubstanceId], Union[dict, "SampleProcessingSubstance"]], list[Union[dict, "SampleProcessingSubstance"]]]] = empty_dict()
     starting_mass_mg: Optional[float] = None
-    extraction_target: Optional[Union[Union[str, "AnalyteCategoryEnum"], list[Union[str, "AnalyteCategoryEnum"]]]] = empty_list()
     extraction_method: Optional[Union[str, "ExtractionMethodEnum"]] = None
+    extraction_target: Optional[Union[Union[str, "AnalyteCategoryEnum"], list[Union[str, "AnalyteCategoryEnum"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -12785,18 +14021,17 @@ class Extraction(SampleProcessing):
         if not isinstance(self.id, ExtractionId):
             self.id = ExtractionId(self.id)
 
-        if self.substances_used is not None and not isinstance(self.substances_used, SubstancesUsedLinkId):
-            self.substances_used = SubstancesUsedLinkId(self.substances_used)
+        self._normalize_inlined_as_list(slot_name="substances_used", slot_type=SampleProcessingSubstance, key_name="id", keyed=True)
 
         if self.starting_mass_mg is not None and not isinstance(self.starting_mass_mg, float):
             self.starting_mass_mg = float(self.starting_mass_mg)
 
+        if self.extraction_method is not None and not isinstance(self.extraction_method, ExtractionMethodEnum):
+            self.extraction_method = ExtractionMethodEnum(self.extraction_method)
+
         if not isinstance(self.extraction_target, list):
             self.extraction_target = [self.extraction_target] if self.extraction_target is not None else []
         self.extraction_target = [v if isinstance(v, AnalyteCategoryEnum) else AnalyteCategoryEnum(v) for v in self.extraction_target]
-
-        if self.extraction_method is not None and not isinstance(self.extraction_method, ExtractionMethodEnum):
-            self.extraction_method = ExtractionMethodEnum(self.extraction_method)
 
         super().__post_init__(**kwargs)
 
@@ -12958,38 +14193,11 @@ class PoolingProcess(SampleProcessing):
 
 
 @dataclass(repr=False)
-class SubstancesUsedLink(YAMLRoot):
-    """
-    A link between a SampleProcessing activity and a PortionOfSubstance that was used in it.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["SubstancesUsedLink"]
-    class_class_curie: ClassVar[str] = "basalt_schema:SubstancesUsedLink"
-    class_name: ClassVar[str] = "SubstancesUsedLink"
-    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.SubstancesUsedLink
-
-    id: Union[str, SubstancesUsedLinkId] = None
-    sample_processing_substance: Optional[Union[str, SampleProcessingSubstanceId]] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, SubstancesUsedLinkId):
-            self.id = SubstancesUsedLinkId(self.id)
-
-        if self.sample_processing_substance is not None and not isinstance(self.sample_processing_substance, SampleProcessingSubstanceId):
-            self.sample_processing_substance = SampleProcessingSubstanceId(self.sample_processing_substance)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
 class SampleProcessingSubstance(YAMLRoot):
     """
-    A portion of a substance with specific characteristics, as used in a SampleProcessing activity. Multiple
-    substances may be used in a single SampleProcessing activity, and the same substance may be used in multiple
-    SampleProcessing activities.
+    A portion of a substance with specific characteristics, as used in a SampleProcessing activity. Each record
+    describes one use: an activity owns its substances through its substances_used slot, and the volume and
+    concentrations here belong to that use only.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -13084,7 +14292,7 @@ class ResuspensionProcess(SampleProcessing):
     name: str = None
     lims_protocol_instance_id: Optional[int] = None
     final_vol_ml: Optional[float] = None
-    substances_used: Optional[Union[str, SubstancesUsedLinkId]] = None
+    substances_used: Optional[Union[dict[Union[str, SampleProcessingSubstanceId], Union[dict, SampleProcessingSubstance]], list[Union[dict, SampleProcessingSubstance]]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -13098,8 +14306,7 @@ class ResuspensionProcess(SampleProcessing):
         if self.final_vol_ml is not None and not isinstance(self.final_vol_ml, float):
             self.final_vol_ml = float(self.final_vol_ml)
 
-        if self.substances_used is not None and not isinstance(self.substances_used, SubstancesUsedLinkId):
-            self.substances_used = SubstancesUsedLinkId(self.substances_used)
+        self._normalize_inlined_as_list(slot_name="substances_used", slot_type=SampleProcessingSubstance, key_name="id", keyed=True)
 
         super().__post_init__(**kwargs)
 
@@ -13269,8 +14476,8 @@ class ProjectParticipant(YAMLRoot):
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.ProjectParticipant
 
     id: Union[str, ProjectParticipantId] = None
-    role: Union[str, "NexusRoleEnum"] = None
     person: Union[str, PersonValueId] = None
+    role: Union[str, "NexusRoleEnum"] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -13278,15 +14485,15 @@ class ProjectParticipant(YAMLRoot):
         if not isinstance(self.id, ProjectParticipantId):
             self.id = ProjectParticipantId(self.id)
 
-        if self._is_empty(self.role):
-            self.MissingRequiredField("role")
-        if not isinstance(self.role, NexusRoleEnum):
-            self.role = NexusRoleEnum(self.role)
-
         if self._is_empty(self.person):
             self.MissingRequiredField("person")
         if not isinstance(self.person, PersonValueId):
             self.person = PersonValueId(self.person)
+
+        if self._is_empty(self.role):
+            self.MissingRequiredField("role")
+        if not isinstance(self.role, NexusRoleEnum):
+            self.role = NexusRoleEnum(self.role)
 
         super().__post_init__(**kwargs)
 
@@ -13334,16 +14541,10 @@ class TimestampValue(YAMLRoot):
     class_name: ClassVar[str] = "TimestampValue"
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.TimestampValue
 
-    id: Union[str, TimestampValueId] = None
     description: Optional[str] = None
     has_raw_value: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, TimestampValueId):
-            self.id = TimestampValueId(self.id)
-
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
@@ -13368,17 +14569,11 @@ class TextValue(YAMLRoot):
     class_name: ClassVar[str] = "TextValue"
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.TextValue
 
-    id: Union[str, TextValueId] = None
     description: Optional[str] = None
     language: Optional[str] = None
     has_raw_value: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, TextValueId):
-            self.id = TextValueId(self.id)
-
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
@@ -13400,18 +14595,12 @@ class SoftwareControlledTermValue(YAMLRoot):
     class_name: ClassVar[str] = "SoftwareControlledTermValue"
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.SoftwareControlledTermValue
 
-    id: Union[str, SoftwareControlledTermValueId] = None
     name: str = None
     version: str = None
     description: Optional[str] = None
     has_raw_value: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, SoftwareControlledTermValueId):
-            self.id = SoftwareControlledTermValueId(self.id)
-
         if self._is_empty(self.name):
             self.MissingRequiredField("name")
         if not isinstance(self.name, str):
@@ -13440,7 +14629,6 @@ class ControlledTermValue(YAMLRoot):
     class_name: ClassVar[str] = "ControlledTermValue"
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.ControlledTermValue
 
-    id: Union[str, ControlledTermValueId] = None
     description: Optional[str] = None
     has_raw_value: Optional[str] = None
     term: Optional[str] = None
@@ -13448,11 +14636,6 @@ class ControlledTermValue(YAMLRoot):
     controlled_term_provider: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, ControlledTermValueId):
-            self.id = ControlledTermValueId(self.id)
-
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
@@ -13526,7 +14709,10 @@ class PersonValue(YAMLRoot):
 @dataclass(repr=False)
 class QuantityValue(YAMLRoot):
     """
-    A quantity value with numeric value and optional unit
+    A quantity value with numeric value and its own unit. Use only for slots
+    whose unit can differ from record to record (e.g. provider-supplied
+    values); lab data products with protocol-fixed units use range: double
+    with unit.ucum_code instead. See docs/background/units.md.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -13535,7 +14721,6 @@ class QuantityValue(YAMLRoot):
     class_name: ClassVar[str] = "QuantityValue"
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.QuantityValue
 
-    id: Union[str, QuantityValueId] = None
     description: Optional[str] = None
     has_value_unit: Optional[str] = None
     has_unit: Optional[str] = None
@@ -13545,11 +14730,6 @@ class QuantityValue(YAMLRoot):
     has_raw_value: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, QuantityValueId):
-            self.id = QuantityValueId(self.id)
-
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
@@ -13583,7 +14763,6 @@ class ConditioningValue(YAMLRoot):
     class_name: ClassVar[str] = "ConditioningValue"
     class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.ConditioningValue
 
-    id: Union[str, ConditioningValueId] = None
     source_material: Optional[str] = None
     instrument: Optional[str] = None
     gas: Optional[str] = None
@@ -13591,11 +14770,6 @@ class ConditioningValue(YAMLRoot):
     has_raw_value: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, ConditioningValueId):
-            self.id = ConditioningValueId(self.id)
-
         if self.source_material is not None and not isinstance(self.source_material, str):
             self.source_material = str(self.source_material)
 
@@ -13610,51 +14784,6 @@ class ConditioningValue(YAMLRoot):
 
         if self.has_raw_value is not None and not isinstance(self.has_raw_value, str):
             self.has_raw_value = str(self.has_raw_value)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class ZipDownload(YAMLRoot):
-    """
-    A zip download record, capturing the details of a zip file download event.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BASALT_SCHEMA["ZipDownload"]
-    class_class_curie: ClassVar[str] = "basalt_schema:ZipDownload"
-    class_name: ClassVar[str] = "zipDownload"
-    class_model_uri: ClassVar[URIRef] = BASALT_SCHEMA.ZipDownload
-
-    id: Union[str, ZipDownloadId] = None
-    time: Union[str, XSDDateTime] = None
-    user: str = None
-    files: int = None
-    packages: Optional[str] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, ZipDownloadId):
-            self.id = ZipDownloadId(self.id)
-
-        if self._is_empty(self.time):
-            self.MissingRequiredField("time")
-        if not isinstance(self.time, XSDDateTime):
-            self.time = XSDDateTime(self.time)
-
-        if self._is_empty(self.user):
-            self.MissingRequiredField("user")
-        if not isinstance(self.user, str):
-            self.user = str(self.user)
-
-        if self._is_empty(self.files):
-            self.MissingRequiredField("files")
-        if not isinstance(self.files, int):
-            self.files = int(self.files)
-
-        if self.packages is not None and not isinstance(self.packages, str):
-            self.packages = str(self.packages)
 
         super().__post_init__(**kwargs)
 
@@ -13804,7 +14933,7 @@ class AnalysisTypeEnum(EnumDefinitionImpl):
 
 class AnalyteCategoryEnum(EnumDefinitionImpl):
     """
-    bundling common terms for different omics types by biomolecule being analyzed
+    Bundling terms for common analytes
     """
     dna = PermissibleValue(text="dna")
     rna = PermissibleValue(text="rna")
@@ -13812,11 +14941,12 @@ class AnalyteCategoryEnum(EnumDefinitionImpl):
     metabolite = PermissibleValue(text="metabolite")
     lipid = PermissibleValue(text="lipid")
     natural_organic_matter = PermissibleValue(text="natural_organic_matter")
+    cmm = PermissibleValue(text="cmm")
     unknown = PermissibleValue(text="unknown")
 
     _defn = EnumDefinition(
         name="AnalyteCategoryEnum",
-        description="bundling common terms for different omics types by biomolecule being analyzed",
+        description="Bundling terms for common analytes",
     )
 
 class AnnotationDatabaseEnum(EnumDefinitionImpl):
@@ -13923,6 +15053,10 @@ class ChemicalConversionCategoryEnum(EnumDefinitionImpl):
         text="protease_cleavage",
         description="""an enzymatic cleavage which relies on an enzyme with protease activity to act on proteins and to produce polypeptides (protein fragments).""",
         meaning=OBI["0600056"])
+    microwave_digestion = PermissibleValue(
+        text="microwave_digestion",
+        description="""a digestion process that uses microwave energy to heat the sample and reagents to accelerate the digestion of the sample.""",
+        meaning=CHMO["0001496"])
 
     _defn = EnumDefinition(
         name="ChemicalConversionCategoryEnum",
@@ -13962,6 +15096,9 @@ class ChemicalEntityEnum(EnumDefinitionImpl):
     deionized_water = PermissibleValue(
         text="deionized_water",
         meaning=CHEBI["15377"])
+    DTPA = PermissibleValue(
+        text="DTPA",
+        meaning=CHEBI["35739"])
     ethanol = PermissibleValue(
         text="ethanol",
         meaning=CHEBI["16236"])
@@ -14152,7 +15289,7 @@ class DeviceTypeEnum(EnumDefinitionImpl):
         name="DeviceTypeEnum",
     )
 
-class DigestionMethodEnum(EnumDefinitionImpl):
+class ProteinDigestionMethodEnum(EnumDefinitionImpl):
     """
     Named protein digestion methods used in sample preparation.
     """
@@ -14170,7 +15307,7 @@ class DigestionMethodEnum(EnumDefinitionImpl):
         description="Other digestion method not otherwise specified.")
 
     _defn = EnumDefinition(
-        name="DigestionMethodEnum",
+        name="ProteinDigestionMethodEnum",
         description="Named protein digestion methods used in sample preparation.",
     )
 
@@ -14356,6 +15493,12 @@ class ExtractionMethodEnum(EnumDefinitionImpl):
     other = PermissibleValue(
         text="other",
         description="Other extraction method not otherwise specified.")
+    monet_weom = PermissibleValue(
+        text="monet_weom",
+        description="Water extraction method for organic matter used for MONet samples")
+    monet_heom = PermissibleValue(
+        text="monet_heom",
+        description="Hydrochloric acid extraction method for organic matter used for MONet samples")
 
     _defn = EnumDefinition(
         name="ExtractionMethodEnum",
@@ -14653,6 +15796,7 @@ class IonizationSourceEnum(EnumDefinitionImpl):
     atmospheric_pressure_photo_ionization = PermissibleValue(text="atmospheric_pressure_photo_ionization")
     atmospheric_pressure_chemical_ionization = PermissibleValue(text="atmospheric_pressure_chemical_ionization")
     electron_ionization = PermissibleValue(text="electron_ionization")
+    plasma_ionization = PermissibleValue(text="plasma_ionization")
 
     _defn = EnumDefinition(
         name="IonizationSourceEnum",
@@ -14953,6 +16097,8 @@ class ModelEnum(EnumDefinitionImpl):
     solarix_15T = PermissibleValue(text="solarix_15T")
     agilent_8890A = PermissibleValue(text="agilent_8890A")
     agilent_7980A = PermissibleValue(text="agilent_7980A")
+    agilent_7500 = PermissibleValue(text="agilent_7500")
+    thermo_element_xr = PermissibleValue(text="thermo_element_xr")
     vortex_genie_2 = PermissibleValue(text="vortex_genie_2")
     novaseq = PermissibleValue(text="novaseq")
     novaseq_6000 = PermissibleValue(
@@ -15397,18 +16543,43 @@ class PolarityEnum(EnumDefinitionImpl):
     )
 
 class ProcessedDataFlag(EnumDefinitionImpl):
-
-    Below_Detection = PermissibleValue(text="Below_Detection")
-    Below_Reporting_Limit = PermissibleValue(text="Below_Reporting_Limit")
+    """
+    Data quality flags for processed data product values; a blank flag means no flag. Definitions follow the
+    Flag_Definitions tab of the lab column sheet (Column_Descriptions.xlsx).
+    """
+    Below_Detection = PermissibleValue(
+        text="Below_Detection",
+        description="All replicates for the sample were below the method detection limit.")
+    Below_Reporting_Limit = PermissibleValue(
+        text="Below_Reporting_Limit",
+        description="Value was below the reporting limit of the analytical method.")
     High_Background = PermissibleValue(text="High_Background")
-    Out_of_Range = PermissibleValue(text="Out_of_Range")
+    Out_of_Range = PermissibleValue(
+        text="Out_of_Range",
+        description="Measured value fell outside the physically plausible range for the variable and was removed.")
     Outlier = PermissibleValue(text="Outlier")
-    Data_not_available = PermissibleValue(text="Data_not_available")
-    Failed_QC = PermissibleValue(text="Failed_QC")
-    Insufficient_Material = PermissibleValue(text="Insufficient_Material")
+    Data_not_available = PermissibleValue(
+        text="Data_not_available",
+        description="""Data are not available for this sample (e.g., sample not received, not analyzed, or not scanned).""")
+    Failed_QC = PermissibleValue(
+        text="Failed_QC",
+        description="No replicate passed quality control, so no value is reported.")
+    Insufficient_Material = PermissibleValue(
+        text="Insufficient_Material",
+        description="Not enough sample material was available to run the analysis.")
+    In_Queue = PermissibleValue(
+        text="In_Queue",
+        description="Sample is awaiting analysis or processing; data will be added in a future release.")
+    No_Pore_Connectivity = PermissibleValue(
+        text="No_Pore_Connectivity",
+        description="""XCT: no connected pore network was detected at the measured resolution, so connectivity, permeability, flow rate, and tortuosity are blank.""")
+    Partial_Connected_Pores = PermissibleValue(
+        text="Partial_Connected_Pores",
+        description="""XCT: permeability, flow rate and tortuosity are blank for the directions with no connected flow path (X, Y and/or Z). Values for the other directions and all other pore metrics are reported.""")
 
     _defn = EnumDefinition(
         name="ProcessedDataFlag",
+        description="""Data quality flags for processed data product values; a blank flag means no flag. Definitions follow the Flag_Definitions tab of the lab column sheet (Column_Descriptions.xlsx).""",
     )
 
 class ProductMeasureType(EnumDefinitionImpl):
@@ -15972,6 +17143,38 @@ class SyntheticEnvironmentEnum(EnumDefinitionImpl):
         name="SyntheticEnvironmentEnum",
     )
 
+class TemperatureCategoryEnum(EnumDefinitionImpl):
+    """
+    Nominal temperature conditions for a temperature hold (storage, incubation,
+    reaction). Use with temperature_category; record the numeric value in
+    temperature_celsius when known.
+    """
+    room_temperature = PermissibleValue(
+        text="room_temperature",
+        description="Room temperature (~20-25°C)")
+    refrigerated = PermissibleValue(
+        text="refrigerated",
+        description="Refrigerated at 4°C")
+    frozen_minus20 = PermissibleValue(
+        text="frozen_minus20",
+        description="Frozen at -20°C")
+    frozen_minus80 = PermissibleValue(
+        text="frozen_minus80",
+        description="Frozen at -80°C")
+    liquid_nitrogen = PermissibleValue(
+        text="liquid_nitrogen",
+        description="Cryogenic storage in liquid nitrogen (~-196°C)")
+    other = PermissibleValue(
+        text="other",
+        description="Other temperature condition")
+
+    _defn = EnumDefinition(
+        name="TemperatureCategoryEnum",
+        description="""Nominal temperature conditions for a temperature hold (storage, incubation,
+reaction). Use with temperature_category; record the numeric value in
+temperature_celsius when known.""",
+    )
+
 class TidalStageEnum(EnumDefinitionImpl):
 
     low_tide = PermissibleValue(text="low_tide")
@@ -16216,6 +17419,21 @@ class YesNoEnum(EnumDefinitionImpl):
 class slots:
     pass
 
+slots.revises = Slot(uri=BASALT_SCHEMA.revises, name="revises", curie=BASALT_SCHEMA.curie('revises'),
+                   model_uri=BASALT_SCHEMA.revises, domain=None, range=Union[str, ProcessedDataId])
+
+slots.version_number = Slot(uri=BASALT_SCHEMA.version_number, name="version_number", curie=BASALT_SCHEMA.curie('version_number'),
+                   model_uri=BASALT_SCHEMA.version_number, domain=None, range=int)
+
+slots.is_current = Slot(uri=BASALT_SCHEMA.is_current, name="is_current", curie=BASALT_SCHEMA.curie('is_current'),
+                   model_uri=BASALT_SCHEMA.is_current, domain=None, range=Union[bool, Bool])
+
+slots.revision_date = Slot(uri=BASALT_SCHEMA.revision_date, name="revision_date", curie=BASALT_SCHEMA.curie('revision_date'),
+                   model_uri=BASALT_SCHEMA.revision_date, domain=None, range=Union[str, XSDDateTime])
+
+slots.schema_version = Slot(uri=BASALT_SCHEMA.schema_version, name="schema_version", curie=BASALT_SCHEMA.curie('schema_version'),
+                   model_uri=BASALT_SCHEMA.schema_version, domain=None, range=str)
+
 slots.acquisition_end_time = Slot(uri=BASALT_SCHEMA.acquisition_end_time, name="acquisition_end_time", curie=BASALT_SCHEMA.curie('acquisition_end_time'),
                    model_uri=BASALT_SCHEMA.acquisition_end_time, domain=None, range=Optional[Union[str, XSDDateTime]])
 
@@ -16270,8 +17488,8 @@ slots.analysis_type = Slot(uri=BASALT_SCHEMA.analysis_type, name="analysis_type"
 slots.analyte_category = Slot(uri=BASALT_SCHEMA.analyte_category, name="analyte_category", curie=BASALT_SCHEMA.curie('analyte_category'),
                    model_uri=BASALT_SCHEMA.analyte_category, domain=None, range=Optional[Union[str, "AnalyteCategoryEnum"]])
 
-slots.analyte_id = Slot(uri=BASALT_SCHEMA.analyte_id, name="analyte_id", curie=BASALT_SCHEMA.curie('analyte_id'),
-                   model_uri=BASALT_SCHEMA.analyte_id, domain=None, range=Optional[Union[str, ProcessedSampleId]])
+slots.analyzed_sample = Slot(uri=BASALT_SCHEMA.analyzed_sample, name="analyzed_sample", curie=BASALT_SCHEMA.curie('analyzed_sample'),
+                   model_uri=BASALT_SCHEMA.analyzed_sample, domain=None, range=Optional[Union[str, ProcessedSampleId]])
 
 slots.ances_data = Slot(uri=BASALT_SCHEMA.ances_data, name="ances_data", curie=BASALT_SCHEMA.curie('ances_data'),
                    model_uri=BASALT_SCHEMA.ances_data, domain=None, range=Optional[str])
@@ -16483,6 +17701,12 @@ slots.description = Slot(uri=BASALT_SCHEMA.description, name="description", curi
 slots.diether_lipids = Slot(uri=BASALT_SCHEMA.diether_lipids, name="diether_lipids", curie=BASALT_SCHEMA.curie('diether_lipids'),
                    model_uri=BASALT_SCHEMA.diether_lipids, domain=None, range=Optional[str])
 
+slots.dilution_factor = Slot(uri=BASALT_SCHEMA.dilution_factor, name="dilution_factor", curie=BASALT_SCHEMA.curie('dilution_factor'),
+                   model_uri=BASALT_SCHEMA.dilution_factor, domain=None, range=Optional[float])
+
+slots.dilution_analyte = Slot(uri=BASALT_SCHEMA.dilution_analyte, name="dilution_analyte", curie=BASALT_SCHEMA.curie('dilution_analyte'),
+                   model_uri=BASALT_SCHEMA.dilution_analyte, domain=None, range=Optional[str])
+
 slots.diss_carb_dioxide = Slot(uri=BASALT_SCHEMA.diss_carb_dioxide, name="diss_carb_dioxide", curie=BASALT_SCHEMA.curie('diss_carb_dioxide'),
                    model_uri=BASALT_SCHEMA.diss_carb_dioxide, domain=None, range=Optional[str])
 
@@ -16518,6 +17742,9 @@ slots.drainage_class = Slot(uri=BASALT_SCHEMA.drainage_class, name="drainage_cla
 
 slots.duration_min = Slot(uri=BASALT_SCHEMA.duration_min, name="duration_min", curie=BASALT_SCHEMA.curie('duration_min'),
                    model_uri=BASALT_SCHEMA.duration_min, domain=None, range=Optional[float])
+
+slots.duration_hours = Slot(uri=BASALT_SCHEMA.duration_hours, name="duration_hours", curie=BASALT_SCHEMA.curie('duration_hours'),
+                   model_uri=BASALT_SCHEMA.duration_hours, domain=None, range=Optional[float])
 
 slots.efficiency_percent = Slot(uri=BASALT_SCHEMA.efficiency_percent, name="efficiency_percent", curie=BASALT_SCHEMA.curie('efficiency_percent'),
                    model_uri=BASALT_SCHEMA.efficiency_percent, domain=None, range=Optional[str])
@@ -16666,9 +17893,6 @@ slots.growth_hormone_regm = Slot(uri=BASALT_SCHEMA.growth_hormone_regm, name="gr
 slots.growth_medium = Slot(uri=BASALT_SCHEMA.growth_medium, name="growth_medium", curie=BASALT_SCHEMA.curie('growth_medium'),
                    model_uri=BASALT_SCHEMA.growth_medium, domain=None, range=Optional[str])
 
-slots.growth_time = Slot(uri=BASALT_SCHEMA.growth_time, name="growth_time", curie=BASALT_SCHEMA.curie('growth_time'),
-                   model_uri=BASALT_SCHEMA.growth_time, domain=None, range=Optional[str])
-
 slots.guid_source = Slot(uri=BASALT_SCHEMA.guid_source, name="guid_source", curie=BASALT_SCHEMA.curie('guid_source'),
                    model_uri=BASALT_SCHEMA.guid_source, domain=None, range=Optional[str])
 
@@ -16680,6 +17904,12 @@ slots.heavy_metals_meth = Slot(uri=BASALT_SCHEMA.heavy_metals_meth, name="heavy_
 
 slots.herbicide_regm = Slot(uri=BASALT_SCHEMA.herbicide_regm, name="herbicide_regm", curie=BASALT_SCHEMA.curie('herbicide_regm'),
                    model_uri=BASALT_SCHEMA.herbicide_regm, domain=None, range=Optional[str])
+
+slots.hold_end_time = Slot(uri=BASALT_SCHEMA.hold_end_time, name="hold_end_time", curie=BASALT_SCHEMA.curie('hold_end_time'),
+                   model_uri=BASALT_SCHEMA.hold_end_time, domain=None, range=Optional[Union[str, XSDDateTime]])
+
+slots.hold_start_time = Slot(uri=BASALT_SCHEMA.hold_start_time, name="hold_start_time", curie=BASALT_SCHEMA.curie('hold_start_time'),
+                   model_uri=BASALT_SCHEMA.hold_start_time, domain=None, range=Optional[Union[str, XSDDateTime]])
 
 slots.horizon_meth = Slot(uri=BASALT_SCHEMA.horizon_meth, name="horizon_meth", curie=BASALT_SCHEMA.curie('horizon_meth'),
                    model_uri=BASALT_SCHEMA.horizon_meth, domain=None, range=Optional[str])
@@ -16738,6 +17968,9 @@ slots.humidity = Slot(uri=BASALT_SCHEMA.humidity, name="humidity", curie=BASALT_
 slots.humidity_regm = Slot(uri=BASALT_SCHEMA.humidity_regm, name="humidity_regm", curie=BASALT_SCHEMA.curie('humidity_regm'),
                    model_uri=BASALT_SCHEMA.humidity_regm, domain=None, range=Optional[str])
 
+slots.id = Slot(uri=BASALT_SCHEMA.id, name="id", curie=BASALT_SCHEMA.curie('id'),
+                   model_uri=BASALT_SCHEMA.id, domain=None, range=URIRef)
+
 slots.iat = Slot(uri=BASALT_SCHEMA.iat, name="iat", curie=BASALT_SCHEMA.curie('iat'),
                    model_uri=BASALT_SCHEMA.iat, domain=None, range=Optional[float])
 
@@ -16746,9 +17979,6 @@ slots.in_protocol = Slot(uri=BASALT_SCHEMA.in_protocol, name="in_protocol", curi
 
 slots.in_run = Slot(uri=BASALT_SCHEMA.in_run, name="in_run", curie=BASALT_SCHEMA.curie('in_run'),
                    model_uri=BASALT_SCHEMA.in_run, domain=None, range=Optional[Union[str, SampleProcessingRunId]])
-
-slots.incubation_time_hours = Slot(uri=BASALT_SCHEMA.incubation_time_hours, name="incubation_time_hours", curie=BASALT_SCHEMA.curie('incubation_time_hours'),
-                   model_uri=BASALT_SCHEMA.incubation_time_hours, domain=None, range=Optional[float])
 
 slots.indust_eff_percent = Slot(uri=BASALT_SCHEMA.indust_eff_percent, name="indust_eff_percent", curie=BASALT_SCHEMA.curie('indust_eff_percent'),
                    model_uri=BASALT_SCHEMA.indust_eff_percent, domain=None, range=Optional[str])
@@ -16761,6 +17991,9 @@ slots.infiltration_2 = Slot(uri=BASALT_SCHEMA.infiltration_2, name="infiltration
 
 slots.infiltration_notes = Slot(uri=BASALT_SCHEMA.infiltration_notes, name="infiltration_notes", curie=BASALT_SCHEMA.curie('infiltration_notes'),
                    model_uri=BASALT_SCHEMA.infiltration_notes, domain=None, range=Optional[str])
+
+slots.informed_by_result = Slot(uri=BASALT_SCHEMA.informed_by_result, name="informed_by_result", curie=BASALT_SCHEMA.curie('informed_by_result'),
+                   model_uri=BASALT_SCHEMA.informed_by_result, domain=None, range=Optional[Union[str, DataProductId]])
 
 slots.initiation_date_inoculation = Slot(uri=BASALT_SCHEMA.initiation_date_inoculation, name="initiation_date_inoculation", curie=BASALT_SCHEMA.curie('initiation_date_inoculation'),
                    model_uri=BASALT_SCHEMA.initiation_date_inoculation, domain=None, range=Optional[str])
@@ -17005,8 +18238,8 @@ slots.org_particles = Slot(uri=BASALT_SCHEMA.org_particles, name="org_particles"
 slots.organism_count = Slot(uri=BASALT_SCHEMA.organism_count, name="organism_count", curie=BASALT_SCHEMA.curie('organism_count'),
                    model_uri=BASALT_SCHEMA.organism_count, domain=None, range=Optional[str])
 
-slots.organism_name = Slot(uri=BASALT_SCHEMA.name, name="organism_name", curie=BASALT_SCHEMA.curie('name'),
-                   model_uri=BASALT_SCHEMA.organism_name, domain=Organism, range=str)
+slots.organism_name = Slot(uri=BASALT_SCHEMA.organism_name, name="organism_name", curie=BASALT_SCHEMA.curie('organism_name'),
+                   model_uri=BASALT_SCHEMA.organism_name, domain=None, range=Optional[str])
 
 slots.organism_ref = Slot(uri=BASALT_SCHEMA.organism_ref, name="organism_ref", curie=BASALT_SCHEMA.curie('organism_ref'),
                    model_uri=BASALT_SCHEMA.organism_ref, domain=None, range=Optional[Union[str, OrganismId]])
@@ -17038,8 +18271,8 @@ slots.oxygen_relationship = Slot(uri=BASALT_SCHEMA.oxygen_status, name="oxygen_r
 slots.oxygen_saturation_pct = Slot(uri=BASALT_SCHEMA.oxygen_saturation_pct, name="oxygen_saturation_pct", curie=BASALT_SCHEMA.curie('oxygen_saturation_pct'),
                    model_uri=BASALT_SCHEMA.oxygen_saturation_pct, domain=None, range=Optional[float])
 
-slots.parent_workflow_id = Slot(uri=BASALT_SCHEMA.parent_workflow_id, name="parent_workflow_id", curie=BASALT_SCHEMA.curie('parent_workflow_id'),
-                   model_uri=BASALT_SCHEMA.parent_workflow_id, domain=None, range=Optional[Union[str, DataProcessingActivityId]])
+slots.parent_workflow = Slot(uri=BASALT_SCHEMA.parent_workflow, name="parent_workflow", curie=BASALT_SCHEMA.curie('parent_workflow'),
+                   model_uri=BASALT_SCHEMA.parent_workflow, domain=None, range=Optional[Union[str, DataProcessingActivityId]])
 
 slots.part_org_carb = Slot(uri=BASALT_SCHEMA.part_org_carb, name="part_org_carb", curie=BASALT_SCHEMA.curie('part_org_carb'),
                    model_uri=BASALT_SCHEMA.part_org_carb, domain=None, range=Optional[str])
@@ -17061,6 +18294,9 @@ slots.peak_percent_area = Slot(uri=BASALT_SCHEMA.peak_percent_area, name="peak_p
 
 slots.peak_height = Slot(uri=BASALT_SCHEMA.peak_height, name="peak_height", curie=BASALT_SCHEMA.curie('peak_height'),
                    model_uri=BASALT_SCHEMA.peak_height, domain=None, range=Optional[float])
+
+slots.person = Slot(uri=BASALT_SCHEMA.person, name="person", curie=BASALT_SCHEMA.curie('person'),
+                   model_uri=BASALT_SCHEMA.person, domain=None, range=Optional[Union[str, PersonValueId]])
 
 slots.perturbation = Slot(uri=BASALT_SCHEMA.perturbation, name="perturbation", curie=BASALT_SCHEMA.curie('perturbation'),
                    model_uri=BASALT_SCHEMA.perturbation, domain=None, range=Optional[str])
@@ -17200,6 +18436,9 @@ slots.produced_by_ri_run = Slot(uri=BASALT_SCHEMA.produced_by_ri_run, name="prod
 slots.produced_by_uv_run = Slot(uri=BASALT_SCHEMA.produced_by_uv_run, name="produced_by_uv_run", curie=BASALT_SCHEMA.curie('produced_by_uv_run'),
                    model_uri=BASALT_SCHEMA.produced_by_uv_run, domain=None, range=Optional[Union[str, UVDataGenerationActivityId]])
 
+slots.produced_by_toctn_run = Slot(uri=BASALT_SCHEMA.produced_by_toctn_run, name="produced_by_toctn_run", curie=BASALT_SCHEMA.curie('produced_by_toctn_run'),
+                   model_uri=BASALT_SCHEMA.produced_by_toctn_run, domain=None, range=Optional[Union[str, TOCTNDataGenerationActivityId]])
+
 slots.product_name = Slot(uri=BASALT_SCHEMA.product_name, name="product_name", curie=BASALT_SCHEMA.curie('product_name'),
                    model_uri=BASALT_SCHEMA.product_name, domain=None, range=Optional[str])
 
@@ -17222,7 +18461,7 @@ slots.protocol_version = Slot(uri=BASALT_SCHEMA.protocol_version, name="protocol
                    model_uri=BASALT_SCHEMA.protocol_version, domain=None, range=Optional[str])
 
 slots.provider_name = Slot(uri=BASALT_SCHEMA.provider_name, name="provider_name", curie=BASALT_SCHEMA.curie('provider_name'),
-                   model_uri=BASALT_SCHEMA.provider_name, domain=None, range=Optional[Union[str, ControlledTermValueId]])
+                   model_uri=BASALT_SCHEMA.provider_name, domain=None, range=Optional[Union[dict, ControlledTermValue]])
 
 slots.purchased_material_type = Slot(uri=BASALT_SCHEMA.purchased_material_type, name="purchased_material_type", curie=BASALT_SCHEMA.curie('purchased_material_type'),
                    model_uri=BASALT_SCHEMA.purchased_material_type, domain=None, range=str)
@@ -17332,8 +18571,8 @@ slots.sample_collection_method = Slot(uri=BASALT_SCHEMA.sample_collection_method
 slots.sample_end_time = Slot(uri=BASALT_SCHEMA.sample_end_time, name="sample_end_time", curie=BASALT_SCHEMA.curie('sample_end_time'),
                    model_uri=BASALT_SCHEMA.sample_end_time, domain=None, range=Optional[str])
 
-slots.sample_id = Slot(uri=BASALT_SCHEMA.sample_id, name="sample_id", curie=BASALT_SCHEMA.curie('sample_id'),
-                   model_uri=BASALT_SCHEMA.sample_id, domain=None, range=Optional[Union[str, SampleId]])
+slots.source_sample = Slot(uri=BASALT_SCHEMA.source_sample, name="source_sample", curie=BASALT_SCHEMA.curie('source_sample'),
+                   model_uri=BASALT_SCHEMA.source_sample, domain=None, range=Optional[Union[str, SampleId]])
 
 slots.sample_link = Slot(uri=BASALT_SCHEMA.sample_link, name="sample_link", curie=BASALT_SCHEMA.curie('sample_link'),
                    model_uri=BASALT_SCHEMA.sample_link, domain=None, range=Optional[str])
@@ -17587,8 +18826,8 @@ slots.motor_name = Slot(uri=BASALT_SCHEMA.motor_name, name="motor_name", curie=B
 slots.pv = Slot(uri=BASALT_SCHEMA.pv, name="pv", curie=BASALT_SCHEMA.curie('pv'),
                    model_uri=BASALT_SCHEMA.pv, domain=None, range=Optional[str])
 
-slots.position = Slot(uri=BASALT_SCHEMA.position, name="position", curie=BASALT_SCHEMA.curie('position'),
-                   model_uri=BASALT_SCHEMA.position, domain=None, range=Optional[float])
+slots.motor_position = Slot(uri=BASALT_SCHEMA.motor_position, name="motor_position", curie=BASALT_SCHEMA.curie('motor_position'),
+                   model_uri=BASALT_SCHEMA.motor_position, domain=None, range=Optional[float])
 
 slots.col_index = Slot(uri=BASALT_SCHEMA.col_index, name="col_index", curie=BASALT_SCHEMA.curie('col_index'),
                    model_uri=BASALT_SCHEMA.col_index, domain=None, range=Optional[int])
@@ -17722,8 +18961,8 @@ slots.setup_date = Slot(uri=BASALT_SCHEMA.setup_date, name="setup_date", curie=B
 slots.setup_instrument = Slot(uri=BASALT_SCHEMA.setup_instrument, name="setup_instrument", curie=BASALT_SCHEMA.curie('setup_instrument'),
                    model_uri=BASALT_SCHEMA.setup_instrument, domain=None, range=Optional[str])
 
-slots.setup_operator_id = Slot(uri=BASALT_SCHEMA.setup_operator_id, name="setup_operator_id", curie=BASALT_SCHEMA.curie('setup_operator_id'),
-                   model_uri=BASALT_SCHEMA.setup_operator_id, domain=None, range=Optional[Union[str, PersonValueId]])
+slots.setup_operator = Slot(uri=BASALT_SCHEMA.setup_operator, name="setup_operator", curie=BASALT_SCHEMA.curie('setup_operator'),
+                   model_uri=BASALT_SCHEMA.setup_operator, domain=None, range=Optional[Union[str, PersonValueId]])
 
 slots.sewage_type = Slot(uri=BASALT_SCHEMA.sewage_type, name="sewage_type", curie=BASALT_SCHEMA.curie('sewage_type'),
                    model_uri=BASALT_SCHEMA.sewage_type, domain=None, range=Optional[str])
@@ -17806,14 +19045,14 @@ slots.step_number = Slot(uri=BASALT_SCHEMA.step_number, name="step_number", curi
 slots.sterilization_method = Slot(uri=BASALT_SCHEMA.sterilization_method, name="sterilization_method", curie=BASALT_SCHEMA.curie('sterilization_method'),
                    model_uri=BASALT_SCHEMA.sterilization_method, domain=None, range=Optional[Union[str, "SterilizationMethodEnum"]])
 
+slots.starting_concentration_mg_per_ml = Slot(uri=BASALT_SCHEMA.starting_concentration_mg_per_ml, name="starting_concentration_mg_per_ml", curie=BASALT_SCHEMA.curie('starting_concentration_mg_per_ml'),
+                   model_uri=BASALT_SCHEMA.starting_concentration_mg_per_ml, domain=None, range=Optional[float])
+
 slots.storage_condition = Slot(uri=BASALT_SCHEMA.storage_condition, name="storage_condition", curie=BASALT_SCHEMA.curie('storage_condition'),
                    model_uri=BASALT_SCHEMA.storage_condition, domain=None, range=Optional[Union[str, "StorageConditionEnum"]])
 
 slots.storage_condition_other = Slot(uri=BASALT_SCHEMA.storage_condition_other, name="storage_condition_other", curie=BASALT_SCHEMA.curie('storage_condition_other'),
                    model_uri=BASALT_SCHEMA.storage_condition_other, domain=None, range=Optional[str])
-
-slots.storage_location = Slot(uri=BASALT_SCHEMA.storage_location, name="storage_location", curie=BASALT_SCHEMA.curie('storage_location'),
-                   model_uri=BASALT_SCHEMA.storage_location, domain=None, range=Optional[str])
 
 slots.storage_temperature = Slot(uri=BASALT_SCHEMA.storage_temperature, name="storage_temperature", curie=BASALT_SCHEMA.curie('storage_temperature'),
                    model_uri=BASALT_SCHEMA.storage_temperature, domain=None, range=Optional[str])
@@ -17843,7 +19082,7 @@ slots.subspecf_gen_lin = Slot(uri=BASALT_SCHEMA.subspecf_gen_lin, name="subspecf
                    model_uri=BASALT_SCHEMA.subspecf_gen_lin, domain=None, range=Optional[str])
 
 slots.substances_used = Slot(uri=BASALT_SCHEMA.substances_used, name="substances_used", curie=BASALT_SCHEMA.curie('substances_used'),
-                   model_uri=BASALT_SCHEMA.substances_used, domain=None, range=Optional[Union[str, SubstancesUsedLinkId]])
+                   model_uri=BASALT_SCHEMA.substances_used, domain=None, range=Optional[Union[dict[Union[str, SampleProcessingSubstanceId], Union[dict, SampleProcessingSubstance]], list[Union[dict, SampleProcessingSubstance]]]])
 
 slots.sulfate = Slot(uri=BASALT_SCHEMA.sulfate, name="sulfate", curie=BASALT_SCHEMA.curie('sulfate'),
                    model_uri=BASALT_SCHEMA.sulfate, domain=None, range=Optional[str])
@@ -17887,6 +19126,9 @@ slots.synth_reagents = Slot(uri=BASALT_SCHEMA.synth_reagents, name="synth_reagen
 slots.synth_start_date = Slot(uri=BASALT_SCHEMA.synth_start_date, name="synth_start_date", curie=BASALT_SCHEMA.curie('synth_start_date'),
                    model_uri=BASALT_SCHEMA.synth_start_date, domain=None, range=Optional[str])
 
+slots.target_concentration_ug_per_ul = Slot(uri=BASALT_SCHEMA.target_concentration_ug_per_ul, name="target_concentration_ug_per_ul", curie=BASALT_SCHEMA.curie('target_concentration_ug_per_ul'),
+                   model_uri=BASALT_SCHEMA.target_concentration_ug_per_ul, domain=None, range=Optional[float])
+
 slots.target_strain = Slot(uri=BASALT_SCHEMA.target_strain, name="target_strain", curie=BASALT_SCHEMA.curie('target_strain'),
                    model_uri=BASALT_SCHEMA.target_strain, domain=None, range=Optional[str])
 
@@ -17898,6 +19140,9 @@ slots.technical_reps = Slot(uri=BASALT_SCHEMA.technical_reps, name="technical_re
 
 slots.temp = Slot(uri=BASALT_SCHEMA.temp, name="temp", curie=BASALT_SCHEMA.curie('temp'),
                    model_uri=BASALT_SCHEMA.temp, domain=None, range=Optional[str])
+
+slots.temperature_category = Slot(uri=BASALT_SCHEMA.temperature_category, name="temperature_category", curie=BASALT_SCHEMA.curie('temperature_category'),
+                   model_uri=BASALT_SCHEMA.temperature_category, domain=None, range=Optional[Union[str, "TemperatureCategoryEnum"]])
 
 slots.temperature_celsius = Slot(uri=BASALT_SCHEMA.temperature_celsius, name="temperature_celsius", curie=BASALT_SCHEMA.curie('temperature_celsius'),
                    model_uri=BASALT_SCHEMA.temperature_celsius, domain=None, range=Optional[float])
@@ -18085,9 +19330,6 @@ slots.path = Slot(uri=BASALT_SCHEMA.path, name="path", curie=BASALT_SCHEMA.curie
 slots.computed_at = Slot(uri=BASALT_SCHEMA.computed_at, name="computed_at", curie=BASALT_SCHEMA.curie('computed_at'),
                    model_uri=BASALT_SCHEMA.computed_at, domain=None, range=Optional[Union[str, XSDDateTime]])
 
-slots.activity__id = Slot(uri=BASALT_SCHEMA.id, name="activity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.activity__id, domain=None, range=URIRef)
-
 slots.activity__ended_at_time = Slot(uri=BASALT_SCHEMA.ended_at_time, name="activity__ended_at_time", curie=BASALT_SCHEMA.curie('ended_at_time'),
                    model_uri=BASALT_SCHEMA.activity__ended_at_time, domain=None, range=Optional[Union[str, XSDDateTime]])
 
@@ -18099,12 +19341,6 @@ slots.activity__protocol_link = Slot(uri=BASALT_SCHEMA.protocol_link, name="acti
 
 slots.activity__started_at_time = Slot(uri=BASALT_SCHEMA.started_at_time, name="activity__started_at_time", curie=BASALT_SCHEMA.curie('started_at_time'),
                    model_uri=BASALT_SCHEMA.activity__started_at_time, domain=None, range=Optional[Union[str, XSDDateTime]])
-
-slots.entity__id = Slot(uri=BASALT_SCHEMA.id, name="entity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.entity__id, domain=None, range=URIRef)
-
-slots.dataProduct__id = Slot(uri=BASALT_SCHEMA.id, name="dataProduct__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.dataProduct__id, domain=None, range=URIRef)
 
 slots.instrumentData__alternative_identifiers = Slot(uri=BASALT_SCHEMA.alternative_identifiers, name="instrumentData__alternative_identifiers", curie=BASALT_SCHEMA.curie('alternative_identifiers'),
                    model_uri=BASALT_SCHEMA.instrumentData__alternative_identifiers, domain=None, range=Optional[str])
@@ -18124,12 +19360,6 @@ slots.sitePhoto__site_photo_type = Slot(uri=BASALT_SCHEMA.site_photo_type, name=
 slots.sitePhoto__photo_taken_during = Slot(uri=BASALT_SCHEMA.photo_taken_during, name="sitePhoto__photo_taken_during", curie=BASALT_SCHEMA.curie('photo_taken_during'),
                    model_uri=BASALT_SCHEMA.sitePhoto__photo_taken_during, domain=None, range=Optional[Union[str, SamplingActivityId]])
 
-slots.dataGenerationActivity__id = Slot(uri=BASALT_SCHEMA.id, name="dataGenerationActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.dataGenerationActivity__id, domain=None, range=URIRef)
-
-slots.dataProcessingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="dataProcessingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.dataProcessingActivity__id, domain=None, range=URIRef)
-
 slots.dataProcessingActivity__started_at_time = Slot(uri=BASALT_SCHEMA.started_at_time, name="dataProcessingActivity__started_at_time", curie=BASALT_SCHEMA.curie('started_at_time'),
                    model_uri=BASALT_SCHEMA.dataProcessingActivity__started_at_time, domain=None, range=Union[str, XSDDateTime])
 
@@ -18148,8 +19378,8 @@ slots.dataProcessingActivity__software_poc = Slot(uri=BASALT_SCHEMA.software_poc
 slots.dataProcessingActivity__execution_resource = Slot(uri=BASALT_SCHEMA.execution_resource, name="dataProcessingActivity__execution_resource", curie=BASALT_SCHEMA.curie('execution_resource'),
                    model_uri=BASALT_SCHEMA.dataProcessingActivity__execution_resource, domain=None, range=Optional[Union[str, "ExecutionResourceEnum"]])
 
-slots.alternativeIdentifier__id = Slot(uri=BASALT_SCHEMA.id, name="alternativeIdentifier__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.alternativeIdentifier__id, domain=None, range=URIRef)
+slots.dataProcessingActivity__functional_annotations = Slot(uri=BASALT_SCHEMA.functional_annotations, name="dataProcessingActivity__functional_annotations", curie=BASALT_SCHEMA.curie('functional_annotations'),
+                   model_uri=BASALT_SCHEMA.dataProcessingActivity__functional_annotations, domain=None, range=Optional[Union[Union[dict, FunctionalAnnotationCount], list[Union[dict, FunctionalAnnotationCount]]]])
 
 slots.alternativeIdentifier__alternate_id = Slot(uri=BASALT_SCHEMA.alternate_id, name="alternativeIdentifier__alternate_id", curie=BASALT_SCHEMA.curie('alternate_id'),
                    model_uri=BASALT_SCHEMA.alternativeIdentifier__alternate_id, domain=None, range=str)
@@ -18157,17 +19387,14 @@ slots.alternativeIdentifier__alternate_id = Slot(uri=BASALT_SCHEMA.alternate_id,
 slots.alternativeIdentifier__alternate_identifier_type = Slot(uri=BASALT_SCHEMA.alternate_identifier_type, name="alternativeIdentifier__alternate_identifier_type", curie=BASALT_SCHEMA.curie('alternate_identifier_type'),
                    model_uri=BASALT_SCHEMA.alternativeIdentifier__alternate_identifier_type, domain=None, range=Union[str, "AlternateIdentifierType"])
 
-slots.functionalAnnotationIdentifier__id = Slot(uri=BASALT_SCHEMA.id, name="functionalAnnotationIdentifier__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.functionalAnnotationIdentifier__id, domain=None, range=URIRef)
+slots.alternativeIdentifier__provider = Slot(uri=BASALT_SCHEMA.provider, name="alternativeIdentifier__provider", curie=BASALT_SCHEMA.curie('provider'),
+                   model_uri=BASALT_SCHEMA.alternativeIdentifier__provider, domain=None, range=Optional[Union[str, "InstrumentAltIdProviderEnum"]])
 
 slots.functionalAnnotationIdentifier__functional_identifier = Slot(uri=BASALT_SCHEMA.functional_identifier, name="functionalAnnotationIdentifier__functional_identifier", curie=BASALT_SCHEMA.curie('functional_identifier'),
                    model_uri=BASALT_SCHEMA.functionalAnnotationIdentifier__functional_identifier, domain=None, range=str)
 
 slots.functionalAnnotationIdentifier__database = Slot(uri=BASALT_SCHEMA.database, name="functionalAnnotationIdentifier__database", curie=BASALT_SCHEMA.curie('database'),
                    model_uri=BASALT_SCHEMA.functionalAnnotationIdentifier__database, domain=None, range=Union[str, "AnnotationDatabaseEnum"])
-
-slots.instrument__id = Slot(uri=BASALT_SCHEMA.id, name="instrument__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.instrument__id, domain=None, range=URIRef)
 
 slots.instrument__name = Slot(uri=BASALT_SCHEMA.name, name="instrument__name", curie=BASALT_SCHEMA.curie('name'),
                    model_uri=BASALT_SCHEMA.instrument__name, domain=None, range=str)
@@ -18202,8 +19429,11 @@ slots.instrument__mass_analyzer_type = Slot(uri=BASALT_SCHEMA.mass_analyzer_type
 slots.instrument__other_properties = Slot(uri=BASALT_SCHEMA.other_properties, name="instrument__other_properties", curie=BASALT_SCHEMA.curie('other_properties'),
                    model_uri=BASALT_SCHEMA.instrument__other_properties, domain=None, range=Optional[str])
 
-slots.ontologyClass__id = Slot(uri=BASALT_SCHEMA.id, name="ontologyClass__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.ontologyClass__id, domain=None, range=URIRef)
+slots.instrument__alternative_identifiers = Slot(uri=BASALT_SCHEMA.alternative_identifiers, name="instrument__alternative_identifiers", curie=BASALT_SCHEMA.curie('alternative_identifiers'),
+                   model_uri=BASALT_SCHEMA.instrument__alternative_identifiers, domain=None, range=Optional[Union[dict[Union[str, AlternativeIdentifierId], Union[dict, AlternativeIdentifier]], list[Union[dict, AlternativeIdentifier]]]])
+
+slots.instrument__custodians = Slot(uri=BASALT_SCHEMA.custodians, name="instrument__custodians", curie=BASALT_SCHEMA.curie('custodians'),
+                   model_uri=BASALT_SCHEMA.instrument__custodians, domain=None, range=Optional[Union[Union[str, CustodianId], list[Union[str, CustodianId]]]])
 
 slots.ontologyClass__description = Slot(uri=BASALT_SCHEMA.description, name="ontologyClass__description", curie=BASALT_SCHEMA.curie('description'),
                    model_uri=BASALT_SCHEMA.ontologyClass__description, domain=None, range=Optional[str])
@@ -18214,17 +19444,11 @@ slots.ontologyClass__alternative_identifiers = Slot(uri=BASALT_SCHEMA.alternativ
 slots.ontologyClass__name = Slot(uri=BASALT_SCHEMA.name, name="ontologyClass__name", curie=BASALT_SCHEMA.curie('name'),
                    model_uri=BASALT_SCHEMA.ontologyClass__name, domain=None, range=Optional[str])
 
-slots.containerType__id = Slot(uri=BASALT_SCHEMA.id, name="containerType__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.containerType__id, domain=None, range=URIRef)
-
 slots.containerType__description = Slot(uri=BASALT_SCHEMA.description, name="containerType__description", curie=BASALT_SCHEMA.curie('description'),
                    model_uri=BASALT_SCHEMA.containerType__description, domain=None, range=Optional[str])
 
-slots.containerType__container_type = Slot(uri=BASALT_SCHEMA.container_type, name="containerType__container_type", curie=BASALT_SCHEMA.curie('container_type'),
-                   model_uri=BASALT_SCHEMA.containerType__container_type, domain=None, range=Optional[Union[str, "ContainerTypeEnum"]])
-
 slots.containerType__container_size_id = Slot(uri=BASALT_SCHEMA.container_size_id, name="containerType__container_size_id", curie=BASALT_SCHEMA.curie('container_size_id'),
-                   model_uri=BASALT_SCHEMA.containerType__container_size_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+                   model_uri=BASALT_SCHEMA.containerType__container_size_id, domain=None, range=Optional[Union[dict, QuantityValue]])
 
 slots.containerType__axes = Slot(uri=BASALT_SCHEMA.axes, name="containerType__axes", curie=BASALT_SCHEMA.curie('axes'),
                    model_uri=BASALT_SCHEMA.containerType__axes, domain=None, range=Optional[Union[Union[dict, ContainerAxis], list[Union[dict, ContainerAxis]]]])
@@ -18247,27 +19471,6 @@ slots.containerAxis__name = Slot(uri=BASALT_SCHEMA.name, name="containerAxis__na
 slots.containerAxis__values = Slot(uri=BASALT_SCHEMA.values, name="containerAxis__values", curie=BASALT_SCHEMA.curie('values'),
                    model_uri=BASALT_SCHEMA.containerAxis__values, domain=None, range=Optional[Union[str, list[str]]])
 
-slots.custodian__id = Slot(uri=BASALT_SCHEMA.id, name="custodian__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.custodian__id, domain=None, range=URIRef)
-
-slots.custodian__person_id = Slot(uri=BASALT_SCHEMA.person_id, name="custodian__person_id", curie=BASALT_SCHEMA.curie('person_id'),
-                   model_uri=BASALT_SCHEMA.custodian__person_id, domain=None, range=Optional[Union[str, PersonValueId]])
-
-slots.instrumentAlternativeIdentifier__id = Slot(uri=BASALT_SCHEMA.id, name="instrumentAlternativeIdentifier__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.instrumentAlternativeIdentifier__id, domain=None, range=URIRef)
-
-slots.instrumentAlternativeIdentifier__alt_id = Slot(uri=BASALT_SCHEMA.alt_id, name="instrumentAlternativeIdentifier__alt_id", curie=BASALT_SCHEMA.curie('alt_id'),
-                   model_uri=BASALT_SCHEMA.instrumentAlternativeIdentifier__alt_id, domain=None, range=Optional[Union[str, AlternativeIdentifierId]])
-
-slots.instrumentAlternativeIdentifier__instrument_alt_id_provider = Slot(uri=BASALT_SCHEMA.instrument_alt_id_provider, name="instrumentAlternativeIdentifier__instrument_alt_id_provider", curie=BASALT_SCHEMA.curie('instrument_alt_id_provider'),
-                   model_uri=BASALT_SCHEMA.instrumentAlternativeIdentifier__instrument_alt_id_provider, domain=None, range=Optional[Union[str, "InstrumentAltIdProviderEnum"]])
-
-slots.instrumentAlternativeIdentifier__instrument_id = Slot(uri=BASALT_SCHEMA.instrument_id, name="instrumentAlternativeIdentifier__instrument_id", curie=BASALT_SCHEMA.curie('instrument_id'),
-                   model_uri=BASALT_SCHEMA.instrumentAlternativeIdentifier__instrument_id, domain=None, range=Union[str, InstrumentId])
-
-slots.labDevice__id = Slot(uri=BASALT_SCHEMA.id, name="labDevice__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.labDevice__id, domain=None, range=URIRef)
-
 slots.labDevice__description = Slot(uri=BASALT_SCHEMA.description, name="labDevice__description", curie=BASALT_SCHEMA.curie('description'),
                    model_uri=BASALT_SCHEMA.labDevice__description, domain=None, range=Optional[str])
 
@@ -18275,13 +19478,10 @@ slots.labDevice__device_type = Slot(uri=BASALT_SCHEMA.device_type, name="labDevi
                    model_uri=BASALT_SCHEMA.labDevice__device_type, domain=None, range=Optional[Union[str, "DeviceTypeEnum"]])
 
 slots.labDevice__activity_time_id = Slot(uri=BASALT_SCHEMA.activity_time_id, name="labDevice__activity_time_id", curie=BASALT_SCHEMA.curie('activity_time_id'),
-                   model_uri=BASALT_SCHEMA.labDevice__activity_time_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+                   model_uri=BASALT_SCHEMA.labDevice__activity_time_id, domain=None, range=Optional[Union[dict, QuantityValue]])
 
 slots.labDevice__activity_speed_id = Slot(uri=BASALT_SCHEMA.activity_speed_id, name="labDevice__activity_speed_id", curie=BASALT_SCHEMA.curie('activity_speed_id'),
-                   model_uri=BASALT_SCHEMA.labDevice__activity_speed_id, domain=None, range=Optional[Union[str, QuantityValueId]])
-
-slots.sampleProcessing__id = Slot(uri=BASALT_SCHEMA.id, name="sampleProcessing__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.sampleProcessing__id, domain=None, range=URIRef)
+                   model_uri=BASALT_SCHEMA.labDevice__activity_speed_id, domain=None, range=Optional[Union[dict, QuantityValue]])
 
 slots.processingSampleLink__id = Slot(uri=BASALT_SCHEMA.id, name="processingSampleLink__id", curie=BASALT_SCHEMA.curie('id'),
                    model_uri=BASALT_SCHEMA.processingSampleLink__id, domain=None, range=URIRef)
@@ -18298,20 +19498,11 @@ slots.processingSampleLink__sample_id = Slot(uri=BASALT_SCHEMA.sample_id, name="
 slots.processingSampleLink__role = Slot(uri=BASALT_SCHEMA.role, name="processingSampleLink__role", curie=BASALT_SCHEMA.curie('role'),
                    model_uri=BASALT_SCHEMA.processingSampleLink__role, domain=None, range=Union[str, "SampleRole"])
 
-slots.instrumentCustodian__instrument_id = Slot(uri=BASALT_SCHEMA.instrument_id, name="instrumentCustodian__instrument_id", curie=BASALT_SCHEMA.curie('instrument_id'),
-                   model_uri=BASALT_SCHEMA.instrumentCustodian__instrument_id, domain=None, range=Union[str, InstrumentId])
+slots.functionalAnnotationCount__annotation = Slot(uri=BASALT_SCHEMA.annotation, name="functionalAnnotationCount__annotation", curie=BASALT_SCHEMA.curie('annotation'),
+                   model_uri=BASALT_SCHEMA.functionalAnnotationCount__annotation, domain=None, range=Union[str, FunctionalAnnotationIdentifierId])
 
-slots.instrumentCustodian__custodian_id = Slot(uri=BASALT_SCHEMA.custodian_id, name="instrumentCustodian__custodian_id", curie=BASALT_SCHEMA.curie('custodian_id'),
-                   model_uri=BASALT_SCHEMA.instrumentCustodian__custodian_id, domain=None, range=Union[str, CustodianId])
-
-slots.workflowExecutionFunctionalAnnotation__workflow_id = Slot(uri=BASALT_SCHEMA.workflow_id, name="workflowExecutionFunctionalAnnotation__workflow_id", curie=BASALT_SCHEMA.curie('workflow_id'),
-                   model_uri=BASALT_SCHEMA.workflowExecutionFunctionalAnnotation__workflow_id, domain=None, range=Union[str, DataProcessingActivityId])
-
-slots.workflowExecutionFunctionalAnnotation__functional_annotation_id = Slot(uri=BASALT_SCHEMA.functional_annotation_id, name="workflowExecutionFunctionalAnnotation__functional_annotation_id", curie=BASALT_SCHEMA.curie('functional_annotation_id'),
-                   model_uri=BASALT_SCHEMA.workflowExecutionFunctionalAnnotation__functional_annotation_id, domain=None, range=Union[str, FunctionalAnnotationIdentifierId])
-
-slots.workflowExecutionFunctionalAnnotation__count = Slot(uri=BASALT_SCHEMA.count, name="workflowExecutionFunctionalAnnotation__count", curie=BASALT_SCHEMA.curie('count'),
-                   model_uri=BASALT_SCHEMA.workflowExecutionFunctionalAnnotation__count, domain=None, range=Optional[float])
+slots.functionalAnnotationCount__count = Slot(uri=BASALT_SCHEMA.count, name="functionalAnnotationCount__count", curie=BASALT_SCHEMA.curie('count'),
+                   model_uri=BASALT_SCHEMA.functionalAnnotationCount__count, domain=None, range=Optional[float])
 
 slots.changelog__version = Slot(uri=BASALT_SCHEMA.version, name="changelog__version", curie=BASALT_SCHEMA.curie('version'),
                    model_uri=BASALT_SCHEMA.changelog__version, domain=None, range=URIRef)
@@ -18322,20 +19513,11 @@ slots.changelog__changelog = Slot(uri=BASALT_SCHEMA.changelog, name="changelog__
 slots.configuration__id = Slot(uri=BASALT_SCHEMA.id, name="configuration__id", curie=BASALT_SCHEMA.curie('id'),
                    model_uri=BASALT_SCHEMA.configuration__id, domain=None, range=Union[str, Uuid])
 
-slots.mobilePhaseSegment__id = Slot(uri=BASALT_SCHEMA.id, name="mobilePhaseSegment__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.mobilePhaseSegment__id, domain=None, range=URIRef)
-
 slots.mobilePhaseSegment__mobile_phase_percentage = Slot(uri=BASALT_SCHEMA.mobile_phase_percentage, name="mobilePhaseSegment__mobile_phase_percentage", curie=BASALT_SCHEMA.curie('mobile_phase_percentage'),
                    model_uri=BASALT_SCHEMA.mobilePhaseSegment__mobile_phase_percentage, domain=None, range=Optional[float])
 
 slots.mobilePhaseSegment__used_in_chromatography_config = Slot(uri=BASALT_SCHEMA.used_in_chromatography_config, name="mobilePhaseSegment__used_in_chromatography_config", curie=BASALT_SCHEMA.curie('used_in_chromatography_config'),
                    model_uri=BASALT_SCHEMA.mobilePhaseSegment__used_in_chromatography_config, domain=None, range=Optional[Union[dict, ChromatographyConfiguration]])
-
-slots.mobilePhase__id = Slot(uri=BASALT_SCHEMA.id, name="mobilePhase__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.mobilePhase__id, domain=None, range=URIRef)
-
-slots.mobilePhaseSubstance__id = Slot(uri=BASALT_SCHEMA.id, name="mobilePhaseSubstance__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.mobilePhaseSubstance__id, domain=None, range=URIRef)
 
 slots.mobilePhaseSubstance__in_mobile_phase = Slot(uri=BASALT_SCHEMA.in_mobile_phase, name="mobilePhaseSubstance__in_mobile_phase", curie=BASALT_SCHEMA.curie('in_mobile_phase'),
                    model_uri=BASALT_SCHEMA.mobilePhaseSubstance__in_mobile_phase, domain=None, range=Optional[Union[str, MobilePhaseId]])
@@ -18345,12 +19527,6 @@ slots.mobilePhaseSubstance__substance = Slot(uri=BASALT_SCHEMA.substance, name="
 
 slots.mobilePhaseSubstance__concentration = Slot(uri=BASALT_SCHEMA.concentration, name="mobilePhaseSubstance__concentration", curie=BASALT_SCHEMA.curie('concentration'),
                    model_uri=BASALT_SCHEMA.mobilePhaseSubstance__concentration, domain=None, range=Optional[str])
-
-slots.calibrationStandardRun__id = Slot(uri=BASALT_SCHEMA.id, name="calibrationStandardRun__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.calibrationStandardRun__id, domain=None, range=URIRef)
-
-slots.purchasedMaterial__id = Slot(uri=BASALT_SCHEMA.id, name="purchasedMaterial__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.purchasedMaterial__id, domain=None, range=URIRef)
 
 slots.wellMetadata__position = Slot(uri=BASALT_SCHEMA.position, name="wellMetadata__position", curie=BASALT_SCHEMA.curie('position'),
                    model_uri=BASALT_SCHEMA.wellMetadata__position, domain=None, range=str)
@@ -18415,14 +19591,8 @@ slots.wellReading__position = Slot(uri=BASALT_SCHEMA.position, name="wellReading
 slots.wellReading__value = Slot(uri=BASALT_SCHEMA.value, name="wellReading__value", curie=BASALT_SCHEMA.curie('value'),
                    model_uri=BASALT_SCHEMA.wellReading__value, domain=None, range=float)
 
-slots.wellReading__flag = Slot(uri=BASALT_SCHEMA.flag, name="wellReading__flag", curie=BASALT_SCHEMA.curie('flag'),
-                   model_uri=BASALT_SCHEMA.wellReading__flag, domain=None, range=Optional[str])
-
-slots.enzymeActivityDataGenerationActivity__incubation_temp_c = Slot(uri=BASALT_SCHEMA.incubation_temp_c, name="enzymeActivityDataGenerationActivity__incubation_temp_c", curie=BASALT_SCHEMA.curie('incubation_temp_c'),
-                   model_uri=BASALT_SCHEMA.enzymeActivityDataGenerationActivity__incubation_temp_c, domain=None, range=Optional[float])
-
-slots.enzymeActivityDataGenerationActivity__incubation_time = Slot(uri=BASALT_SCHEMA.incubation_time, name="enzymeActivityDataGenerationActivity__incubation_time", curie=BASALT_SCHEMA.curie('incubation_time'),
-                   model_uri=BASALT_SCHEMA.enzymeActivityDataGenerationActivity__incubation_time, domain=None, range=Optional[str])
+slots.wellReading__well_flag = Slot(uri=BASALT_SCHEMA.well_flag, name="wellReading__well_flag", curie=BASALT_SCHEMA.curie('well_flag'),
+                   model_uri=BASALT_SCHEMA.wellReading__well_flag, domain=None, range=Optional[str])
 
 slots.enzymeActivityDataGenerationActivity__wavelength = Slot(uri=BASALT_SCHEMA.wavelength, name="enzymeActivityDataGenerationActivity__wavelength", curie=BASALT_SCHEMA.curie('wavelength'),
                    model_uri=BASALT_SCHEMA.enzymeActivityDataGenerationActivity__wavelength, domain=None, range=Optional[float])
@@ -18499,23 +19669,407 @@ slots.xCTDataGenerationActivity__exposure_time_per_frame = Slot(uri=BASALT_SCHEM
 slots.xCTDataGenerationActivity__image_voxel_size_is = Slot(uri=BASALT_SCHEMA.image_voxel_size_is, name="xCTDataGenerationActivity__image_voxel_size_is", curie=BASALT_SCHEMA.curie('image_voxel_size_is'),
                    model_uri=BASALT_SCHEMA.xCTDataGenerationActivity__image_voxel_size_is, domain=None, range=str)
 
-slots.bulkDensityProduct__bulk_density_id = Slot(uri=BASALT_SCHEMA.bulk_density_id, name="bulkDensityProduct__bulk_density_id", curie=BASALT_SCHEMA.curie('bulk_density_id'),
-                   model_uri=BASALT_SCHEMA.bulkDensityProduct__bulk_density_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.bulkDensityProduct__bulk_density = Slot(uri=BASALT_SCHEMA.bulk_density, name="bulkDensityProduct__bulk_density", curie=BASALT_SCHEMA.curie('bulk_density'),
+                   model_uri=BASALT_SCHEMA.bulkDensityProduct__bulk_density, domain=None, range=Optional[float])
 
 slots.bulkDensityProduct__flag = Slot(uri=BASALT_SCHEMA.flag, name="bulkDensityProduct__flag", curie=BASALT_SCHEMA.curie('flag'),
                    model_uri=BASALT_SCHEMA.bulkDensityProduct__flag, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.elementalAnalysisProduct__total_carbon_id = Slot(uri=BASALT_SCHEMA.total_carbon_id, name="elementalAnalysisProduct__total_carbon_id", curie=BASALT_SCHEMA.curie('total_carbon_id'),
-                   model_uri=BASALT_SCHEMA.elementalAnalysisProduct__total_carbon_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.cMMICPMSDigestionProduct__Al_ug_per_g = Slot(uri=BASALT_SCHEMA.Al_ug_per_g, name="cMMICPMSDigestionProduct__Al_ug_per_g", curie=BASALT_SCHEMA.curie('Al_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Al_ug_per_g, domain=None, range=Optional[float])
 
-slots.elementalAnalysisProduct__total_nitrogen_id = Slot(uri=BASALT_SCHEMA.total_nitrogen_id, name="elementalAnalysisProduct__total_nitrogen_id", curie=BASALT_SCHEMA.curie('total_nitrogen_id'),
-                   model_uri=BASALT_SCHEMA.elementalAnalysisProduct__total_nitrogen_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.cMMICPMSDigestionProduct__Ba_ug_per_g = Slot(uri=BASALT_SCHEMA.Ba_ug_per_g, name="cMMICPMSDigestionProduct__Ba_ug_per_g", curie=BASALT_SCHEMA.curie('Ba_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Ba_ug_per_g, domain=None, range=Optional[float])
 
-slots.elementalAnalysisProduct__total_kjeldahl_nitrogen_id = Slot(uri=BASALT_SCHEMA.total_kjeldahl_nitrogen_id, name="elementalAnalysisProduct__total_kjeldahl_nitrogen_id", curie=BASALT_SCHEMA.curie('total_kjeldahl_nitrogen_id'),
-                   model_uri=BASALT_SCHEMA.elementalAnalysisProduct__total_kjeldahl_nitrogen_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.cMMICPMSDigestionProduct__Ca_ug_per_g = Slot(uri=BASALT_SCHEMA.Ca_ug_per_g, name="cMMICPMSDigestionProduct__Ca_ug_per_g", curie=BASALT_SCHEMA.curie('Ca_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Ca_ug_per_g, domain=None, range=Optional[float])
 
-slots.elementalAnalysisProduct__total_sulfur_id = Slot(uri=BASALT_SCHEMA.total_sulfur_id, name="elementalAnalysisProduct__total_sulfur_id", curie=BASALT_SCHEMA.curie('total_sulfur_id'),
-                   model_uri=BASALT_SCHEMA.elementalAnalysisProduct__total_sulfur_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.cMMICPMSDigestionProduct__Ce_ug_per_g = Slot(uri=BASALT_SCHEMA.Ce_ug_per_g, name="cMMICPMSDigestionProduct__Ce_ug_per_g", curie=BASALT_SCHEMA.curie('Ce_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Ce_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Co_ug_per_g = Slot(uri=BASALT_SCHEMA.Co_ug_per_g, name="cMMICPMSDigestionProduct__Co_ug_per_g", curie=BASALT_SCHEMA.curie('Co_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Co_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Cr_ug_per_g = Slot(uri=BASALT_SCHEMA.Cr_ug_per_g, name="cMMICPMSDigestionProduct__Cr_ug_per_g", curie=BASALT_SCHEMA.curie('Cr_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Cr_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Cu_ug_per_g = Slot(uri=BASALT_SCHEMA.Cu_ug_per_g, name="cMMICPMSDigestionProduct__Cu_ug_per_g", curie=BASALT_SCHEMA.curie('Cu_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Cu_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Dy_ug_per_g = Slot(uri=BASALT_SCHEMA.Dy_ug_per_g, name="cMMICPMSDigestionProduct__Dy_ug_per_g", curie=BASALT_SCHEMA.curie('Dy_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Dy_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Er_ug_per_g = Slot(uri=BASALT_SCHEMA.Er_ug_per_g, name="cMMICPMSDigestionProduct__Er_ug_per_g", curie=BASALT_SCHEMA.curie('Er_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Er_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Eu_ug_per_g = Slot(uri=BASALT_SCHEMA.Eu_ug_per_g, name="cMMICPMSDigestionProduct__Eu_ug_per_g", curie=BASALT_SCHEMA.curie('Eu_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Eu_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Fe_ug_per_g = Slot(uri=BASALT_SCHEMA.Fe_ug_per_g, name="cMMICPMSDigestionProduct__Fe_ug_per_g", curie=BASALT_SCHEMA.curie('Fe_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Fe_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Gd_ug_per_g = Slot(uri=BASALT_SCHEMA.Gd_ug_per_g, name="cMMICPMSDigestionProduct__Gd_ug_per_g", curie=BASALT_SCHEMA.curie('Gd_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Gd_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Ho_ug_per_g = Slot(uri=BASALT_SCHEMA.Ho_ug_per_g, name="cMMICPMSDigestionProduct__Ho_ug_per_g", curie=BASALT_SCHEMA.curie('Ho_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Ho_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__K_ug_per_g = Slot(uri=BASALT_SCHEMA.K_ug_per_g, name="cMMICPMSDigestionProduct__K_ug_per_g", curie=BASALT_SCHEMA.curie('K_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__K_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__La_ug_per_g = Slot(uri=BASALT_SCHEMA.La_ug_per_g, name="cMMICPMSDigestionProduct__La_ug_per_g", curie=BASALT_SCHEMA.curie('La_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__La_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Li_ug_per_g = Slot(uri=BASALT_SCHEMA.Li_ug_per_g, name="cMMICPMSDigestionProduct__Li_ug_per_g", curie=BASALT_SCHEMA.curie('Li_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Li_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Lu_ug_per_g = Slot(uri=BASALT_SCHEMA.Lu_ug_per_g, name="cMMICPMSDigestionProduct__Lu_ug_per_g", curie=BASALT_SCHEMA.curie('Lu_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Lu_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Mg_ug_per_g = Slot(uri=BASALT_SCHEMA.Mg_ug_per_g, name="cMMICPMSDigestionProduct__Mg_ug_per_g", curie=BASALT_SCHEMA.curie('Mg_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Mg_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Mn_ug_per_g = Slot(uri=BASALT_SCHEMA.Mn_ug_per_g, name="cMMICPMSDigestionProduct__Mn_ug_per_g", curie=BASALT_SCHEMA.curie('Mn_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Mn_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Mo_ug_per_g = Slot(uri=BASALT_SCHEMA.Mo_ug_per_g, name="cMMICPMSDigestionProduct__Mo_ug_per_g", curie=BASALT_SCHEMA.curie('Mo_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Mo_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Nd_ug_per_g = Slot(uri=BASALT_SCHEMA.Nd_ug_per_g, name="cMMICPMSDigestionProduct__Nd_ug_per_g", curie=BASALT_SCHEMA.curie('Nd_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Nd_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Ni_ug_per_g = Slot(uri=BASALT_SCHEMA.Ni_ug_per_g, name="cMMICPMSDigestionProduct__Ni_ug_per_g", curie=BASALT_SCHEMA.curie('Ni_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Ni_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Pr_ug_per_g = Slot(uri=BASALT_SCHEMA.Pr_ug_per_g, name="cMMICPMSDigestionProduct__Pr_ug_per_g", curie=BASALT_SCHEMA.curie('Pr_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Pr_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Sc_ug_per_g = Slot(uri=BASALT_SCHEMA.Sc_ug_per_g, name="cMMICPMSDigestionProduct__Sc_ug_per_g", curie=BASALT_SCHEMA.curie('Sc_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Sc_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Si_ug_per_g = Slot(uri=BASALT_SCHEMA.Si_ug_per_g, name="cMMICPMSDigestionProduct__Si_ug_per_g", curie=BASALT_SCHEMA.curie('Si_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Si_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Sm_ug_per_g = Slot(uri=BASALT_SCHEMA.Sm_ug_per_g, name="cMMICPMSDigestionProduct__Sm_ug_per_g", curie=BASALT_SCHEMA.curie('Sm_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Sm_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Sr_ug_per_g = Slot(uri=BASALT_SCHEMA.Sr_ug_per_g, name="cMMICPMSDigestionProduct__Sr_ug_per_g", curie=BASALT_SCHEMA.curie('Sr_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Sr_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Tb_ug_per_g = Slot(uri=BASALT_SCHEMA.Tb_ug_per_g, name="cMMICPMSDigestionProduct__Tb_ug_per_g", curie=BASALT_SCHEMA.curie('Tb_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Tb_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Tm_ug_per_g = Slot(uri=BASALT_SCHEMA.Tm_ug_per_g, name="cMMICPMSDigestionProduct__Tm_ug_per_g", curie=BASALT_SCHEMA.curie('Tm_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Tm_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Y_ug_per_g = Slot(uri=BASALT_SCHEMA.Y_ug_per_g, name="cMMICPMSDigestionProduct__Y_ug_per_g", curie=BASALT_SCHEMA.curie('Y_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Y_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Yb_ug_per_g = Slot(uri=BASALT_SCHEMA.Yb_ug_per_g, name="cMMICPMSDigestionProduct__Yb_ug_per_g", curie=BASALT_SCHEMA.curie('Yb_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Yb_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__Zn_ug_per_g = Slot(uri=BASALT_SCHEMA.Zn_ug_per_g, name="cMMICPMSDigestionProduct__Zn_ug_per_g", curie=BASALT_SCHEMA.curie('Zn_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__Zn_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSDigestionProduct__flag_Al = Slot(uri=BASALT_SCHEMA.flag_Al, name="cMMICPMSDigestionProduct__flag_Al", curie=BASALT_SCHEMA.curie('flag_Al'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Al, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Ba = Slot(uri=BASALT_SCHEMA.flag_Ba, name="cMMICPMSDigestionProduct__flag_Ba", curie=BASALT_SCHEMA.curie('flag_Ba'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Ba, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Ca = Slot(uri=BASALT_SCHEMA.flag_Ca, name="cMMICPMSDigestionProduct__flag_Ca", curie=BASALT_SCHEMA.curie('flag_Ca'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Ca, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Ce = Slot(uri=BASALT_SCHEMA.flag_Ce, name="cMMICPMSDigestionProduct__flag_Ce", curie=BASALT_SCHEMA.curie('flag_Ce'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Ce, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Co = Slot(uri=BASALT_SCHEMA.flag_Co, name="cMMICPMSDigestionProduct__flag_Co", curie=BASALT_SCHEMA.curie('flag_Co'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Co, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Cr = Slot(uri=BASALT_SCHEMA.flag_Cr, name="cMMICPMSDigestionProduct__flag_Cr", curie=BASALT_SCHEMA.curie('flag_Cr'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Cr, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Cu = Slot(uri=BASALT_SCHEMA.flag_Cu, name="cMMICPMSDigestionProduct__flag_Cu", curie=BASALT_SCHEMA.curie('flag_Cu'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Cu, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Dy = Slot(uri=BASALT_SCHEMA.flag_Dy, name="cMMICPMSDigestionProduct__flag_Dy", curie=BASALT_SCHEMA.curie('flag_Dy'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Dy, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Er = Slot(uri=BASALT_SCHEMA.flag_Er, name="cMMICPMSDigestionProduct__flag_Er", curie=BASALT_SCHEMA.curie('flag_Er'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Er, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Eu = Slot(uri=BASALT_SCHEMA.flag_Eu, name="cMMICPMSDigestionProduct__flag_Eu", curie=BASALT_SCHEMA.curie('flag_Eu'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Eu, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Fe = Slot(uri=BASALT_SCHEMA.flag_Fe, name="cMMICPMSDigestionProduct__flag_Fe", curie=BASALT_SCHEMA.curie('flag_Fe'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Fe, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Gd = Slot(uri=BASALT_SCHEMA.flag_Gd, name="cMMICPMSDigestionProduct__flag_Gd", curie=BASALT_SCHEMA.curie('flag_Gd'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Gd, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Ho = Slot(uri=BASALT_SCHEMA.flag_Ho, name="cMMICPMSDigestionProduct__flag_Ho", curie=BASALT_SCHEMA.curie('flag_Ho'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Ho, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_K = Slot(uri=BASALT_SCHEMA.flag_K, name="cMMICPMSDigestionProduct__flag_K", curie=BASALT_SCHEMA.curie('flag_K'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_K, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_La = Slot(uri=BASALT_SCHEMA.flag_La, name="cMMICPMSDigestionProduct__flag_La", curie=BASALT_SCHEMA.curie('flag_La'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_La, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Li = Slot(uri=BASALT_SCHEMA.flag_Li, name="cMMICPMSDigestionProduct__flag_Li", curie=BASALT_SCHEMA.curie('flag_Li'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Li, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Lu = Slot(uri=BASALT_SCHEMA.flag_Lu, name="cMMICPMSDigestionProduct__flag_Lu", curie=BASALT_SCHEMA.curie('flag_Lu'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Lu, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Mg = Slot(uri=BASALT_SCHEMA.flag_Mg, name="cMMICPMSDigestionProduct__flag_Mg", curie=BASALT_SCHEMA.curie('flag_Mg'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Mg, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Mn = Slot(uri=BASALT_SCHEMA.flag_Mn, name="cMMICPMSDigestionProduct__flag_Mn", curie=BASALT_SCHEMA.curie('flag_Mn'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Mn, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Mo = Slot(uri=BASALT_SCHEMA.flag_Mo, name="cMMICPMSDigestionProduct__flag_Mo", curie=BASALT_SCHEMA.curie('flag_Mo'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Mo, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Nd = Slot(uri=BASALT_SCHEMA.flag_Nd, name="cMMICPMSDigestionProduct__flag_Nd", curie=BASALT_SCHEMA.curie('flag_Nd'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Nd, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Ni = Slot(uri=BASALT_SCHEMA.flag_Ni, name="cMMICPMSDigestionProduct__flag_Ni", curie=BASALT_SCHEMA.curie('flag_Ni'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Ni, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Pr = Slot(uri=BASALT_SCHEMA.flag_Pr, name="cMMICPMSDigestionProduct__flag_Pr", curie=BASALT_SCHEMA.curie('flag_Pr'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Pr, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Sc = Slot(uri=BASALT_SCHEMA.flag_Sc, name="cMMICPMSDigestionProduct__flag_Sc", curie=BASALT_SCHEMA.curie('flag_Sc'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Sc, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Si = Slot(uri=BASALT_SCHEMA.flag_Si, name="cMMICPMSDigestionProduct__flag_Si", curie=BASALT_SCHEMA.curie('flag_Si'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Si, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Sm = Slot(uri=BASALT_SCHEMA.flag_Sm, name="cMMICPMSDigestionProduct__flag_Sm", curie=BASALT_SCHEMA.curie('flag_Sm'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Sm, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Sr = Slot(uri=BASALT_SCHEMA.flag_Sr, name="cMMICPMSDigestionProduct__flag_Sr", curie=BASALT_SCHEMA.curie('flag_Sr'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Sr, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Tb = Slot(uri=BASALT_SCHEMA.flag_Tb, name="cMMICPMSDigestionProduct__flag_Tb", curie=BASALT_SCHEMA.curie('flag_Tb'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Tb, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Tm = Slot(uri=BASALT_SCHEMA.flag_Tm, name="cMMICPMSDigestionProduct__flag_Tm", curie=BASALT_SCHEMA.curie('flag_Tm'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Tm, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Y = Slot(uri=BASALT_SCHEMA.flag_Y, name="cMMICPMSDigestionProduct__flag_Y", curie=BASALT_SCHEMA.curie('flag_Y'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Y, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Yb = Slot(uri=BASALT_SCHEMA.flag_Yb, name="cMMICPMSDigestionProduct__flag_Yb", curie=BASALT_SCHEMA.curie('flag_Yb'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Yb, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSDigestionProduct__flag_Zn = Slot(uri=BASALT_SCHEMA.flag_Zn, name="cMMICPMSDigestionProduct__flag_Zn", curie=BASALT_SCHEMA.curie('flag_Zn'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSDigestionProduct__flag_Zn, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__Al_ug_per_g = Slot(uri=BASALT_SCHEMA.Al_ug_per_g, name="cMMICPMSExtractionProduct__Al_ug_per_g", curie=BASALT_SCHEMA.curie('Al_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Al_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Ba_ug_per_g = Slot(uri=BASALT_SCHEMA.Ba_ug_per_g, name="cMMICPMSExtractionProduct__Ba_ug_per_g", curie=BASALT_SCHEMA.curie('Ba_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Ba_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Ca_ug_per_g = Slot(uri=BASALT_SCHEMA.Ca_ug_per_g, name="cMMICPMSExtractionProduct__Ca_ug_per_g", curie=BASALT_SCHEMA.curie('Ca_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Ca_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Ce_ug_per_g = Slot(uri=BASALT_SCHEMA.Ce_ug_per_g, name="cMMICPMSExtractionProduct__Ce_ug_per_g", curie=BASALT_SCHEMA.curie('Ce_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Ce_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Co_ug_per_g = Slot(uri=BASALT_SCHEMA.Co_ug_per_g, name="cMMICPMSExtractionProduct__Co_ug_per_g", curie=BASALT_SCHEMA.curie('Co_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Co_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Cr_ug_per_g = Slot(uri=BASALT_SCHEMA.Cr_ug_per_g, name="cMMICPMSExtractionProduct__Cr_ug_per_g", curie=BASALT_SCHEMA.curie('Cr_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Cr_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Cu_ug_per_g = Slot(uri=BASALT_SCHEMA.Cu_ug_per_g, name="cMMICPMSExtractionProduct__Cu_ug_per_g", curie=BASALT_SCHEMA.curie('Cu_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Cu_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Dy_ug_per_g = Slot(uri=BASALT_SCHEMA.Dy_ug_per_g, name="cMMICPMSExtractionProduct__Dy_ug_per_g", curie=BASALT_SCHEMA.curie('Dy_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Dy_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Er_ug_per_g = Slot(uri=BASALT_SCHEMA.Er_ug_per_g, name="cMMICPMSExtractionProduct__Er_ug_per_g", curie=BASALT_SCHEMA.curie('Er_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Er_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Eu_ug_per_g = Slot(uri=BASALT_SCHEMA.Eu_ug_per_g, name="cMMICPMSExtractionProduct__Eu_ug_per_g", curie=BASALT_SCHEMA.curie('Eu_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Eu_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Fe_ug_per_g = Slot(uri=BASALT_SCHEMA.Fe_ug_per_g, name="cMMICPMSExtractionProduct__Fe_ug_per_g", curie=BASALT_SCHEMA.curie('Fe_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Fe_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Gd_ug_per_g = Slot(uri=BASALT_SCHEMA.Gd_ug_per_g, name="cMMICPMSExtractionProduct__Gd_ug_per_g", curie=BASALT_SCHEMA.curie('Gd_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Gd_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Ho_ug_per_g = Slot(uri=BASALT_SCHEMA.Ho_ug_per_g, name="cMMICPMSExtractionProduct__Ho_ug_per_g", curie=BASALT_SCHEMA.curie('Ho_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Ho_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__K_ug_per_g = Slot(uri=BASALT_SCHEMA.K_ug_per_g, name="cMMICPMSExtractionProduct__K_ug_per_g", curie=BASALT_SCHEMA.curie('K_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__K_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__La_ug_per_g = Slot(uri=BASALT_SCHEMA.La_ug_per_g, name="cMMICPMSExtractionProduct__La_ug_per_g", curie=BASALT_SCHEMA.curie('La_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__La_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Li_ug_per_g = Slot(uri=BASALT_SCHEMA.Li_ug_per_g, name="cMMICPMSExtractionProduct__Li_ug_per_g", curie=BASALT_SCHEMA.curie('Li_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Li_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Lu_ug_per_g = Slot(uri=BASALT_SCHEMA.Lu_ug_per_g, name="cMMICPMSExtractionProduct__Lu_ug_per_g", curie=BASALT_SCHEMA.curie('Lu_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Lu_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Mg_ug_per_g = Slot(uri=BASALT_SCHEMA.Mg_ug_per_g, name="cMMICPMSExtractionProduct__Mg_ug_per_g", curie=BASALT_SCHEMA.curie('Mg_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Mg_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Mn_ug_per_g = Slot(uri=BASALT_SCHEMA.Mn_ug_per_g, name="cMMICPMSExtractionProduct__Mn_ug_per_g", curie=BASALT_SCHEMA.curie('Mn_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Mn_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Mo_ug_per_g = Slot(uri=BASALT_SCHEMA.Mo_ug_per_g, name="cMMICPMSExtractionProduct__Mo_ug_per_g", curie=BASALT_SCHEMA.curie('Mo_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Mo_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Nd_ug_per_g = Slot(uri=BASALT_SCHEMA.Nd_ug_per_g, name="cMMICPMSExtractionProduct__Nd_ug_per_g", curie=BASALT_SCHEMA.curie('Nd_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Nd_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Ni_ug_per_g = Slot(uri=BASALT_SCHEMA.Ni_ug_per_g, name="cMMICPMSExtractionProduct__Ni_ug_per_g", curie=BASALT_SCHEMA.curie('Ni_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Ni_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Pr_ug_per_g = Slot(uri=BASALT_SCHEMA.Pr_ug_per_g, name="cMMICPMSExtractionProduct__Pr_ug_per_g", curie=BASALT_SCHEMA.curie('Pr_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Pr_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Sc_ug_per_g = Slot(uri=BASALT_SCHEMA.Sc_ug_per_g, name="cMMICPMSExtractionProduct__Sc_ug_per_g", curie=BASALT_SCHEMA.curie('Sc_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Sc_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Si_ug_per_g = Slot(uri=BASALT_SCHEMA.Si_ug_per_g, name="cMMICPMSExtractionProduct__Si_ug_per_g", curie=BASALT_SCHEMA.curie('Si_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Si_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Sm_ug_per_g = Slot(uri=BASALT_SCHEMA.Sm_ug_per_g, name="cMMICPMSExtractionProduct__Sm_ug_per_g", curie=BASALT_SCHEMA.curie('Sm_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Sm_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Sr_ug_per_g = Slot(uri=BASALT_SCHEMA.Sr_ug_per_g, name="cMMICPMSExtractionProduct__Sr_ug_per_g", curie=BASALT_SCHEMA.curie('Sr_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Sr_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Tb_ug_per_g = Slot(uri=BASALT_SCHEMA.Tb_ug_per_g, name="cMMICPMSExtractionProduct__Tb_ug_per_g", curie=BASALT_SCHEMA.curie('Tb_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Tb_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Tm_ug_per_g = Slot(uri=BASALT_SCHEMA.Tm_ug_per_g, name="cMMICPMSExtractionProduct__Tm_ug_per_g", curie=BASALT_SCHEMA.curie('Tm_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Tm_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Y_ug_per_g = Slot(uri=BASALT_SCHEMA.Y_ug_per_g, name="cMMICPMSExtractionProduct__Y_ug_per_g", curie=BASALT_SCHEMA.curie('Y_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Y_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Yb_ug_per_g = Slot(uri=BASALT_SCHEMA.Yb_ug_per_g, name="cMMICPMSExtractionProduct__Yb_ug_per_g", curie=BASALT_SCHEMA.curie('Yb_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Yb_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__Zn_ug_per_g = Slot(uri=BASALT_SCHEMA.Zn_ug_per_g, name="cMMICPMSExtractionProduct__Zn_ug_per_g", curie=BASALT_SCHEMA.curie('Zn_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__Zn_ug_per_g, domain=None, range=Optional[float])
+
+slots.cMMICPMSExtractionProduct__flag_Al = Slot(uri=BASALT_SCHEMA.flag_Al, name="cMMICPMSExtractionProduct__flag_Al", curie=BASALT_SCHEMA.curie('flag_Al'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Al, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Ba = Slot(uri=BASALT_SCHEMA.flag_Ba, name="cMMICPMSExtractionProduct__flag_Ba", curie=BASALT_SCHEMA.curie('flag_Ba'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Ba, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Ca = Slot(uri=BASALT_SCHEMA.flag_Ca, name="cMMICPMSExtractionProduct__flag_Ca", curie=BASALT_SCHEMA.curie('flag_Ca'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Ca, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Ce = Slot(uri=BASALT_SCHEMA.flag_Ce, name="cMMICPMSExtractionProduct__flag_Ce", curie=BASALT_SCHEMA.curie('flag_Ce'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Ce, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Co = Slot(uri=BASALT_SCHEMA.flag_Co, name="cMMICPMSExtractionProduct__flag_Co", curie=BASALT_SCHEMA.curie('flag_Co'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Co, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Cr = Slot(uri=BASALT_SCHEMA.flag_Cr, name="cMMICPMSExtractionProduct__flag_Cr", curie=BASALT_SCHEMA.curie('flag_Cr'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Cr, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Cu = Slot(uri=BASALT_SCHEMA.flag_Cu, name="cMMICPMSExtractionProduct__flag_Cu", curie=BASALT_SCHEMA.curie('flag_Cu'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Cu, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Dy = Slot(uri=BASALT_SCHEMA.flag_Dy, name="cMMICPMSExtractionProduct__flag_Dy", curie=BASALT_SCHEMA.curie('flag_Dy'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Dy, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Er = Slot(uri=BASALT_SCHEMA.flag_Er, name="cMMICPMSExtractionProduct__flag_Er", curie=BASALT_SCHEMA.curie('flag_Er'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Er, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Eu = Slot(uri=BASALT_SCHEMA.flag_Eu, name="cMMICPMSExtractionProduct__flag_Eu", curie=BASALT_SCHEMA.curie('flag_Eu'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Eu, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Fe = Slot(uri=BASALT_SCHEMA.flag_Fe, name="cMMICPMSExtractionProduct__flag_Fe", curie=BASALT_SCHEMA.curie('flag_Fe'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Fe, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Gd = Slot(uri=BASALT_SCHEMA.flag_Gd, name="cMMICPMSExtractionProduct__flag_Gd", curie=BASALT_SCHEMA.curie('flag_Gd'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Gd, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Ho = Slot(uri=BASALT_SCHEMA.flag_Ho, name="cMMICPMSExtractionProduct__flag_Ho", curie=BASALT_SCHEMA.curie('flag_Ho'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Ho, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_K = Slot(uri=BASALT_SCHEMA.flag_K, name="cMMICPMSExtractionProduct__flag_K", curie=BASALT_SCHEMA.curie('flag_K'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_K, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_La = Slot(uri=BASALT_SCHEMA.flag_La, name="cMMICPMSExtractionProduct__flag_La", curie=BASALT_SCHEMA.curie('flag_La'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_La, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Li = Slot(uri=BASALT_SCHEMA.flag_Li, name="cMMICPMSExtractionProduct__flag_Li", curie=BASALT_SCHEMA.curie('flag_Li'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Li, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Lu = Slot(uri=BASALT_SCHEMA.flag_Lu, name="cMMICPMSExtractionProduct__flag_Lu", curie=BASALT_SCHEMA.curie('flag_Lu'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Lu, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Mg = Slot(uri=BASALT_SCHEMA.flag_Mg, name="cMMICPMSExtractionProduct__flag_Mg", curie=BASALT_SCHEMA.curie('flag_Mg'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Mg, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Mn = Slot(uri=BASALT_SCHEMA.flag_Mn, name="cMMICPMSExtractionProduct__flag_Mn", curie=BASALT_SCHEMA.curie('flag_Mn'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Mn, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Mo = Slot(uri=BASALT_SCHEMA.flag_Mo, name="cMMICPMSExtractionProduct__flag_Mo", curie=BASALT_SCHEMA.curie('flag_Mo'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Mo, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Nd = Slot(uri=BASALT_SCHEMA.flag_Nd, name="cMMICPMSExtractionProduct__flag_Nd", curie=BASALT_SCHEMA.curie('flag_Nd'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Nd, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Ni = Slot(uri=BASALT_SCHEMA.flag_Ni, name="cMMICPMSExtractionProduct__flag_Ni", curie=BASALT_SCHEMA.curie('flag_Ni'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Ni, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Pr = Slot(uri=BASALT_SCHEMA.flag_Pr, name="cMMICPMSExtractionProduct__flag_Pr", curie=BASALT_SCHEMA.curie('flag_Pr'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Pr, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Sc = Slot(uri=BASALT_SCHEMA.flag_Sc, name="cMMICPMSExtractionProduct__flag_Sc", curie=BASALT_SCHEMA.curie('flag_Sc'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Sc, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Si = Slot(uri=BASALT_SCHEMA.flag_Si, name="cMMICPMSExtractionProduct__flag_Si", curie=BASALT_SCHEMA.curie('flag_Si'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Si, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Sm = Slot(uri=BASALT_SCHEMA.flag_Sm, name="cMMICPMSExtractionProduct__flag_Sm", curie=BASALT_SCHEMA.curie('flag_Sm'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Sm, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Sr = Slot(uri=BASALT_SCHEMA.flag_Sr, name="cMMICPMSExtractionProduct__flag_Sr", curie=BASALT_SCHEMA.curie('flag_Sr'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Sr, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Tb = Slot(uri=BASALT_SCHEMA.flag_Tb, name="cMMICPMSExtractionProduct__flag_Tb", curie=BASALT_SCHEMA.curie('flag_Tb'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Tb, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Tm = Slot(uri=BASALT_SCHEMA.flag_Tm, name="cMMICPMSExtractionProduct__flag_Tm", curie=BASALT_SCHEMA.curie('flag_Tm'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Tm, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Y = Slot(uri=BASALT_SCHEMA.flag_Y, name="cMMICPMSExtractionProduct__flag_Y", curie=BASALT_SCHEMA.curie('flag_Y'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Y, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Yb = Slot(uri=BASALT_SCHEMA.flag_Yb, name="cMMICPMSExtractionProduct__flag_Yb", curie=BASALT_SCHEMA.curie('flag_Yb'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Yb, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.cMMICPMSExtractionProduct__flag_Zn = Slot(uri=BASALT_SCHEMA.flag_Zn, name="cMMICPMSExtractionProduct__flag_Zn", curie=BASALT_SCHEMA.curie('flag_Zn'),
+                   model_uri=BASALT_SCHEMA.cMMICPMSExtractionProduct__flag_Zn, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.elementalAnalysisProduct__total_carbon = Slot(uri=BASALT_SCHEMA.total_carbon, name="elementalAnalysisProduct__total_carbon", curie=BASALT_SCHEMA.curie('total_carbon'),
+                   model_uri=BASALT_SCHEMA.elementalAnalysisProduct__total_carbon, domain=None, range=Optional[float])
+
+slots.elementalAnalysisProduct__total_nitrogen = Slot(uri=BASALT_SCHEMA.total_nitrogen, name="elementalAnalysisProduct__total_nitrogen", curie=BASALT_SCHEMA.curie('total_nitrogen'),
+                   model_uri=BASALT_SCHEMA.elementalAnalysisProduct__total_nitrogen, domain=None, range=Optional[float])
+
+slots.elementalAnalysisProduct__total_kjeldahl_nitrogen = Slot(uri=BASALT_SCHEMA.total_kjeldahl_nitrogen, name="elementalAnalysisProduct__total_kjeldahl_nitrogen", curie=BASALT_SCHEMA.curie('total_kjeldahl_nitrogen'),
+                   model_uri=BASALT_SCHEMA.elementalAnalysisProduct__total_kjeldahl_nitrogen, domain=None, range=Optional[float])
+
+slots.elementalAnalysisProduct__total_sulfur = Slot(uri=BASALT_SCHEMA.total_sulfur, name="elementalAnalysisProduct__total_sulfur", curie=BASALT_SCHEMA.curie('total_sulfur'),
+                   model_uri=BASALT_SCHEMA.elementalAnalysisProduct__total_sulfur, domain=None, range=Optional[float])
 
 slots.elementalAnalysisProduct__flag_total_carbon = Slot(uri=BASALT_SCHEMA.flag_total_carbon, name="elementalAnalysisProduct__flag_total_carbon", curie=BASALT_SCHEMA.curie('flag_total_carbon'),
                    model_uri=BASALT_SCHEMA.elementalAnalysisProduct__flag_total_carbon, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
@@ -18529,14 +20083,14 @@ slots.elementalAnalysisProduct__flag_tkn = Slot(uri=BASALT_SCHEMA.flag_tkn, name
 slots.elementalAnalysisProduct__flag_total_sulfur = Slot(uri=BASALT_SCHEMA.flag_total_sulfur, name="elementalAnalysisProduct__flag_total_sulfur", curie=BASALT_SCHEMA.curie('flag_total_sulfur'),
                    model_uri=BASALT_SCHEMA.elementalAnalysisProduct__flag_total_sulfur, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.enzymeProduct__beta_glucosidase_ug_pnp_per_g_per_h_id = Slot(uri=BASALT_SCHEMA.beta_glucosidase_ug_pnp_per_g_per_h_id, name="enzymeProduct__beta_glucosidase_ug_pnp_per_g_per_h_id", curie=BASALT_SCHEMA.curie('beta_glucosidase_ug_pnp_per_g_per_h_id'),
-                   model_uri=BASALT_SCHEMA.enzymeProduct__beta_glucosidase_ug_pnp_per_g_per_h_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.enzymeProduct__beta_glucosidase_ug_pnp_per_g_per_h = Slot(uri=BASALT_SCHEMA.beta_glucosidase_ug_pnp_per_g_per_h, name="enzymeProduct__beta_glucosidase_ug_pnp_per_g_per_h", curie=BASALT_SCHEMA.curie('beta_glucosidase_ug_pnp_per_g_per_h'),
+                   model_uri=BASALT_SCHEMA.enzymeProduct__beta_glucosidase_ug_pnp_per_g_per_h, domain=None, range=Optional[float])
 
 slots.enzymeProduct__flag = Slot(uri=BASALT_SCHEMA.flag, name="enzymeProduct__flag", curie=BASALT_SCHEMA.curie('flag'),
                    model_uri=BASALT_SCHEMA.enzymeProduct__flag, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.gWCMoistureProduct__gwc_percent_id = Slot(uri=BASALT_SCHEMA.gwc_percent_id, name="gWCMoistureProduct__gwc_percent_id", curie=BASALT_SCHEMA.curie('gwc_percent_id'),
-                   model_uri=BASALT_SCHEMA.gWCMoistureProduct__gwc_percent_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.gWCMoistureProduct__gwc_percent = Slot(uri=BASALT_SCHEMA.gwc_percent, name="gWCMoistureProduct__gwc_percent", curie=BASALT_SCHEMA.curie('gwc_percent'),
+                   model_uri=BASALT_SCHEMA.gWCMoistureProduct__gwc_percent, domain=None, range=Optional[float])
 
 slots.gWCMoistureProduct__flag = Slot(uri=BASALT_SCHEMA.flag, name="gWCMoistureProduct__flag", curie=BASALT_SCHEMA.curie('flag'),
                    model_uri=BASALT_SCHEMA.gWCMoistureProduct__flag, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
@@ -18556,41 +20110,41 @@ slots.hydraulicPropertiesProduct__theta_s = Slot(uri=BASALT_SCHEMA.theta_s, name
 slots.hydraulicPropertiesProduct__flag = Slot(uri=BASALT_SCHEMA.flag, name="hydraulicPropertiesProduct__flag", curie=BASALT_SCHEMA.curie('flag'),
                    model_uri=BASALT_SCHEMA.hydraulicPropertiesProduct__flag, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.ionsAnalysisProduct__sulfate_id = Slot(uri=BASALT_SCHEMA.sulfate_id, name="ionsAnalysisProduct__sulfate_id", curie=BASALT_SCHEMA.curie('sulfate_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__sulfate_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__sulfate = Slot(uri=BASALT_SCHEMA.sulfate, name="ionsAnalysisProduct__sulfate", curie=BASALT_SCHEMA.curie('sulfate'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__sulfate, domain=None, range=Optional[float])
 
-slots.ionsAnalysisProduct__boron_id = Slot(uri=BASALT_SCHEMA.boron_id, name="ionsAnalysisProduct__boron_id", curie=BASALT_SCHEMA.curie('boron_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__boron_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__boron = Slot(uri=BASALT_SCHEMA.boron, name="ionsAnalysisProduct__boron", curie=BASALT_SCHEMA.curie('boron'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__boron, domain=None, range=Optional[float])
 
-slots.ionsAnalysisProduct__zinc_id = Slot(uri=BASALT_SCHEMA.zinc_id, name="ionsAnalysisProduct__zinc_id", curie=BASALT_SCHEMA.curie('zinc_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__zinc_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__zinc = Slot(uri=BASALT_SCHEMA.zinc, name="ionsAnalysisProduct__zinc", curie=BASALT_SCHEMA.curie('zinc'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__zinc, domain=None, range=Optional[float])
 
-slots.ionsAnalysisProduct__manganate_id = Slot(uri=BASALT_SCHEMA.manganate_id, name="ionsAnalysisProduct__manganate_id", curie=BASALT_SCHEMA.curie('manganate_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__manganate_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__manganate = Slot(uri=BASALT_SCHEMA.manganate, name="ionsAnalysisProduct__manganate", curie=BASALT_SCHEMA.curie('manganate'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__manganate, domain=None, range=Optional[float])
 
-slots.ionsAnalysisProduct__copper_id = Slot(uri=BASALT_SCHEMA.copper_id, name="ionsAnalysisProduct__copper_id", curie=BASALT_SCHEMA.curie('copper_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__copper_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__copper = Slot(uri=BASALT_SCHEMA.copper, name="ionsAnalysisProduct__copper", curie=BASALT_SCHEMA.curie('copper'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__copper, domain=None, range=Optional[float])
 
-slots.ionsAnalysisProduct__iron_id = Slot(uri=BASALT_SCHEMA.iron_id, name="ionsAnalysisProduct__iron_id", curie=BASALT_SCHEMA.curie('iron_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__iron_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__iron = Slot(uri=BASALT_SCHEMA.iron, name="ionsAnalysisProduct__iron", curie=BASALT_SCHEMA.curie('iron'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__iron, domain=None, range=Optional[float])
 
-slots.ionsAnalysisProduct__calcium_id = Slot(uri=BASALT_SCHEMA.calcium_id, name="ionsAnalysisProduct__calcium_id", curie=BASALT_SCHEMA.curie('calcium_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__calcium_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__calcium = Slot(uri=BASALT_SCHEMA.calcium, name="ionsAnalysisProduct__calcium", curie=BASALT_SCHEMA.curie('calcium'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__calcium, domain=None, range=Optional[float])
 
-slots.ionsAnalysisProduct__magnesium_id = Slot(uri=BASALT_SCHEMA.magnesium_id, name="ionsAnalysisProduct__magnesium_id", curie=BASALT_SCHEMA.curie('magnesium_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__magnesium_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__magnesium = Slot(uri=BASALT_SCHEMA.magnesium, name="ionsAnalysisProduct__magnesium", curie=BASALT_SCHEMA.curie('magnesium'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__magnesium, domain=None, range=Optional[float])
 
-slots.ionsAnalysisProduct__sodium_id = Slot(uri=BASALT_SCHEMA.sodium_id, name="ionsAnalysisProduct__sodium_id", curie=BASALT_SCHEMA.curie('sodium_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__sodium_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__sodium = Slot(uri=BASALT_SCHEMA.sodium, name="ionsAnalysisProduct__sodium", curie=BASALT_SCHEMA.curie('sodium'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__sodium, domain=None, range=Optional[float])
 
-slots.ionsAnalysisProduct__potassium_id = Slot(uri=BASALT_SCHEMA.potassium_id, name="ionsAnalysisProduct__potassium_id", curie=BASALT_SCHEMA.curie('potassium_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__potassium_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__potassium = Slot(uri=BASALT_SCHEMA.potassium, name="ionsAnalysisProduct__potassium", curie=BASALT_SCHEMA.curie('potassium'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__potassium, domain=None, range=Optional[float])
 
-slots.ionsAnalysisProduct__total_bases_id = Slot(uri=BASALT_SCHEMA.total_bases_id, name="ionsAnalysisProduct__total_bases_id", curie=BASALT_SCHEMA.curie('total_bases_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__total_bases_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__total_bases = Slot(uri=BASALT_SCHEMA.total_bases, name="ionsAnalysisProduct__total_bases", curie=BASALT_SCHEMA.curie('total_bases'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__total_bases, domain=None, range=Optional[float])
 
-slots.ionsAnalysisProduct__cation_exchange_capacity_id = Slot(uri=BASALT_SCHEMA.cation_exchange_capacity_id, name="ionsAnalysisProduct__cation_exchange_capacity_id", curie=BASALT_SCHEMA.curie('cation_exchange_capacity_id'),
-                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__cation_exchange_capacity_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.ionsAnalysisProduct__cation_exchange_capacity = Slot(uri=BASALT_SCHEMA.cation_exchange_capacity, name="ionsAnalysisProduct__cation_exchange_capacity", curie=BASALT_SCHEMA.curie('cation_exchange_capacity'),
+                   model_uri=BASALT_SCHEMA.ionsAnalysisProduct__cation_exchange_capacity, domain=None, range=Optional[float])
 
 slots.ionsAnalysisProduct__flag_sulfate = Slot(uri=BASALT_SCHEMA.flag_sulfate, name="ionsAnalysisProduct__flag_sulfate", curie=BASALT_SCHEMA.curie('flag_sulfate'),
                    model_uri=BASALT_SCHEMA.ionsAnalysisProduct__flag_sulfate, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
@@ -18628,41 +20182,38 @@ slots.ionsAnalysisProduct__flag_total_bases = Slot(uri=BASALT_SCHEMA.flag_total_
 slots.ionsAnalysisProduct__flag_cec = Slot(uri=BASALT_SCHEMA.flag_cec, name="ionsAnalysisProduct__flag_cec", curie=BASALT_SCHEMA.curie('flag_cec'),
                    model_uri=BASALT_SCHEMA.ionsAnalysisProduct__flag_cec, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.mAOMProduct__id = Slot(uri=BASALT_SCHEMA.id, name="mAOMProduct__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.mAOMProduct__id, domain=None, range=URIRef)
+slots.hClExtOMProduct__total_organic_carbon = Slot(uri=BASALT_SCHEMA.total_organic_carbon, name="hClExtOMProduct__total_organic_carbon", curie=BASALT_SCHEMA.curie('total_organic_carbon'),
+                   model_uri=BASALT_SCHEMA.hClExtOMProduct__total_organic_carbon, domain=None, range=Optional[float])
 
-slots.mAOMProduct__total_organic_carbon_id = Slot(uri=BASALT_SCHEMA.total_organic_carbon_id, name="mAOMProduct__total_organic_carbon_id", curie=BASALT_SCHEMA.curie('total_organic_carbon_id'),
-                   model_uri=BASALT_SCHEMA.mAOMProduct__total_organic_carbon_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.hClExtOMProduct__total_organic_carbon_avg = Slot(uri=BASALT_SCHEMA.total_organic_carbon_avg, name="hClExtOMProduct__total_organic_carbon_avg", curie=BASALT_SCHEMA.curie('total_organic_carbon_avg'),
+                   model_uri=BASALT_SCHEMA.hClExtOMProduct__total_organic_carbon_avg, domain=None, range=Optional[float])
 
-slots.mAOMProduct__total_organic_carbon_avg = Slot(uri=BASALT_SCHEMA.total_organic_carbon_avg, name="mAOMProduct__total_organic_carbon_avg", curie=BASALT_SCHEMA.curie('total_organic_carbon_avg'),
-                   model_uri=BASALT_SCHEMA.mAOMProduct__total_organic_carbon_avg, domain=None, range=Optional[float])
+slots.hClExtOMProduct__total_nitrogen = Slot(uri=BASALT_SCHEMA.total_nitrogen, name="hClExtOMProduct__total_nitrogen", curie=BASALT_SCHEMA.curie('total_nitrogen'),
+                   model_uri=BASALT_SCHEMA.hClExtOMProduct__total_nitrogen, domain=None, range=Optional[float])
 
-slots.mAOMProduct__total_nitrogen_id = Slot(uri=BASALT_SCHEMA.total_nitrogen_id, name="mAOMProduct__total_nitrogen_id", curie=BASALT_SCHEMA.curie('total_nitrogen_id'),
-                   model_uri=BASALT_SCHEMA.mAOMProduct__total_nitrogen_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.hClExtOMProduct__total_nitrogen_avg = Slot(uri=BASALT_SCHEMA.total_nitrogen_avg, name="hClExtOMProduct__total_nitrogen_avg", curie=BASALT_SCHEMA.curie('total_nitrogen_avg'),
+                   model_uri=BASALT_SCHEMA.hClExtOMProduct__total_nitrogen_avg, domain=None, range=Optional[float])
 
-slots.mAOMProduct__total_nitrogen_avg = Slot(uri=BASALT_SCHEMA.total_nitrogen_avg, name="mAOMProduct__total_nitrogen_avg", curie=BASALT_SCHEMA.curie('total_nitrogen_avg'),
-                   model_uri=BASALT_SCHEMA.mAOMProduct__total_nitrogen_avg, domain=None, range=Optional[float])
+slots.hClExtOMProduct__flag_toc = Slot(uri=BASALT_SCHEMA.flag_toc, name="hClExtOMProduct__flag_toc", curie=BASALT_SCHEMA.curie('flag_toc'),
+                   model_uri=BASALT_SCHEMA.hClExtOMProduct__flag_toc, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.mAOMProduct__flag_toc = Slot(uri=BASALT_SCHEMA.flag_toc, name="mAOMProduct__flag_toc", curie=BASALT_SCHEMA.curie('flag_toc'),
-                   model_uri=BASALT_SCHEMA.mAOMProduct__flag_toc, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+slots.hClExtOMProduct__flag_tn = Slot(uri=BASALT_SCHEMA.flag_tn, name="hClExtOMProduct__flag_tn", curie=BASALT_SCHEMA.curie('flag_tn'),
+                   model_uri=BASALT_SCHEMA.hClExtOMProduct__flag_tn, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.mAOMProduct__flag_tn = Slot(uri=BASALT_SCHEMA.flag_tn, name="mAOMProduct__flag_tn", curie=BASALT_SCHEMA.curie('flag_tn'),
-                   model_uri=BASALT_SCHEMA.mAOMProduct__flag_tn, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+slots.hClExtOMProduct__flag_toc_avg = Slot(uri=BASALT_SCHEMA.flag_toc_avg, name="hClExtOMProduct__flag_toc_avg", curie=BASALT_SCHEMA.curie('flag_toc_avg'),
+                   model_uri=BASALT_SCHEMA.hClExtOMProduct__flag_toc_avg, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.mAOMProduct__flag_toc_avg = Slot(uri=BASALT_SCHEMA.flag_toc_avg, name="mAOMProduct__flag_toc_avg", curie=BASALT_SCHEMA.curie('flag_toc_avg'),
-                   model_uri=BASALT_SCHEMA.mAOMProduct__flag_toc_avg, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+slots.hClExtOMProduct__flag_tn_avg = Slot(uri=BASALT_SCHEMA.flag_tn_avg, name="hClExtOMProduct__flag_tn_avg", curie=BASALT_SCHEMA.curie('flag_tn_avg'),
+                   model_uri=BASALT_SCHEMA.hClExtOMProduct__flag_tn_avg, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.mAOMProduct__flag_tn_avg = Slot(uri=BASALT_SCHEMA.flag_tn_avg, name="mAOMProduct__flag_tn_avg", curie=BASALT_SCHEMA.curie('flag_tn_avg'),
-                   model_uri=BASALT_SCHEMA.mAOMProduct__flag_tn_avg, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
-
-slots.microbialBiomassProduct__mbc_id = Slot(uri=BASALT_SCHEMA.mbc_id, name="microbialBiomassProduct__mbc_id", curie=BASALT_SCHEMA.curie('mbc_id'),
-                   model_uri=BASALT_SCHEMA.microbialBiomassProduct__mbc_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.microbialBiomassProduct__mbc = Slot(uri=BASALT_SCHEMA.mbc, name="microbialBiomassProduct__mbc", curie=BASALT_SCHEMA.curie('mbc'),
+                   model_uri=BASALT_SCHEMA.microbialBiomassProduct__mbc, domain=None, range=Optional[float])
 
 slots.microbialBiomassProduct__mbc_avg = Slot(uri=BASALT_SCHEMA.mbc_avg, name="microbialBiomassProduct__mbc_avg", curie=BASALT_SCHEMA.curie('mbc_avg'),
                    model_uri=BASALT_SCHEMA.microbialBiomassProduct__mbc_avg, domain=None, range=Optional[float])
 
-slots.microbialBiomassProduct__mbn_id = Slot(uri=BASALT_SCHEMA.mbn_id, name="microbialBiomassProduct__mbn_id", curie=BASALT_SCHEMA.curie('mbn_id'),
-                   model_uri=BASALT_SCHEMA.microbialBiomassProduct__mbn_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.microbialBiomassProduct__mbn = Slot(uri=BASALT_SCHEMA.mbn, name="microbialBiomassProduct__mbn", curie=BASALT_SCHEMA.curie('mbn'),
+                   model_uri=BASALT_SCHEMA.microbialBiomassProduct__mbn, domain=None, range=Optional[float])
 
 slots.microbialBiomassProduct__mbn_avg = Slot(uri=BASALT_SCHEMA.mbn_avg, name="microbialBiomassProduct__mbn_avg", curie=BASALT_SCHEMA.curie('mbn_avg'),
                    model_uri=BASALT_SCHEMA.microbialBiomassProduct__mbn_avg, domain=None, range=Optional[float])
@@ -18679,14 +20230,14 @@ slots.microbialBiomassProduct__flag_mbc_avg = Slot(uri=BASALT_SCHEMA.flag_mbc_av
 slots.microbialBiomassProduct__flag_mbn_avg = Slot(uri=BASALT_SCHEMA.flag_mbn_avg, name="microbialBiomassProduct__flag_mbn_avg", curie=BASALT_SCHEMA.curie('flag_mbn_avg'),
                    model_uri=BASALT_SCHEMA.microbialBiomassProduct__flag_mbn_avg, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.nitrogenAnalysisProduct__no3_n_id = Slot(uri=BASALT_SCHEMA.no3_n_id, name="nitrogenAnalysisProduct__no3_n_id", curie=BASALT_SCHEMA.curie('no3_n_id'),
-                   model_uri=BASALT_SCHEMA.nitrogenAnalysisProduct__no3_n_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.nitrogenAnalysisProduct__no3_n = Slot(uri=BASALT_SCHEMA.no3_n, name="nitrogenAnalysisProduct__no3_n", curie=BASALT_SCHEMA.curie('no3_n'),
+                   model_uri=BASALT_SCHEMA.nitrogenAnalysisProduct__no3_n, domain=None, range=Optional[float])
 
 slots.nitrogenAnalysisProduct__no3_n_avg = Slot(uri=BASALT_SCHEMA.no3_n_avg, name="nitrogenAnalysisProduct__no3_n_avg", curie=BASALT_SCHEMA.curie('no3_n_avg'),
                    model_uri=BASALT_SCHEMA.nitrogenAnalysisProduct__no3_n_avg, domain=None, range=Optional[float])
 
-slots.nitrogenAnalysisProduct__nh4_n_id = Slot(uri=BASALT_SCHEMA.nh4_n_id, name="nitrogenAnalysisProduct__nh4_n_id", curie=BASALT_SCHEMA.curie('nh4_n_id'),
-                   model_uri=BASALT_SCHEMA.nitrogenAnalysisProduct__nh4_n_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.nitrogenAnalysisProduct__nh4_n = Slot(uri=BASALT_SCHEMA.nh4_n, name="nitrogenAnalysisProduct__nh4_n", curie=BASALT_SCHEMA.curie('nh4_n'),
+                   model_uri=BASALT_SCHEMA.nitrogenAnalysisProduct__nh4_n, domain=None, range=Optional[float])
 
 slots.nitrogenAnalysisProduct__nh4_n_avg = Slot(uri=BASALT_SCHEMA.nh4_n_avg, name="nitrogenAnalysisProduct__nh4_n_avg", curie=BASALT_SCHEMA.curie('nh4_n_avg'),
                    model_uri=BASALT_SCHEMA.nitrogenAnalysisProduct__nh4_n_avg, domain=None, range=Optional[float])
@@ -18706,8 +20257,8 @@ slots.nitrogenAnalysisProduct__flag_nh4n_avg = Slot(uri=BASALT_SCHEMA.flag_nh4n_
 slots.phosphorusAnalysisProduct__extraction_method = Slot(uri=BASALT_SCHEMA.extraction_method, name="phosphorusAnalysisProduct__extraction_method", curie=BASALT_SCHEMA.curie('extraction_method'),
                    model_uri=BASALT_SCHEMA.phosphorusAnalysisProduct__extraction_method, domain=None, range=Optional[str])
 
-slots.phosphorusAnalysisProduct__phosphorus_id = Slot(uri=BASALT_SCHEMA.phosphorus_id, name="phosphorusAnalysisProduct__phosphorus_id", curie=BASALT_SCHEMA.curie('phosphorus_id'),
-                   model_uri=BASALT_SCHEMA.phosphorusAnalysisProduct__phosphorus_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.phosphorusAnalysisProduct__phosphorus = Slot(uri=BASALT_SCHEMA.phosphorus, name="phosphorusAnalysisProduct__phosphorus", curie=BASALT_SCHEMA.curie('phosphorus'),
+                   model_uri=BASALT_SCHEMA.phosphorusAnalysisProduct__phosphorus, domain=None, range=Optional[float])
 
 slots.phosphorusAnalysisProduct__phosphorus_avg = Slot(uri=BASALT_SCHEMA.phosphorus_avg, name="phosphorusAnalysisProduct__phosphorus_avg", curie=BASALT_SCHEMA.curie('phosphorus_avg'),
                    model_uri=BASALT_SCHEMA.phosphorusAnalysisProduct__phosphorus_avg, domain=None, range=Optional[float])
@@ -18724,29 +20275,110 @@ slots.respirationProduct__respiration_co2_c_ug_per_g = Slot(uri=BASALT_SCHEMA.re
 slots.respirationProduct__flag = Slot(uri=BASALT_SCHEMA.flag, name="respirationProduct__flag", curie=BASALT_SCHEMA.curie('flag'),
                    model_uri=BASALT_SCHEMA.respirationProduct__flag, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.textureProduct__sand_pct_id = Slot(uri=BASALT_SCHEMA.sand_pct_id, name="textureProduct__sand_pct_id", curie=BASALT_SCHEMA.curie('sand_pct_id'),
-                   model_uri=BASALT_SCHEMA.textureProduct__sand_pct_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.rhizoICPMSDigestionProduct__Al_ug_per_g = Slot(uri=BASALT_SCHEMA.Al_ug_per_g, name="rhizoICPMSDigestionProduct__Al_ug_per_g", curie=BASALT_SCHEMA.curie('Al_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__Al_ug_per_g, domain=None, range=Optional[float])
 
-slots.textureProduct__silt_pct_id = Slot(uri=BASALT_SCHEMA.silt_pct_id, name="textureProduct__silt_pct_id", curie=BASALT_SCHEMA.curie('silt_pct_id'),
-                   model_uri=BASALT_SCHEMA.textureProduct__silt_pct_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.rhizoICPMSDigestionProduct__Ca_ug_per_g = Slot(uri=BASALT_SCHEMA.Ca_ug_per_g, name="rhizoICPMSDigestionProduct__Ca_ug_per_g", curie=BASALT_SCHEMA.curie('Ca_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__Ca_ug_per_g, domain=None, range=Optional[float])
 
-slots.textureProduct__clay_pct_id = Slot(uri=BASALT_SCHEMA.clay_pct_id, name="textureProduct__clay_pct_id", curie=BASALT_SCHEMA.curie('clay_pct_id'),
-                   model_uri=BASALT_SCHEMA.textureProduct__clay_pct_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.rhizoICPMSDigestionProduct__Co_ug_per_g = Slot(uri=BASALT_SCHEMA.Co_ug_per_g, name="rhizoICPMSDigestionProduct__Co_ug_per_g", curie=BASALT_SCHEMA.curie('Co_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__Co_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSDigestionProduct__Cu_ug_per_g = Slot(uri=BASALT_SCHEMA.Cu_ug_per_g, name="rhizoICPMSDigestionProduct__Cu_ug_per_g", curie=BASALT_SCHEMA.curie('Cu_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__Cu_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSDigestionProduct__Fe_ug_per_g = Slot(uri=BASALT_SCHEMA.Fe_ug_per_g, name="rhizoICPMSDigestionProduct__Fe_ug_per_g", curie=BASALT_SCHEMA.curie('Fe_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__Fe_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSDigestionProduct__K_ug_per_g = Slot(uri=BASALT_SCHEMA.K_ug_per_g, name="rhizoICPMSDigestionProduct__K_ug_per_g", curie=BASALT_SCHEMA.curie('K_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__K_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSDigestionProduct__Mg_ug_per_g = Slot(uri=BASALT_SCHEMA.Mg_ug_per_g, name="rhizoICPMSDigestionProduct__Mg_ug_per_g", curie=BASALT_SCHEMA.curie('Mg_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__Mg_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSDigestionProduct__Mn_ug_per_g = Slot(uri=BASALT_SCHEMA.Mn_ug_per_g, name="rhizoICPMSDigestionProduct__Mn_ug_per_g", curie=BASALT_SCHEMA.curie('Mn_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__Mn_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSDigestionProduct__Ni_ug_per_g = Slot(uri=BASALT_SCHEMA.Ni_ug_per_g, name="rhizoICPMSDigestionProduct__Ni_ug_per_g", curie=BASALT_SCHEMA.curie('Ni_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__Ni_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSDigestionProduct__P_ug_per_g = Slot(uri=BASALT_SCHEMA.P_ug_per_g, name="rhizoICPMSDigestionProduct__P_ug_per_g", curie=BASALT_SCHEMA.curie('P_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__P_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSDigestionProduct__S_ug_per_g = Slot(uri=BASALT_SCHEMA.S_ug_per_g, name="rhizoICPMSDigestionProduct__S_ug_per_g", curie=BASALT_SCHEMA.curie('S_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__S_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSDigestionProduct__Zn_ug_per_g = Slot(uri=BASALT_SCHEMA.Zn_ug_per_g, name="rhizoICPMSDigestionProduct__Zn_ug_per_g", curie=BASALT_SCHEMA.curie('Zn_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__Zn_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSDigestionProduct__flag_Al = Slot(uri=BASALT_SCHEMA.flag_Al, name="rhizoICPMSDigestionProduct__flag_Al", curie=BASALT_SCHEMA.curie('flag_Al'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_Al, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSDigestionProduct__flag_Ca = Slot(uri=BASALT_SCHEMA.flag_Ca, name="rhizoICPMSDigestionProduct__flag_Ca", curie=BASALT_SCHEMA.curie('flag_Ca'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_Ca, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSDigestionProduct__flag_Co = Slot(uri=BASALT_SCHEMA.flag_Co, name="rhizoICPMSDigestionProduct__flag_Co", curie=BASALT_SCHEMA.curie('flag_Co'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_Co, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSDigestionProduct__flag_Cu = Slot(uri=BASALT_SCHEMA.flag_Cu, name="rhizoICPMSDigestionProduct__flag_Cu", curie=BASALT_SCHEMA.curie('flag_Cu'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_Cu, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSDigestionProduct__flag_Fe = Slot(uri=BASALT_SCHEMA.flag_Fe, name="rhizoICPMSDigestionProduct__flag_Fe", curie=BASALT_SCHEMA.curie('flag_Fe'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_Fe, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSDigestionProduct__flag_K = Slot(uri=BASALT_SCHEMA.flag_K, name="rhizoICPMSDigestionProduct__flag_K", curie=BASALT_SCHEMA.curie('flag_K'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_K, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSDigestionProduct__flag_Mg = Slot(uri=BASALT_SCHEMA.flag_Mg, name="rhizoICPMSDigestionProduct__flag_Mg", curie=BASALT_SCHEMA.curie('flag_Mg'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_Mg, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSDigestionProduct__flag_Mn = Slot(uri=BASALT_SCHEMA.flag_Mn, name="rhizoICPMSDigestionProduct__flag_Mn", curie=BASALT_SCHEMA.curie('flag_Mn'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_Mn, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSDigestionProduct__flag_Ni = Slot(uri=BASALT_SCHEMA.flag_Ni, name="rhizoICPMSDigestionProduct__flag_Ni", curie=BASALT_SCHEMA.curie('flag_Ni'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_Ni, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSDigestionProduct__flag_P = Slot(uri=BASALT_SCHEMA.flag_P, name="rhizoICPMSDigestionProduct__flag_P", curie=BASALT_SCHEMA.curie('flag_P'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_P, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSDigestionProduct__flag_S = Slot(uri=BASALT_SCHEMA.flag_S, name="rhizoICPMSDigestionProduct__flag_S", curie=BASALT_SCHEMA.curie('flag_S'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_S, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSDigestionProduct__flag_Zn = Slot(uri=BASALT_SCHEMA.flag_Zn, name="rhizoICPMSDigestionProduct__flag_Zn", curie=BASALT_SCHEMA.curie('flag_Zn'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSDigestionProduct__flag_Zn, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSExtractionProduct__Co_ug_per_g = Slot(uri=BASALT_SCHEMA.Co_ug_per_g, name="rhizoICPMSExtractionProduct__Co_ug_per_g", curie=BASALT_SCHEMA.curie('Co_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSExtractionProduct__Co_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSExtractionProduct__Ni_ug_per_g = Slot(uri=BASALT_SCHEMA.Ni_ug_per_g, name="rhizoICPMSExtractionProduct__Ni_ug_per_g", curie=BASALT_SCHEMA.curie('Ni_ug_per_g'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSExtractionProduct__Ni_ug_per_g, domain=None, range=Optional[float])
+
+slots.rhizoICPMSExtractionProduct__flag_Co = Slot(uri=BASALT_SCHEMA.flag_Co, name="rhizoICPMSExtractionProduct__flag_Co", curie=BASALT_SCHEMA.curie('flag_Co'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSExtractionProduct__flag_Co, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.rhizoICPMSExtractionProduct__flag_Ni = Slot(uri=BASALT_SCHEMA.flag_Ni, name="rhizoICPMSExtractionProduct__flag_Ni", curie=BASALT_SCHEMA.curie('flag_Ni'),
+                   model_uri=BASALT_SCHEMA.rhizoICPMSExtractionProduct__flag_Ni, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
+
+slots.textureProduct__sand_pct = Slot(uri=BASALT_SCHEMA.sand_pct, name="textureProduct__sand_pct", curie=BASALT_SCHEMA.curie('sand_pct'),
+                   model_uri=BASALT_SCHEMA.textureProduct__sand_pct, domain=None, range=Optional[float])
+
+slots.textureProduct__silt_pct = Slot(uri=BASALT_SCHEMA.silt_pct, name="textureProduct__silt_pct", curie=BASALT_SCHEMA.curie('silt_pct'),
+                   model_uri=BASALT_SCHEMA.textureProduct__silt_pct, domain=None, range=Optional[float])
+
+slots.textureProduct__clay_pct = Slot(uri=BASALT_SCHEMA.clay_pct, name="textureProduct__clay_pct", curie=BASALT_SCHEMA.curie('clay_pct'),
+                   model_uri=BASALT_SCHEMA.textureProduct__clay_pct, domain=None, range=Optional[float])
 
 slots.textureProduct__flag = Slot(uri=BASALT_SCHEMA.flag, name="textureProduct__flag", curie=BASALT_SCHEMA.curie('flag'),
                    model_uri=BASALT_SCHEMA.textureProduct__flag, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
-slots.wEOMProduct__id = Slot(uri=BASALT_SCHEMA.id, name="wEOMProduct__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.wEOMProduct__id, domain=None, range=URIRef)
-
-slots.wEOMProduct__total_organic_carbon_id = Slot(uri=BASALT_SCHEMA.total_organic_carbon_id, name="wEOMProduct__total_organic_carbon_id", curie=BASALT_SCHEMA.curie('total_organic_carbon_id'),
-                   model_uri=BASALT_SCHEMA.wEOMProduct__total_organic_carbon_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.wEOMProduct__total_organic_carbon = Slot(uri=BASALT_SCHEMA.total_organic_carbon, name="wEOMProduct__total_organic_carbon", curie=BASALT_SCHEMA.curie('total_organic_carbon'),
+                   model_uri=BASALT_SCHEMA.wEOMProduct__total_organic_carbon, domain=None, range=Optional[float])
 
 slots.wEOMProduct__total_organic_carbon_avg = Slot(uri=BASALT_SCHEMA.total_organic_carbon_avg, name="wEOMProduct__total_organic_carbon_avg", curie=BASALT_SCHEMA.curie('total_organic_carbon_avg'),
                    model_uri=BASALT_SCHEMA.wEOMProduct__total_organic_carbon_avg, domain=None, range=Optional[float])
 
-slots.wEOMProduct__total_nitrogen_id = Slot(uri=BASALT_SCHEMA.total_nitrogen_id, name="wEOMProduct__total_nitrogen_id", curie=BASALT_SCHEMA.curie('total_nitrogen_id'),
-                   model_uri=BASALT_SCHEMA.wEOMProduct__total_nitrogen_id, domain=None, range=Optional[Union[str, QuantityValueId]])
+slots.wEOMProduct__total_nitrogen = Slot(uri=BASALT_SCHEMA.total_nitrogen, name="wEOMProduct__total_nitrogen", curie=BASALT_SCHEMA.curie('total_nitrogen'),
+                   model_uri=BASALT_SCHEMA.wEOMProduct__total_nitrogen, domain=None, range=Optional[float])
 
 slots.wEOMProduct__total_nitrogen_avg = Slot(uri=BASALT_SCHEMA.total_nitrogen_avg, name="wEOMProduct__total_nitrogen_avg", curie=BASALT_SCHEMA.curie('total_nitrogen_avg'),
                    model_uri=BASALT_SCHEMA.wEOMProduct__total_nitrogen_avg, domain=None, range=Optional[float])
@@ -18762,9 +20394,6 @@ slots.wEOMProduct__flag_toc_avg = Slot(uri=BASALT_SCHEMA.flag_toc_avg, name="wEO
 
 slots.wEOMProduct__flag_tn_avg = Slot(uri=BASALT_SCHEMA.flag_tn_avg, name="wEOMProduct__flag_tn_avg", curie=BASALT_SCHEMA.curie('flag_tn_avg'),
                    model_uri=BASALT_SCHEMA.wEOMProduct__flag_tn_avg, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
-
-slots.pHProduct__ph = Slot(uri=BASALT_SCHEMA.ph, name="pHProduct__ph", curie=BASALT_SCHEMA.curie('ph'),
-                   model_uri=BASALT_SCHEMA.pHProduct__ph, domain=None, range=Optional[float])
 
 slots.pHProduct__flag = Slot(uri=BASALT_SCHEMA.flag, name="pHProduct__flag", curie=BASALT_SCHEMA.curie('flag'),
                    model_uri=BASALT_SCHEMA.pHProduct__flag, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
@@ -18863,7 +20492,7 @@ slots.xCTProduct__tortuosity_z = Slot(uri=BASALT_SCHEMA.tortuosity_z, name="xCTP
                    model_uri=BASALT_SCHEMA.xCTProduct__tortuosity_z, domain=None, range=Optional[float])
 
 slots.xCTProduct__flag_xct = Slot(uri=BASALT_SCHEMA.flag_xct, name="xCTProduct__flag_xct", curie=BASALT_SCHEMA.curie('flag_xct'),
-                   model_uri=BASALT_SCHEMA.xCTProduct__flag_xct, domain=None, range=Optional[str])
+                   model_uri=BASALT_SCHEMA.xCTProduct__flag_xct, domain=None, range=Optional[Union[str, "ProcessedDataFlag"]])
 
 slots.xRFElementalProduct__cl_mg_per_kg = Slot(uri=BASALT_SCHEMA.cl_mg_per_kg, name="xRFElementalProduct__cl_mg_per_kg", curie=BASALT_SCHEMA.curie('cl_mg_per_kg'),
                    model_uri=BASALT_SCHEMA.xRFElementalProduct__cl_mg_per_kg, domain=None, range=Optional[float])
@@ -19111,32 +20740,8 @@ slots.xASLCFProduct__species_proportions = Slot(uri=BASALT_SCHEMA.species_propor
 slots.xASLCFProduct__lcf_data_rows = Slot(uri=BASALT_SCHEMA.lcf_data_rows, name="xASLCFProduct__lcf_data_rows", curie=BASALT_SCHEMA.curie('lcf_data_rows'),
                    model_uri=BASALT_SCHEMA.xASLCFProduct__lcf_data_rows, domain=None, range=Optional[Union[Union[dict, XASLCFDataRow], list[Union[dict, XASLCFDataRow]]]])
 
-slots.organism__id = Slot(uri=BASALT_SCHEMA.id, name="organism__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.organism__id, domain=None, range=URIRef)
-
-slots.site__id = Slot(uri=BASALT_SCHEMA.id, name="site__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.site__id, domain=None, range=URIRef)
-
-slots.sample__id = Slot(uri=BASALT_SCHEMA.id, name="sample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.sample__id, domain=None, range=URIRef)
-
-slots.aerosolArmSample__id = Slot(uri=BASALT_SCHEMA.id, name="aerosolArmSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.aerosolArmSample__id, domain=None, range=URIRef)
-
-slots.aerosolSample__id = Slot(uri=BASALT_SCHEMA.id, name="aerosolSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.aerosolSample__id, domain=None, range=URIRef)
-
-slots.aMP2UserSample__id = Slot(uri=BASALT_SCHEMA.id, name="aMP2UserSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.aMP2UserSample__id, domain=None, range=URIRef)
-
-slots.commerciallyPurchasedSample__id = Slot(uri=BASALT_SCHEMA.id, name="commerciallyPurchasedSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.commerciallyPurchasedSample__id, domain=None, range=URIRef)
-
-slots.cultureEnvironmentalSample__id = Slot(uri=BASALT_SCHEMA.id, name="cultureEnvironmentalSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.cultureEnvironmentalSample__id, domain=None, range=URIRef)
-
-slots.engineeredStrainSample__id = Slot(uri=BASALT_SCHEMA.id, name="engineeredStrainSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.engineeredStrainSample__id, domain=None, range=URIRef)
+slots.revision__id = Slot(uri=BASALT_SCHEMA.id, name="revision__id", curie=BASALT_SCHEMA.curie('id'),
+                   model_uri=BASALT_SCHEMA.revision__id, domain=None, range=URIRef)
 
 slots.engineeredStrainSample__cbi = Slot(uri=BASALT_SCHEMA.cbi, name="engineeredStrainSample__cbi", curie=BASALT_SCHEMA.curie('cbi'),
                    model_uri=BASALT_SCHEMA.engineeredStrainSample__cbi, domain=None, range=str)
@@ -19147,107 +20752,11 @@ slots.engineeredStrainSample__storage_condition = Slot(uri=BASALT_SCHEMA.storage
 slots.engineeredStrainSample__storage_temperature = Slot(uri=BASALT_SCHEMA.storage_temperature, name="engineeredStrainSample__storage_temperature", curie=BASALT_SCHEMA.curie('storage_temperature'),
                    model_uri=BASALT_SCHEMA.engineeredStrainSample__storage_temperature, domain=None, range=Optional[str])
 
-slots.fieldDeployedTerraformSample__id = Slot(uri=BASALT_SCHEMA.id, name="fieldDeployedTerraformSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.fieldDeployedTerraformSample__id, domain=None, range=URIRef)
-
-slots.mixedCultureSample__id = Slot(uri=BASALT_SCHEMA.id, name="mixedCultureSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.mixedCultureSample__id, domain=None, range=URIRef)
-
-slots.monetSoilSample__id = Slot(uri=BASALT_SCHEMA.id, name="monetSoilSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.monetSoilSample__id, domain=None, range=URIRef)
-
-slots.otherUndescribedSample__id = Slot(uri=BASALT_SCHEMA.id, name="otherUndescribedSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.otherUndescribedSample__id, domain=None, range=URIRef)
-
-slots.plantSample__id = Slot(uri=BASALT_SCHEMA.id, name="plantSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.plantSample__id, domain=None, range=URIRef)
-
-slots.pureCultureSample__id = Slot(uri=BASALT_SCHEMA.id, name="pureCultureSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.pureCultureSample__id, domain=None, range=URIRef)
-
-slots.sedimentSample__id = Slot(uri=BASALT_SCHEMA.id, name="sedimentSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.sedimentSample__id, domain=None, range=URIRef)
-
-slots.soilSample__id = Slot(uri=BASALT_SCHEMA.id, name="soilSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.soilSample__id, domain=None, range=URIRef)
-
-slots.synthesizedMaterialSample__id = Slot(uri=BASALT_SCHEMA.id, name="synthesizedMaterialSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.synthesizedMaterialSample__id, domain=None, range=URIRef)
-
-slots.terraformSample__id = Slot(uri=BASALT_SCHEMA.id, name="terraformSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.terraformSample__id, domain=None, range=URIRef)
-
-slots.waterSample__id = Slot(uri=BASALT_SCHEMA.id, name="waterSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.waterSample__id, domain=None, range=URIRef)
-
-slots.processedSample__id = Slot(uri=BASALT_SCHEMA.id, name="processedSample__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.processedSample__id, domain=None, range=URIRef)
-
-slots.coreSection__id = Slot(uri=BASALT_SCHEMA.id, name="coreSection__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.coreSection__id, domain=None, range=URIRef)
-
-slots.samplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="samplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.samplingActivity__id, domain=None, range=URIRef)
-
-slots.aerosolArmSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="aerosolArmSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.aerosolArmSamplingActivity__id, domain=None, range=URIRef)
-
-slots.aerosolSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="aerosolSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.aerosolSamplingActivity__id, domain=None, range=URIRef)
-
-slots.commerciallyPurchasedSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="commerciallyPurchasedSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.commerciallyPurchasedSamplingActivity__id, domain=None, range=URIRef)
-
-slots.cultureEnvironmentalSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="cultureEnvironmentalSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.cultureEnvironmentalSamplingActivity__id, domain=None, range=URIRef)
-
-slots.engineeredStrainSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="engineeredStrainSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.engineeredStrainSamplingActivity__id, domain=None, range=URIRef)
-
-slots.fieldDeployedTerraformSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="fieldDeployedTerraformSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.fieldDeployedTerraformSamplingActivity__id, domain=None, range=URIRef)
-
-slots.mixedCultureSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="mixedCultureSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.mixedCultureSamplingActivity__id, domain=None, range=URIRef)
-
-slots.monetSoilSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="monetSoilSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.monetSoilSamplingActivity__id, domain=None, range=URIRef)
-
-slots.otherUndescribedSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="otherUndescribedSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.otherUndescribedSamplingActivity__id, domain=None, range=URIRef)
-
-slots.plantSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="plantSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.plantSamplingActivity__id, domain=None, range=URIRef)
-
-slots.pureCultureSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="pureCultureSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.pureCultureSamplingActivity__id, domain=None, range=URIRef)
-
-slots.sedimentSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="sedimentSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.sedimentSamplingActivity__id, domain=None, range=URIRef)
-
-slots.soilSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="soilSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.soilSamplingActivity__id, domain=None, range=URIRef)
-
-slots.synthesizedMaterialSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="synthesizedMaterialSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.synthesizedMaterialSamplingActivity__id, domain=None, range=URIRef)
-
-slots.terraformSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="terraformSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.terraformSamplingActivity__id, domain=None, range=URIRef)
-
-slots.waterSamplingActivity__id = Slot(uri=BASALT_SCHEMA.id, name="waterSamplingActivity__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.waterSamplingActivity__id, domain=None, range=URIRef)
-
-slots.sampleProcessingProtocol__id = Slot(uri=BASALT_SCHEMA.id, name="sampleProcessingProtocol__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.sampleProcessingProtocol__id, domain=None, range=URIRef)
-
-slots.sampleProcessingRun__id = Slot(uri=BASALT_SCHEMA.id, name="sampleProcessingRun__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.sampleProcessingRun__id, domain=None, range=URIRef)
-
 slots.chemicalConversionProcess__chemical_conversion_category = Slot(uri=BASALT_SCHEMA.chemical_conversion_category, name="chemicalConversionProcess__chemical_conversion_category", curie=BASALT_SCHEMA.curie('chemical_conversion_category'),
                    model_uri=BASALT_SCHEMA.chemicalConversionProcess__chemical_conversion_category, domain=None, range=Optional[Union[str, "ChemicalConversionCategoryEnum"]])
 
-slots.chemicalConversionProcess__digestion_method = Slot(uri=BASALT_SCHEMA.digestion_method, name="chemicalConversionProcess__digestion_method", curie=BASALT_SCHEMA.curie('digestion_method'),
-                   model_uri=BASALT_SCHEMA.chemicalConversionProcess__digestion_method, domain=None, range=Optional[Union[str, "DigestionMethodEnum"]])
+slots.chemicalConversionProcess__protein_digestion_method = Slot(uri=BASALT_SCHEMA.protein_digestion_method, name="chemicalConversionProcess__protein_digestion_method", curie=BASALT_SCHEMA.curie('protein_digestion_method'),
+                   model_uri=BASALT_SCHEMA.chemicalConversionProcess__protein_digestion_method, domain=None, range=Optional[Union[str, "ProteinDigestionMethodEnum"]])
 
 slots.chemicalConversionProcess__enrichment_type = Slot(uri=BASALT_SCHEMA.enrichment_type, name="chemicalConversionProcess__enrichment_type", curie=BASALT_SCHEMA.curie('enrichment_type'),
                    model_uri=BASALT_SCHEMA.chemicalConversionProcess__enrichment_type, domain=None, range=Optional[Union[str, "EnrichmentTypeEnum"]])
@@ -19258,9 +20767,6 @@ slots.chemicalConversionProcess__labeling_method = Slot(uri=BASALT_SCHEMA.labeli
 slots.extraction__extraction_target = Slot(uri=BASALT_SCHEMA.extraction_target, name="extraction__extraction_target", curie=BASALT_SCHEMA.curie('extraction_target'),
                    model_uri=BASALT_SCHEMA.extraction__extraction_target, domain=None, range=Optional[Union[Union[str, "AnalyteCategoryEnum"], list[Union[str, "AnalyteCategoryEnum"]]]])
 
-slots.extraction__extraction_method = Slot(uri=BASALT_SCHEMA.extraction_method, name="extraction__extraction_method", curie=BASALT_SCHEMA.curie('extraction_method'),
-                   model_uri=BASALT_SCHEMA.extraction__extraction_method, domain=None, range=Optional[Union[str, "ExtractionMethodEnum"]])
-
 slots.normalizationProcess__normalization_method = Slot(uri=BASALT_SCHEMA.normalization_method, name="normalizationProcess__normalization_method", curie=BASALT_SCHEMA.curie('normalization_method'),
                    model_uri=BASALT_SCHEMA.normalizationProcess__normalization_method, domain=None, range=Optional[Union[str, "NormalizationMethodEnum"]])
 
@@ -19269,15 +20775,6 @@ slots.normalizationProcess__target_mass_mg = Slot(uri=BASALT_SCHEMA.target_mass_
 
 slots.normalizationProcess__target_vol_ul = Slot(uri=BASALT_SCHEMA.target_vol_ul, name="normalizationProcess__target_vol_ul", curie=BASALT_SCHEMA.curie('target_vol_ul'),
                    model_uri=BASALT_SCHEMA.normalizationProcess__target_vol_ul, domain=None, range=Optional[float])
-
-slots.substancesUsedLink__id = Slot(uri=BASALT_SCHEMA.id, name="substancesUsedLink__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.substancesUsedLink__id, domain=None, range=URIRef)
-
-slots.substancesUsedLink__sample_processing_substance = Slot(uri=BASALT_SCHEMA.sample_processing_substance, name="substancesUsedLink__sample_processing_substance", curie=BASALT_SCHEMA.curie('sample_processing_substance'),
-                   model_uri=BASALT_SCHEMA.substancesUsedLink__sample_processing_substance, domain=None, range=Optional[Union[str, SampleProcessingSubstanceId]])
-
-slots.sampleProcessingSubstance__id = Slot(uri=BASALT_SCHEMA.id, name="sampleProcessingSubstance__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.sampleProcessingSubstance__id, domain=None, range=URIRef)
 
 slots.sampleProcessingSubstance__known_as = Slot(uri=BASALT_SCHEMA.known_as, name="sampleProcessingSubstance__known_as", curie=BASALT_SCHEMA.curie('known_as'),
                    model_uri=BASALT_SCHEMA.sampleProcessingSubstance__known_as, domain=None, range=Optional[Union[str, "ChemicalEntityEnum"]])
@@ -19293,9 +20790,6 @@ slots.sampleProcessingSubstance__final_concentration_mg_per_ml = Slot(uri=BASALT
 
 slots.proteinQuantification__protein_assay_type = Slot(uri=BASALT_SCHEMA.protein_assay_type, name="proteinQuantification__protein_assay_type", curie=BASALT_SCHEMA.curie('protein_assay_type'),
                    model_uri=BASALT_SCHEMA.proteinQuantification__protein_assay_type, domain=None, range=Union[str, "ProteinAssayTypeEnum"])
-
-slots.study__id = Slot(uri=BASALT_SCHEMA.id, name="study__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.study__id, domain=None, range=URIRef)
 
 slots.study__project_id = Slot(uri=BASALT_SCHEMA.project_id, name="study__project_id", curie=BASALT_SCHEMA.curie('project_id'),
                    model_uri=BASALT_SCHEMA.study__project_id, domain=None, range=int)
@@ -19336,14 +20830,8 @@ slots.study__associated_dois = Slot(uri=BASALT_SCHEMA.associated_dois, name="stu
 slots.study__funding_sources = Slot(uri=BASALT_SCHEMA.funding_sources, name="study__funding_sources", curie=BASALT_SCHEMA.curie('funding_sources'),
                    model_uri=BASALT_SCHEMA.study__funding_sources, domain=None, range=Optional[Union[Union[dict, DOI], list[Union[dict, DOI]]]])
 
-slots.projectParticipant__id = Slot(uri=BASALT_SCHEMA.id, name="projectParticipant__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.projectParticipant__id, domain=None, range=URIRef)
-
 slots.projectParticipant__role = Slot(uri=BASALT_SCHEMA.role, name="projectParticipant__role", curie=BASALT_SCHEMA.curie('role'),
                    model_uri=BASALT_SCHEMA.projectParticipant__role, domain=None, range=Union[str, "NexusRoleEnum"])
-
-slots.projectParticipant__person = Slot(uri=BASALT_SCHEMA.person, name="projectParticipant__person", curie=BASALT_SCHEMA.curie('person'),
-                   model_uri=BASALT_SCHEMA.projectParticipant__person, domain=None, range=Union[str, PersonValueId])
 
 slots.dOI__doi_value = Slot(uri=BASALT_SCHEMA.doi_value, name="dOI__doi_value", curie=BASALT_SCHEMA.curie('doi_value'),
                    model_uri=BASALT_SCHEMA.dOI__doi_value, domain=None, range=Union[str, URIorCURIE])
@@ -19354,17 +20842,11 @@ slots.dOI__doi_category = Slot(uri=BASALT_SCHEMA.doi_category, name="dOI__doi_ca
 slots.dOI__doi_provider = Slot(uri=BASALT_SCHEMA.doi_provider, name="dOI__doi_provider", curie=BASALT_SCHEMA.curie('doi_provider'),
                    model_uri=BASALT_SCHEMA.dOI__doi_provider, domain=None, range=Optional[Union[str, "DoiProviderEnum"]])
 
-slots.timestampValue__id = Slot(uri=BASALT_SCHEMA.id, name="timestampValue__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.timestampValue__id, domain=None, range=URIRef)
-
 slots.timestampValue__description = Slot(uri=BASALT_SCHEMA.description, name="timestampValue__description", curie=BASALT_SCHEMA.curie('description'),
                    model_uri=BASALT_SCHEMA.timestampValue__description, domain=None, range=Optional[str])
 
 slots.timestampValue__has_raw_value = Slot(uri=BASALT_SCHEMA.has_raw_value, name="timestampValue__has_raw_value", curie=BASALT_SCHEMA.curie('has_raw_value'),
                    model_uri=BASALT_SCHEMA.timestampValue__has_raw_value, domain=None, range=Optional[str])
-
-slots.textValue__id = Slot(uri=BASALT_SCHEMA.id, name="textValue__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.textValue__id, domain=None, range=URIRef)
 
 slots.textValue__language = Slot(uri=BASALT_SCHEMA.language, name="textValue__language", curie=BASALT_SCHEMA.curie('language'),
                    model_uri=BASALT_SCHEMA.textValue__language, domain=None, range=Optional[str])
@@ -19372,14 +20854,8 @@ slots.textValue__language = Slot(uri=BASALT_SCHEMA.language, name="textValue__la
 slots.textValue__has_raw_value = Slot(uri=BASALT_SCHEMA.has_raw_value, name="textValue__has_raw_value", curie=BASALT_SCHEMA.curie('has_raw_value'),
                    model_uri=BASALT_SCHEMA.textValue__has_raw_value, domain=None, range=Optional[str])
 
-slots.softwareControlledTermValue__id = Slot(uri=BASALT_SCHEMA.id, name="softwareControlledTermValue__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.softwareControlledTermValue__id, domain=None, range=URIRef)
-
 slots.softwareControlledTermValue__has_raw_value = Slot(uri=BASALT_SCHEMA.has_raw_value, name="softwareControlledTermValue__has_raw_value", curie=BASALT_SCHEMA.curie('has_raw_value'),
                    model_uri=BASALT_SCHEMA.softwareControlledTermValue__has_raw_value, domain=None, range=Optional[str])
-
-slots.controlledTermValue__id = Slot(uri=BASALT_SCHEMA.id, name="controlledTermValue__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.controlledTermValue__id, domain=None, range=URIRef)
 
 slots.controlledTermValue__has_raw_value = Slot(uri=BASALT_SCHEMA.has_raw_value, name="controlledTermValue__has_raw_value", curie=BASALT_SCHEMA.curie('has_raw_value'),
                    model_uri=BASALT_SCHEMA.controlledTermValue__has_raw_value, domain=None, range=Optional[str])
@@ -19392,9 +20868,6 @@ slots.controlledTermValue__term_id = Slot(uri=BASALT_SCHEMA.term_id, name="contr
 
 slots.controlledTermValue__controlled_term_provider = Slot(uri=BASALT_SCHEMA.controlled_term_provider, name="controlledTermValue__controlled_term_provider", curie=BASALT_SCHEMA.curie('controlled_term_provider'),
                    model_uri=BASALT_SCHEMA.controlledTermValue__controlled_term_provider, domain=None, range=Optional[str])
-
-slots.personValue__id = Slot(uri=BASALT_SCHEMA.id, name="personValue__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.personValue__id, domain=None, range=URIRef)
 
 slots.personValue__first_name = Slot(uri=BASALT_SCHEMA.first_name, name="personValue__first_name", curie=BASALT_SCHEMA.curie('first_name'),
                    model_uri=BASALT_SCHEMA.personValue__first_name, domain=None, range=str)
@@ -19414,9 +20887,6 @@ slots.personValue__profile_image_url = Slot(uri=BASALT_SCHEMA.profile_image_url,
 slots.personValue__websites = Slot(uri=BASALT_SCHEMA.websites, name="personValue__websites", curie=BASALT_SCHEMA.curie('websites'),
                    model_uri=BASALT_SCHEMA.personValue__websites, domain=None, range=Optional[str])
 
-slots.quantityValue__id = Slot(uri=BASALT_SCHEMA.id, name="quantityValue__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.quantityValue__id, domain=None, range=URIRef)
-
 slots.quantityValue__has_value_unit = Slot(uri=BASALT_SCHEMA.has_value_unit, name="quantityValue__has_value_unit", curie=BASALT_SCHEMA.curie('has_value_unit'),
                    model_uri=BASALT_SCHEMA.quantityValue__has_value_unit, domain=None, range=Optional[str])
 
@@ -19435,9 +20905,6 @@ slots.quantityValue__has_maximum_numeric_value = Slot(uri=BASALT_SCHEMA.has_maxi
 slots.quantityValue__has_raw_value = Slot(uri=BASALT_SCHEMA.has_raw_value, name="quantityValue__has_raw_value", curie=BASALT_SCHEMA.curie('has_raw_value'),
                    model_uri=BASALT_SCHEMA.quantityValue__has_raw_value, domain=None, range=Optional[str])
 
-slots.conditioningValue__id = Slot(uri=BASALT_SCHEMA.id, name="conditioningValue__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.conditioningValue__id, domain=None, range=URIRef)
-
 slots.conditioningValue__source_material = Slot(uri=BASALT_SCHEMA.source_material, name="conditioningValue__source_material", curie=BASALT_SCHEMA.curie('source_material'),
                    model_uri=BASALT_SCHEMA.conditioningValue__source_material, domain=None, range=Optional[str])
 
@@ -19453,21 +20920,6 @@ slots.conditioningValue__pressure = Slot(uri=BASALT_SCHEMA.pressure, name="condi
 slots.conditioningValue__has_raw_value = Slot(uri=BASALT_SCHEMA.has_raw_value, name="conditioningValue__has_raw_value", curie=BASALT_SCHEMA.curie('has_raw_value'),
                    model_uri=BASALT_SCHEMA.conditioningValue__has_raw_value, domain=None, range=Optional[str])
 
-slots.zipDownload__id = Slot(uri=BASALT_SCHEMA.id, name="zipDownload__id", curie=BASALT_SCHEMA.curie('id'),
-                   model_uri=BASALT_SCHEMA.zipDownload__id, domain=None, range=URIRef)
-
-slots.zipDownload__time = Slot(uri=BASALT_SCHEMA.time, name="zipDownload__time", curie=BASALT_SCHEMA.curie('time'),
-                   model_uri=BASALT_SCHEMA.zipDownload__time, domain=None, range=Union[str, XSDDateTime])
-
-slots.zipDownload__user = Slot(uri=BASALT_SCHEMA.user, name="zipDownload__user", curie=BASALT_SCHEMA.curie('user'),
-                   model_uri=BASALT_SCHEMA.zipDownload__user, domain=None, range=str)
-
-slots.zipDownload__files = Slot(uri=BASALT_SCHEMA.files, name="zipDownload__files", curie=BASALT_SCHEMA.curie('files'),
-                   model_uri=BASALT_SCHEMA.zipDownload__files, domain=None, range=int)
-
-slots.zipDownload__packages = Slot(uri=BASALT_SCHEMA.packages, name="zipDownload__packages", curie=BASALT_SCHEMA.curie('packages'),
-                   model_uri=BASALT_SCHEMA.zipDownload__packages, domain=None, range=Optional[str])
-
 slots.linkageCache__ancestor_id = Slot(uri=BASALT_SCHEMA.ancestor_id, name="linkageCache__ancestor_id", curie=BASALT_SCHEMA.curie('ancestor_id'),
                    model_uri=BASALT_SCHEMA.linkageCache__ancestor_id, domain=None, range=Union[str, Uuid])
 
@@ -19480,6 +20932,9 @@ slots.InstrumentData_description = Slot(uri=BASALT_SCHEMA.description, name="Ins
 slots.DataProcessingActivity_description = Slot(uri=BASALT_SCHEMA.description, name="DataProcessingActivity_description", curie=BASALT_SCHEMA.curie('description'),
                    model_uri=BASALT_SCHEMA.DataProcessingActivity_description, domain=DataProcessingActivity, range=Optional[str])
 
+slots.ContainerType_container_type = Slot(uri=BASALT_SCHEMA.container_type, name="ContainerType_container_type", curie=BASALT_SCHEMA.curie('container_type'),
+                   model_uri=BASALT_SCHEMA.ContainerType_container_type, domain=ContainerType, range=Optional[Union[str, "ContainerTypeEnum"]])
+
 slots.MassSpectrometryDataGenerationActivity_acquisition_start_time = Slot(uri=BASALT_SCHEMA.acquisition_start_time, name="MassSpectrometryDataGenerationActivity_acquisition_start_time", curie=BASALT_SCHEMA.curie('acquisition_start_time'),
                    model_uri=BASALT_SCHEMA.MassSpectrometryDataGenerationActivity_acquisition_start_time, domain=MassSpectrometryDataGenerationActivity, range=Union[str, XSDDateTime])
 
@@ -19488,6 +20943,9 @@ slots.MassSpectrometryDataGenerationActivity_acquisition_end_time = Slot(uri=BAS
 
 slots.NucleotideSequencing_external_identifiers = Slot(uri=BASALT_SCHEMA.external_identifiers, name="NucleotideSequencing_external_identifiers", curie=BASALT_SCHEMA.curie('external_identifiers'),
                    model_uri=BASALT_SCHEMA.NucleotideSequencing_external_identifiers, domain=NucleotideSequencing, range=Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]])
+
+slots.pHProduct_ph = Slot(uri=BASALT_SCHEMA.ph, name="pHProduct_ph", curie=BASALT_SCHEMA.curie('ph'),
+                   model_uri=BASALT_SCHEMA.pHProduct_ph, domain=PHProduct, range=Optional[float])
 
 slots.XASAmplifier_amp_index = Slot(uri=BASALT_SCHEMA.amp_index, name="XASAmplifier_amp_index", curie=BASALT_SCHEMA.curie('amp_index'),
                    model_uri=BASALT_SCHEMA.XASAmplifier_amp_index, domain=XASAmplifier, range=int)
@@ -19525,23 +20983,26 @@ slots.XASLCFDataRow_row_num = Slot(uri=BASALT_SCHEMA.row_num, name="XASLCFDataRo
 slots.XASLCFDataRow_x_val = Slot(uri=BASALT_SCHEMA.x_val, name="XASLCFDataRow_x_val", curie=BASALT_SCHEMA.curie('x_val'),
                    model_uri=BASALT_SCHEMA.XASLCFDataRow_x_val, domain=XASLCFDataRow, range=float)
 
-slots.organism_strain_identifier = Slot(uri=BASALT_SCHEMA.strain_identifier, name="organism_strain_identifier", curie=BASALT_SCHEMA.curie('strain_identifier'),
-                   model_uri=BASALT_SCHEMA.organism_strain_identifier, domain=Organism, range=str)
+slots.Organism_strain_identifier = Slot(uri=BASALT_SCHEMA.strain_identifier, name="Organism_strain_identifier", curie=BASALT_SCHEMA.curie('strain_identifier'),
+                   model_uri=BASALT_SCHEMA.Organism_strain_identifier, domain=Organism, range=str)
 
-slots.organism_organism_name = Slot(uri=BASALT_SCHEMA.name, name="organism_organism_name", curie=BASALT_SCHEMA.curie('name'),
-                   model_uri=BASALT_SCHEMA.organism_organism_name, domain=Organism, range=str)
+slots.Organism_name = Slot(uri=BASALT_SCHEMA.name, name="Organism_name", curie=BASALT_SCHEMA.curie('name'),
+                   model_uri=BASALT_SCHEMA.Organism_name, domain=Organism, range=str)
 
-slots.organism_strain_source = Slot(uri=BASALT_SCHEMA.strain_source, name="organism_strain_source", curie=BASALT_SCHEMA.curie('strain_source'),
-                   model_uri=BASALT_SCHEMA.organism_strain_source, domain=Organism, range=Optional[str])
+slots.Organism_organism_name = Slot(uri=BASALT_SCHEMA.organism_name, name="Organism_organism_name", curie=BASALT_SCHEMA.curie('organism_name'),
+                   model_uri=BASALT_SCHEMA.Organism_organism_name, domain=Organism, range=Optional[str])
 
-slots.organism_strain_mutation = Slot(uri=BASALT_SCHEMA.strain_mutation, name="organism_strain_mutation", curie=BASALT_SCHEMA.curie('strain_mutation'),
-                   model_uri=BASALT_SCHEMA.organism_strain_mutation, domain=Organism, range=Optional[str])
+slots.Organism_strain_source = Slot(uri=BASALT_SCHEMA.strain_source, name="Organism_strain_source", curie=BASALT_SCHEMA.curie('strain_source'),
+                   model_uri=BASALT_SCHEMA.Organism_strain_source, domain=Organism, range=Optional[str])
 
-slots.organism_modification_method = Slot(uri=BASALT_SCHEMA.modification_method, name="organism_modification_method", curie=BASALT_SCHEMA.curie('modification_method'),
-                   model_uri=BASALT_SCHEMA.organism_modification_method, domain=Organism, range=Optional[Union[str, "ModificationMethodEnum"]])
+slots.Organism_strain_mutation = Slot(uri=BASALT_SCHEMA.strain_mutation, name="Organism_strain_mutation", curie=BASALT_SCHEMA.curie('strain_mutation'),
+                   model_uri=BASALT_SCHEMA.Organism_strain_mutation, domain=Organism, range=Optional[str])
 
-slots.organism_trophic_level = Slot(uri=BASALT_SCHEMA.trophic_level, name="organism_trophic_level", curie=BASALT_SCHEMA.curie('trophic_level'),
-                   model_uri=BASALT_SCHEMA.organism_trophic_level, domain=Organism, range=Optional[Union[str, "TrophicLevelEnum"]])
+slots.Organism_modification_method = Slot(uri=BASALT_SCHEMA.modification_method, name="Organism_modification_method", curie=BASALT_SCHEMA.curie('modification_method'),
+                   model_uri=BASALT_SCHEMA.Organism_modification_method, domain=Organism, range=Optional[Union[str, "ModificationMethodEnum"]])
+
+slots.Organism_trophic_level = Slot(uri=BASALT_SCHEMA.trophic_level, name="Organism_trophic_level", curie=BASALT_SCHEMA.curie('trophic_level'),
+                   model_uri=BASALT_SCHEMA.Organism_trophic_level, domain=Organism, range=Optional[Union[str, "TrophicLevelEnum"]])
 
 slots.Site_elev = Slot(uri=BASALT_SCHEMA.elev, name="Site_elev", curie=BASALT_SCHEMA.curie('elev'),
                    model_uri=BASALT_SCHEMA.Site_elev, domain=Site, range=str)
@@ -19900,6 +21361,15 @@ slots.WaterSample_size_frac_up = Slot(uri=BASALT_SCHEMA.size_frac_up, name="Wate
 slots.ProcessedSample_replicate = Slot(uri=BASALT_SCHEMA.replicate, name="ProcessedSample_replicate", curie=BASALT_SCHEMA.curie('replicate'),
                    model_uri=BASALT_SCHEMA.ProcessedSample_replicate, domain=ProcessedSample, range=Optional[int])
 
+slots.SampleStorage_storage_condition = Slot(uri=BASALT_SCHEMA.storage_condition, name="SampleStorage_storage_condition", curie=BASALT_SCHEMA.curie('storage_condition'),
+                   model_uri=BASALT_SCHEMA.SampleStorage_storage_condition, domain=SampleStorage, range=Optional[Union[str, "StorageConditionEnum"]])
+
+slots.SampleStorage_source_sample = Slot(uri=BASALT_SCHEMA.source_sample, name="SampleStorage_source_sample", curie=BASALT_SCHEMA.curie('source_sample'),
+                   model_uri=BASALT_SCHEMA.SampleStorage_source_sample, domain=SampleStorage, range=Union[str, SampleId])
+
+slots.SampleStorage_substances_used = Slot(uri=BASALT_SCHEMA.substances_used, name="SampleStorage_substances_used", curie=BASALT_SCHEMA.curie('substances_used'),
+                   model_uri=BASALT_SCHEMA.SampleStorage_substances_used, domain=SampleStorage, range=Optional[Union[dict[Union[str, SampleProcessingSubstanceId], Union[dict, "SampleProcessingSubstance"]], list[Union[dict, "SampleProcessingSubstance"]]]])
+
 slots.CoreSection_core_section = Slot(uri=BASALT_SCHEMA.core_section, name="CoreSection_core_section", curie=BASALT_SCHEMA.curie('core_section'),
                    model_uri=BASALT_SCHEMA.CoreSection_core_section, domain=CoreSection, range=Union[str, "CoreSectionEnum"])
 
@@ -19927,8 +21397,17 @@ slots.WaterSamplingActivity_sample_collection_dev = Slot(uri=BASALT_SCHEMA.sampl
 slots.WaterSamplingActivity_sample_collection_method = Slot(uri=BASALT_SCHEMA.sample_collection_method, name="WaterSamplingActivity_sample_collection_method", curie=BASALT_SCHEMA.curie('sample_collection_method'),
                    model_uri=BASALT_SCHEMA.WaterSamplingActivity_sample_collection_method, domain=WaterSamplingActivity, range=str)
 
+slots.Dilution_dilution_analyte = Slot(uri=BASALT_SCHEMA.dilution_analyte, name="Dilution_dilution_analyte", curie=BASALT_SCHEMA.curie('dilution_analyte'),
+                   model_uri=BASALT_SCHEMA.Dilution_dilution_analyte, domain=Dilution, range=str)
+
+slots.Extraction_extraction_method = Slot(uri=BASALT_SCHEMA.extraction_method, name="Extraction_extraction_method", curie=BASALT_SCHEMA.curie('extraction_method'),
+                   model_uri=BASALT_SCHEMA.Extraction_extraction_method, domain=Extraction, range=Optional[Union[str, "ExtractionMethodEnum"]])
+
 slots.FiltrationProcess_volume_ml = Slot(uri=BASALT_SCHEMA.volume_ml, name="FiltrationProcess_volume_ml", curie=BASALT_SCHEMA.curie('volume_ml'),
                    model_uri=BASALT_SCHEMA.FiltrationProcess_volume_ml, domain=FiltrationProcess, range=Optional[float])
 
 slots.Study_external_identifiers = Slot(uri=BASALT_SCHEMA.external_identifiers, name="Study_external_identifiers", curie=BASALT_SCHEMA.curie('external_identifiers'),
                    model_uri=BASALT_SCHEMA.Study_external_identifiers, domain=Study, range=Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]])
+
+slots.ProjectParticipant_person = Slot(uri=BASALT_SCHEMA.person, name="ProjectParticipant_person", curie=BASALT_SCHEMA.curie('person'),
+                   model_uri=BASALT_SCHEMA.ProjectParticipant_person, domain=ProjectParticipant, range=Union[str, PersonValueId])
