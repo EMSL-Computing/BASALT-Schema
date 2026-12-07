@@ -318,6 +318,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../background/units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html" class="md-nav__link">
         
   
@@ -540,7 +567,7 @@
 
 
 <h1 id="slot-connected_pores_fraction">Slot: connected_pores_fraction</h1>
-<p><em>Fraction of connected pore volume out of total volume (unitless).</em></p>
+<p><em>Connected pore volume as a fraction of total ROI (soil) volume, i.e. connected porosity (fraction, 0 to 1).</em></p>
 <p>URI: <a href="https://emsl-computing.github.io/BASALT-Schema/elements/connected_pores_fraction">basalt_schema:connected_pores_fraction</a>
 Alias: connected_pores_fraction</p>
 <!-- no inheritance hierarchy -->
@@ -611,6 +638,12 @@ Alias: connected_pores_fraction</p>
 </tr>
 </tbody>
 </table>
+<details>
+<summary>Additional Constraints</summary>
+**Unit:** `1` (UCUM)
+
+</details>
+
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -638,7 +671,8 @@ Alias: connected_pores_fraction</p>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">connected_pores_fraction</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fraction of connected pore volume out of total volume (unitless).</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Connected pore volume as a fraction of total ROI (soil) volume, i.e.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">connected porosity (fraction, 0 to 1).</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">connected_pores_fraction</span>
@@ -646,6 +680,8 @@ Alias: connected_pores_fraction</p>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XCTProduct</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">double</span>
+<span class="nt">unit</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ucum_code</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;1&#39;</span>
 </code></pre></div>
 </details>
 

@@ -318,6 +318,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../background/units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html" class="md-nav__link">
         
   
@@ -567,13 +594,8 @@ Alias: storage_condition</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../MonetSoilSample/">MonetSoilSample</a></td>
-<td>A soil sample that has been collected according to the MONet soil sampling pr...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../TerraformSample/">TerraformSample</a></td>
-<td>A sample collected from a Terraform experiment</td>
+<td><a href="../AerosolSample/">AerosolSample</a></td>
+<td>An aerosol sample collected from the environment</td>
 <td>no</td>
 </tr>
 <tr>
@@ -582,33 +604,8 @@ Alias: storage_condition</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../OtherUndescribedSample/">OtherUndescribedSample</a></td>
-<td>A sample that does not fit into any of the other described sample types</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../AMP2UserSample/">AMP2UserSample</a></td>
-<td>A user-submitted microbial sample for AMP2 workflows</td>
-<td>yes</td>
-</tr>
-<tr>
-<td><a href="../SynthesizedMaterialSample/">SynthesizedMaterialSample</a></td>
-<td>A sample containing synthetically generated material</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../SoilSample/">SoilSample</a></td>
-<td>A sample of soil collected from the environment</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../AerosolSample/">AerosolSample</a></td>
-<td>An aerosol sample collected from the environment</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../EngineeredStrainSample/">EngineeredStrainSample</a></td>
-<td>A sample containing a strain of an organism that has been subjected to geneti...</td>
+<td><a href="../CommerciallyPurchasedSample/">CommerciallyPurchasedSample</a></td>
+<td>A sample containing commercially purchased material</td>
 <td>no</td>
 </tr>
 <tr>
@@ -617,8 +614,13 @@ Alias: storage_condition</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../AerosolArmSample/">AerosolArmSample</a></td>
-<td>An aerosol sample collected by the ARM facility</td>
+<td><a href="../SynthesizedMaterialSample/">SynthesizedMaterialSample</a></td>
+<td>A sample containing synthetically generated material</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../TerraformSample/">TerraformSample</a></td>
+<td>A sample collected from a Terraform experiment</td>
 <td>no</td>
 </tr>
 <tr>
@@ -627,13 +629,48 @@ Alias: storage_condition</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../CommerciallyPurchasedSample/">CommerciallyPurchasedSample</a></td>
-<td>A sample containing commercially purchased material</td>
+<td><a href="../AerosolArmSample/">AerosolArmSample</a></td>
+<td>An aerosol sample collected by the ARM facility</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../AMP2UserSample/">AMP2UserSample</a></td>
+<td>A user-submitted microbial sample for AMP2 workflows</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="../PureCultureSample/">PureCultureSample</a></td>
+<td>A sample of a culture containing a single organism</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../SedimentSample/">SedimentSample</a></td>
 <td>A sample of sediment collected from the environment</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SampleStorage/">SampleStorage</a></td>
+<td>A record of a sample being held in storage at a temperature</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="../SoilSample/">SoilSample</a></td>
+<td>A sample of soil collected from the environment</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../EngineeredStrainSample/">EngineeredStrainSample</a></td>
+<td>A sample containing a strain of an organism that has been subjected to geneti...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../OtherUndescribedSample/">OtherUndescribedSample</a></td>
+<td>A sample that does not fit into any of the other described sample types</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MonetSoilSample/">MonetSoilSample</a></td>
+<td>A soil sample that has been collected according to the MONet soil sampling pr...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -644,11 +681,6 @@ Alias: storage_condition</p>
 <tr>
 <td><a href="../CultureEnvironmentalSample/">CultureEnvironmentalSample</a></td>
 <td>A sample containing organisms cultured from an environmental sample</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../PureCultureSample/">PureCultureSample</a></td>
-<td>A sample of a culture containing a single organism</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -669,7 +701,7 @@ Alias: storage_condition</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../AerosolArmSample/">AerosolArmSample</a>, <a href="../AerosolSample/">AerosolSample</a>, <a href="../AMP2UserSample/">AMP2UserSample</a>, <a href="../CommerciallyPurchasedSample/">CommerciallyPurchasedSample</a>, <a href="../CultureEnvironmentalSample/">CultureEnvironmentalSample</a>, <a href="../EngineeredStrainSample/">EngineeredStrainSample</a>, <a href="../FieldDeployedTerraformSample/">FieldDeployedTerraformSample</a>, <a href="../MixedCultureSample/">MixedCultureSample</a>, <a href="../MonetSoilSample/">MonetSoilSample</a>, <a href="../OtherUndescribedSample/">OtherUndescribedSample</a>, <a href="../PlantSample/">PlantSample</a>, <a href="../PureCultureSample/">PureCultureSample</a>, <a href="../SedimentSample/">SedimentSample</a>, <a href="../SoilSample/">SoilSample</a>, <a href="../SynthesizedMaterialSample/">SynthesizedMaterialSample</a>, <a href="../TerraformSample/">TerraformSample</a>, <a href="../WaterSample/">WaterSample</a></td>
+<td><a href="../AerosolArmSample/">AerosolArmSample</a>, <a href="../AerosolSample/">AerosolSample</a>, <a href="../AMP2UserSample/">AMP2UserSample</a>, <a href="../CommerciallyPurchasedSample/">CommerciallyPurchasedSample</a>, <a href="../CultureEnvironmentalSample/">CultureEnvironmentalSample</a>, <a href="../EngineeredStrainSample/">EngineeredStrainSample</a>, <a href="../FieldDeployedTerraformSample/">FieldDeployedTerraformSample</a>, <a href="../MixedCultureSample/">MixedCultureSample</a>, <a href="../MonetSoilSample/">MonetSoilSample</a>, <a href="../OtherUndescribedSample/">OtherUndescribedSample</a>, <a href="../PlantSample/">PlantSample</a>, <a href="../PureCultureSample/">PureCultureSample</a>, <a href="../SedimentSample/">SedimentSample</a>, <a href="../SoilSample/">SoilSample</a>, <a href="../SynthesizedMaterialSample/">SynthesizedMaterialSample</a>, <a href="../TerraformSample/">TerraformSample</a>, <a href="../WaterSample/">WaterSample</a>, <a href="../SampleStorage/">SampleStorage</a></td>
 </tr>
 </tbody>
 </table>
@@ -755,6 +787,7 @@ Alias: storage_condition</p>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SynthesizedMaterialSample</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TerraformSample</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WaterSample</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleStorage</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StorageConditionEnum</span>
 </code></pre></div>
 </details>

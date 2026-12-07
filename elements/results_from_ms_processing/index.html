@@ -318,6 +318,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../background/units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html" class="md-nav__link">
         
   
@@ -556,13 +583,28 @@ Alias: results_from_ms_processing</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../MolecularIdentificationProduct/">MolecularIdentificationProduct</a></td>
-<td>a file containing molecular formula identifications that was output from a ma...</td>
+<td><a href="../MetaproteomicsProduct/">MetaproteomicsProduct</a></td>
+<td>A tabular data file containing peptide-level, protein-level, or aggregation r...</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../MetaproteomicsProduct/">MetaproteomicsProduct</a></td>
-<td>A tabular data file containing peptide-level, protein-level, or aggregation r...</td>
+<td><a href="../MassSpectrometryDataProduct/">MassSpectrometryDataProduct</a></td>
+<td>Abstract base for all mass spectrometry data products</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../CMMICPMSDigestionProduct/">CMMICPMSDigestionProduct</a></td>
+<td>ICP-MS results from a sample digestion targeting critical minerals and materi...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../RhizoICPMSDigestionProduct/">RhizoICPMSDigestionProduct</a></td>
+<td>ICP-MS results from a sample digestion targeting critical minerals and materi...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../RhizoICPMSExtractionProduct/">RhizoICPMSExtractionProduct</a></td>
+<td>ICP-MS results from a sample extraction targeting critical minerals and mater...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -571,8 +613,13 @@ Alias: results_from_ms_processing</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../MassSpectrometryDataProduct/">MassSpectrometryDataProduct</a></td>
-<td>Abstract base for all mass spectrometry data products</td>
+<td><a href="../MolecularIdentificationProduct/">MolecularIdentificationProduct</a></td>
+<td>a file containing molecular formula identifications that was output from a ma...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../CMMICPMSExtractionProduct/">CMMICPMSExtractionProduct</a></td>
+<td>ICP-MS results from a sample extraction targeting critical minerals and mater...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -593,7 +640,7 @@ Alias: results_from_ms_processing</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../MassSpectrometryDataProduct/">MassSpectrometryDataProduct</a></td>
+<td><a href="../MassSpectrometryDataProduct/">MassSpectrometryDataProduct</a>, <a href="../CMMICPMSDigestionProduct/">CMMICPMSDigestionProduct</a>, <a href="../CMMICPMSExtractionProduct/">CMMICPMSExtractionProduct</a>, <a href="../RhizoICPMSDigestionProduct/">RhizoICPMSDigestionProduct</a>, <a href="../RhizoICPMSExtractionProduct/">RhizoICPMSExtractionProduct</a></td>
 </tr>
 </tbody>
 </table>
@@ -646,6 +693,10 @@ Alias: results_from_ms_processing</p>
 <span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">results_from_ms_processing</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MassSpectrometryDataProduct</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CMM_ICPMS_DigestionProduct</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CMM_ICPMS_ExtractionProduct</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rhizo_ICPMS_DigestionProduct</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rhizo_ICPMS_ExtractionProduct</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MassSpectrometryDataProcessingActivity</span>
 </code></pre></div>
 </details>

@@ -318,6 +318,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../background/units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html" class="md-nav__link">
         
   
@@ -501,6 +528,7 @@
 
 
 <h1 id="enum-processeddataflag">Enum: ProcessedDataFlag</h1>
+<p><em>Data quality flags for processed data product values; a blank flag means no flag. Definitions follow the Flag_Definitions tab of the lab column sheet (Column_Descriptions.xlsx).</em></p>
 <p>URI: <a href="https://emsl-computing.github.io/BASALT-Schema/elements/ProcessedDataFlag">basalt_schema:ProcessedDataFlag</a></p>
 <h2 id="permissible-values">Permissible Values</h2>
 <table>
@@ -515,12 +543,12 @@
 <tr>
 <td>Below_Detection</td>
 <td>None</td>
-<td></td>
+<td>All replicates for the sample were below the method detection limit</td>
 </tr>
 <tr>
 <td>Below_Reporting_Limit</td>
 <td>None</td>
-<td></td>
+<td>Value was below the reporting limit of the analytical method</td>
 </tr>
 <tr>
 <td>High_Background</td>
@@ -530,7 +558,7 @@
 <tr>
 <td>Out_of_Range</td>
 <td>None</td>
-<td></td>
+<td>Measured value fell outside the physically plausible range for the variable a...</td>
 </tr>
 <tr>
 <td>Outlier</td>
@@ -540,17 +568,32 @@
 <tr>
 <td>Data_not_available</td>
 <td>None</td>
-<td></td>
+<td>Data are not available for this sample (e</td>
 </tr>
 <tr>
 <td>Failed_QC</td>
 <td>None</td>
-<td></td>
+<td>No replicate passed quality control, so no value is reported</td>
 </tr>
 <tr>
 <td>Insufficient_Material</td>
 <td>None</td>
-<td></td>
+<td>Not enough sample material was available to run the analysis</td>
+</tr>
+<tr>
+<td>In_Queue</td>
+<td>None</td>
+<td>Sample is awaiting analysis or processing; data will be added in a future rel...</td>
+</tr>
+<tr>
+<td>No_Pore_Connectivity</td>
+<td>None</td>
+<td>XCT: no connected pore network was detected at the measured resolution, so co...</td>
+</tr>
+<tr>
+<td>Partial_Connected_Pores</td>
+<td>None</td>
+<td>XCT: permeability, flow rate and tortuosity are blank for the directions with...</td>
 </tr>
 </tbody>
 </table>
@@ -568,12 +611,140 @@
 <td>A flag indicating the QC status of the data</td>
 </tr>
 <tr>
-<td><a href="../flag_total_carbon/">flag_total_carbon</a></td>
+<td><a href="../flag_Al/">flag_Al</a></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../flag_total_nitrogen/">flag_total_nitrogen</a></td>
+<td><a href="../flag_Ba/">flag_Ba</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="../flag_Ca/">flag_Ca</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Ce/">flag_Ce</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Co/">flag_Co</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Cr/">flag_Cr</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Cu/">flag_Cu</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Dy/">flag_Dy</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Er/">flag_Er</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Eu/">flag_Eu</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Fe/">flag_Fe</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Gd/">flag_Gd</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Ho/">flag_Ho</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_K/">flag_K</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_La/">flag_La</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Li/">flag_Li</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Lu/">flag_Lu</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Mg/">flag_Mg</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Mn/">flag_Mn</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Mo/">flag_Mo</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Nd/">flag_Nd</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Ni/">flag_Ni</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Pr/">flag_Pr</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Sc/">flag_Sc</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Si/">flag_Si</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Sm/">flag_Sm</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Sr/">flag_Sr</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Tb/">flag_Tb</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Tm/">flag_Tm</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Y/">flag_Y</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Yb/">flag_Yb</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_Zn/">flag_Zn</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_total_carbon/">flag_total_carbon</a></td>
+<td>Data quality flag for total carbon; blank if no flag</td>
+</tr>
+<tr>
+<td><a href="../flag_total_nitrogen/">flag_total_nitrogen</a></td>
+<td>Data quality flag for total nitrogen; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_tkn/">flag_tkn</a></td>
@@ -581,107 +752,119 @@
 </tr>
 <tr>
 <td><a href="../flag_total_sulfur/">flag_total_sulfur</a></td>
-<td></td>
+<td>Data quality flag for total sulfur; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_sulfate/">flag_sulfate</a></td>
-<td></td>
+<td>Data quality flag for sulfate sulfur; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_boron/">flag_boron</a></td>
-<td></td>
+<td>Data quality flag for boron; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_zinc/">flag_zinc</a></td>
-<td></td>
+<td>Data quality flag for zinc; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_manganate/">flag_manganate</a></td>
-<td></td>
+<td>Data quality flag for manganese; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_copper/">flag_copper</a></td>
-<td></td>
+<td>Data quality flag for copper; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_iron/">flag_iron</a></td>
-<td></td>
+<td>Data quality flag for iron; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_calcium/">flag_calcium</a></td>
-<td></td>
+<td>Data quality flag for calcium; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_magnesium/">flag_magnesium</a></td>
-<td></td>
+<td>Data quality flag for magnesium; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_sodium/">flag_sodium</a></td>
-<td></td>
+<td>Data quality flag for sodium; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_potassium/">flag_potassium</a></td>
-<td></td>
+<td>Data quality flag for potassium; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_total_bases/">flag_total_bases</a></td>
-<td></td>
+<td>Data quality flag for total bases; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_cec/">flag_cec</a></td>
-<td></td>
+<td>Data quality flag for cation exchange capacity; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_toc/">flag_toc</a></td>
-<td></td>
+<td>Data quality flag for HCl-extractable organic carbon; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_tn/">flag_tn</a></td>
-<td></td>
+<td>Data quality flag for HCl-extractable total nitrogen; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_toc_avg/">flag_toc_avg</a></td>
-<td></td>
+<td>Data quality flag for the replicate mean of HCl-extractable organic carbon; b...</td>
 </tr>
 <tr>
 <td><a href="../flag_tn_avg/">flag_tn_avg</a></td>
-<td></td>
+<td>Data quality flag for the replicate mean of HCl-extractable total nitrogen; b...</td>
 </tr>
 <tr>
 <td><a href="../flag_mbc/">flag_mbc</a></td>
-<td></td>
+<td>Data quality flag for microbial biomass carbon; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_mbn/">flag_mbn</a></td>
-<td></td>
+<td>Data quality flag for microbial biomass nitrogen; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_mbc_avg/">flag_mbc_avg</a></td>
-<td></td>
+<td>Data quality flag for the replicate mean of microbial biomass carbon; blank i...</td>
 </tr>
 <tr>
 <td><a href="../flag_mbn_avg/">flag_mbn_avg</a></td>
-<td></td>
+<td>Data quality flag for the replicate mean of microbial biomass nitrogen; blank...</td>
 </tr>
 <tr>
 <td><a href="../flag_no3n/">flag_no3n</a></td>
-<td></td>
+<td>Data quality flag for nitrate nitrogen; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_nh4n/">flag_nh4n</a></td>
-<td></td>
+<td>Data quality flag for ammonium nitrogen; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_no3n_avg/">flag_no3n_avg</a></td>
-<td></td>
+<td>Data quality flag for the replicate mean of nitrate nitrogen; blank if no fla...</td>
 </tr>
 <tr>
 <td><a href="../flag_nh4n_avg/">flag_nh4n_avg</a></td>
-<td></td>
+<td>Data quality flag for the replicate mean of ammonium nitrogen; blank if no fl...</td>
 </tr>
 <tr>
 <td><a href="../flag_avg/">flag_avg</a></td>
+<td>Data quality flag for the replicate mean of phosphate phosphorus; blank if no...</td>
+</tr>
+<tr>
+<td><a href="../flag_P/">flag_P</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="../flag_S/">flag_S</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../flag_xct/">flag_xct</a></td>
+<td>Data quality flag for XCT pore summary metrics; blank if no flag</td>
 </tr>
 <tr>
 <td><a href="../flag_cl/">flag_cl</a></td>
@@ -841,25 +1024,50 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProcessedDataFlag</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Data quality flags for processed data product values; a blank flag means</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">no flag. Definitions follow the Flag_Definitions tab of the lab column sheet (Column_Descriptions.xlsx).</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">permissible_values</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">Below_Detection</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Below_Detection</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">All replicates for the sample were below the method detection limit.</span>
 <span class="w">  </span><span class="nt">Below_Reporting_Limit</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Below_Reporting_Limit</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Value was below the reporting limit of the analytical method.</span>
 <span class="w">  </span><span class="nt">High_Background</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">High_Background</span>
 <span class="w">  </span><span class="nt">Out_of_Range</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Out_of_Range</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measured value fell outside the physically plausible range for the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">variable and was removed.</span>
 <span class="w">  </span><span class="nt">Outlier</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Outlier</span>
 <span class="w">  </span><span class="nt">Data_not_available</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Data_not_available</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Data are not available for this sample (e.g., sample not received,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not analyzed, or not scanned).</span>
+<span class="w">    </span><span class="nt">aliases</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Data_Not_Available</span>
 <span class="w">  </span><span class="nt">Failed_QC</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Failed_QC</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">No replicate passed quality control, so no value is reported.</span>
 <span class="w">  </span><span class="nt">Insufficient_Material</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Insufficient_Material</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Not enough sample material was available to run the analysis.</span>
+<span class="w">  </span><span class="nt">In_Queue</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In_Queue</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample is awaiting analysis or processing; data will be added in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a future release.</span>
+<span class="w">  </span><span class="nt">No_Pore_Connectivity</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">No_Pore_Connectivity</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;XCT:</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">connected</span><span class="nv"> </span><span class="s">pore</span><span class="nv"> </span><span class="s">network</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">detected</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">measured</span><span class="nv"> </span><span class="s">resolution,</span>
+<span class="w">      </span><span class="s">so</span><span class="nv"> </span><span class="s">connectivity,</span><span class="nv"> </span><span class="s">permeability,</span><span class="nv"> </span><span class="s">flow</span><span class="nv"> </span><span class="s">rate,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">tortuosity</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">blank.&#39;</span>
+<span class="w">  </span><span class="nt">Partial_Connected_Pores</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Partial_Connected_Pores</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;XCT:</span><span class="nv"> </span><span class="s">permeability,</span><span class="nv"> </span><span class="s">flow</span><span class="nv"> </span><span class="s">rate</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">tortuosity</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">blank</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">directions</span>
+<span class="w">      </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">connected</span><span class="nv"> </span><span class="s">flow</span><span class="nv"> </span><span class="s">path</span><span class="nv"> </span><span class="s">(X,</span><span class="nv"> </span><span class="s">Y</span><span class="nv"> </span><span class="s">and/or</span><span class="nv"> </span><span class="s">Z).</span><span class="nv"> </span><span class="s">Values</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">directions</span>
+<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">pore</span><span class="nv"> </span><span class="s">metrics</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">reported.&#39;</span>
 </code></pre></div>
 </details>
 

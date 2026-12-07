@@ -318,6 +318,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../background/units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html" class="md-nav__link">
         
   
@@ -540,7 +567,7 @@
 
 
 <h1 id="slot-porosity_percent">Slot: porosity_percent</h1>
-<p><em>Percentage of total pore volume to total volume of ROI (%). Previously total_pore_volume.</em></p>
+<p><em>Total pore volume as a percentage of total ROI (soil) volume (percent). FY23 column: total_pore_volume_percent.</em></p>
 <p>URI: <a href="https://emsl-computing.github.io/BASALT-Schema/elements/porosity_percent">basalt_schema:porosity_percent</a>
 Alias: porosity_percent</p>
 <!-- no inheritance hierarchy -->
@@ -611,6 +638,12 @@ Alias: porosity_percent</p>
 </tr>
 </tbody>
 </table>
+<details>
+<summary>Additional Constraints</summary>
+**Unit:** `%` (UCUM)
+
+</details>
+
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -638,8 +671,8 @@ Alias: porosity_percent</p>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">porosity_percent</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Percentage of total pore volume to total volume of ROI (%). Previously</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">total_pore_volume.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Total</span><span class="nv"> </span><span class="s">pore</span><span class="nv"> </span><span class="s">volume</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">percentage</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">total</span><span class="nv"> </span><span class="s">ROI</span><span class="nv"> </span><span class="s">(soil)</span><span class="nv"> </span><span class="s">volume</span><span class="nv"> </span><span class="s">(percent).</span>
+<span class="w">  </span><span class="s">FY23</span><span class="nv"> </span><span class="s">column:</span><span class="nv"> </span><span class="s">total_pore_volume_percent.&#39;</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">porosity_percent</span>
@@ -647,6 +680,8 @@ Alias: porosity_percent</p>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XCTProduct</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">double</span>
+<span class="nt">unit</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ucum_code</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;%&#39;</span>
 </code></pre></div>
 </details>
 

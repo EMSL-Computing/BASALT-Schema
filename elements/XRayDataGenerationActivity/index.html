@@ -164,6 +164,18 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../../background/units/">
+<span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html">
 <span class="md-ellipsis">
     
@@ -304,7 +316,7 @@
 <p><em>Abstract base class for X-ray analytical methods including XRF (elemental),</em></p>
 <p><em>XRD (mineralogical), and XAS (absorption spectroscopy) analysis. Inherits</em></p>
 <p><em>acquisition_start_time, acquisition_end_time, instrument_used, protocol_url,</em></p>
-<p><em>analyte_id, and other core metadata from DataGenerationActivity.</em></p>
+<p><em>analyzed_sample, and other core metadata from DataGenerationActivity.</em></p>
 <p>__</p>
 <p><em>Concrete subclasses define method-specific measurement parameters.</em></p>
 <p><em>Future X-ray methods (e.g., XCT) can extend this class.</em></p>
@@ -321,31 +333,32 @@
 <p>URI: <a href="https://emsl-computing.github.io/BASALT-Schema/elements/XRayDataGenerationActivity">basalt_schema:XRayDataGenerationActivity</a></p>
 <pre class="mermaid"><code> classDiagram
     class XRayDataGenerationActivity
-    click XRayDataGenerationActivity href "../XRayDataGenerationActivity/"
+    click XRayDataGenerationActivity href "../XRayDataGenerationActivity"
       DataGenerationActivity &lt;|-- XRayDataGenerationActivity
-        click DataGenerationActivity href "../DataGenerationActivity/"
+        click DataGenerationActivity href "../DataGenerationActivity"
 
 
       XRayDataGenerationActivity &lt;|-- XRFDataGenerationActivity
-        click XRFDataGenerationActivity href "../XRFDataGenerationActivity/"
+        click XRFDataGenerationActivity href "../XRFDataGenerationActivity"
       XRayDataGenerationActivity &lt;|-- XRDDataGenerationActivity
-        click XRDDataGenerationActivity href "../XRDDataGenerationActivity/"
+        click XRDDataGenerationActivity href "../XRDDataGenerationActivity"
       XRayDataGenerationActivity &lt;|-- XASDataGenerationActivity
-        click XASDataGenerationActivity href "../XASDataGenerationActivity/"
+        click XASDataGenerationActivity href "../XASDataGenerationActivity"
 
 
       XRayDataGenerationActivity : acquisition_end_time
 
       XRayDataGenerationActivity : acquisition_start_time
 
-      XRayDataGenerationActivity : analyte_id
+      XRayDataGenerationActivity : analyzed_sample
 
 
 
 
 
-        XRayDataGenerationActivity --&gt; "0..1" ProcessedSample : analyte_id
-        click ProcessedSample href "../ProcessedSample/"
+
+    XRayDataGenerationActivity --&gt; "0..1" ProcessedSample : analyzed_sample
+    click ProcessedSample href "../ProcessedSample"
 
 
 
@@ -359,8 +372,9 @@
 
 
 
-        XRayDataGenerationActivity --&gt; "0..1" PersonValue : instrument_operator
-        click PersonValue href "../PersonValue/"
+
+    XRayDataGenerationActivity --&gt; "0..1" PersonValue : instrument_operator
+    click PersonValue href "../PersonValue"
 
 
 
@@ -370,8 +384,9 @@
 
 
 
-        XRayDataGenerationActivity --&gt; "0..1" Instrument : instrument_used
-        click Instrument href "../Instrument/"
+
+    XRayDataGenerationActivity --&gt; "0..1" Instrument : instrument_used
+    click Instrument href "../Instrument"
 
 
 
@@ -408,6 +423,12 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../id/">id</a></td>
+<td>1 <br/> <a href="../Uuid/">Uuid</a></td>
+<td>Unique identifier for this record</td>
+<td><a href="../DataGenerationActivity/">DataGenerationActivity</a></td>
+</tr>
+<tr>
 <td><a href="../sequence_order/">sequence_order</a></td>
 <td>0..1 <br/> <a href="../Integer/">Integer</a></td>
 <td>Integer ordering within a temporal series for the same analyte</td>
@@ -426,9 +447,9 @@
 <td><a href="../DataGenerationActivity/">DataGenerationActivity</a></td>
 </tr>
 <tr>
-<td><a href="../analyte_id/">analyte_id</a></td>
+<td><a href="../analyzed_sample/">analyzed_sample</a></td>
 <td>0..1 <br/> <a href="../ProcessedSample/">ProcessedSample</a></td>
-<td>FK reference to a ProcessedSample representing the substance analyzed in this...</td>
+<td>The ProcessedSample representing the substance analyzed in this activity</td>
 <td><a href="../DataGenerationActivity/">DataGenerationActivity</a></td>
 </tr>
 <tr>
@@ -467,12 +488,6 @@
 <td>User who operated the instrument</td>
 <td><a href="../DataGenerationActivity/">DataGenerationActivity</a></td>
 </tr>
-<tr>
-<td><a href="../id/">id</a></td>
-<td>1 <br/> <a href="../Uuid/">Uuid</a></td>
-<td></td>
-<td><a href="../DataGenerationActivity/">DataGenerationActivity</a></td>
-</tr>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -506,8 +521,8 @@
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XRayDataGenerationActivity</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Abstract</span><span class="nv"> </span><span class="s">base</span><span class="nv"> </span><span class="s">class</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">X-ray</span><span class="nv"> </span><span class="s">analytical</span><span class="nv"> </span><span class="s">methods</span><span class="nv"> </span><span class="s">including</span><span class="nv"> </span><span class="s">XRF</span><span class="nv"> </span><span class="s">(elemental),\n\</span>
 <span class="w">  </span><span class="s">XRD</span><span class="nv"> </span><span class="s">(mineralogical),</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">XAS</span><span class="nv"> </span><span class="s">(absorption</span><span class="nv"> </span><span class="s">spectroscopy)</span><span class="nv"> </span><span class="s">analysis.</span><span class="nv"> </span><span class="s">Inherits\nacquisition_start_time,\</span>
-<span class="w">  </span><span class="s">\ acquisition_end_time,</span><span class="nv"> </span><span class="s">instrument_used,</span><span class="nv"> </span><span class="s">protocol_url,\nanalyte_id,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">core\</span>
-<span class="w">  </span><span class="s">\ metadata</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">DataGenerationActivity.\n\nConcrete</span><span class="nv"> </span><span class="s">subclasses</span><span class="nv"> </span><span class="s">define</span><span class="nv"> </span><span class="s">method-specific\</span>
+<span class="w">  </span><span class="s">\ acquisition_end_time,</span><span class="nv"> </span><span class="s">instrument_used,</span><span class="nv"> </span><span class="s">protocol_url,\nanalyzed_sample,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">other\</span>
+<span class="w">  </span><span class="s">\ core</span><span class="nv"> </span><span class="s">metadata</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">DataGenerationActivity.\n\nConcrete</span><span class="nv"> </span><span class="s">subclasses</span><span class="nv"> </span><span class="s">define</span><span class="nv"> </span><span class="s">method-specific\</span>
 <span class="w">  </span><span class="s">\ measurement</span><span class="nv"> </span><span class="s">parameters.\nFuture</span><span class="nv"> </span><span class="s">X-ray</span><span class="nv"> </span><span class="s">methods</span><span class="nv"> </span><span class="s">(e.g.,</span><span class="nv"> </span><span class="s">XCT)</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">extend</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">class.\n\</span>
 <span class="w">  </span><span class="s">\nShared</span><span class="nv"> </span><span class="s">patterns:\n</span><span class="nv">  </span><span class="s">-</span><span class="nv"> </span><span class="s">Direct</span><span class="nv"> </span><span class="s">instrument</span><span class="nv"> </span><span class="s">output</span><span class="nv"> </span><span class="s">(no</span><span class="nv"> </span><span class="s">computational</span><span class="nv"> </span><span class="s">workflow)</span><span class="nv"> </span><span class="s">is\</span>
 <span class="w">  </span><span class="s">\ typical</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">XRF\n</span><span class="nv">  </span><span class="s">-</span><span class="nv"> </span><span class="s">XRD</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">optionally</span><span class="nv"> </span><span class="s">link</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">DataProcessingActivity</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">Rietveld\</span>
@@ -515,6 +530,7 @@
 <span class="w">  </span><span class="s">\ fitted\n</span><span class="nv">    </span><span class="s">by</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">XASLCFDataProcessingActivity</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">yield</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">XASLCFProduct\n</span><span class="nv">  </span><span class="s">-\</span>
 <span class="w">  </span><span class="s">\ protocol_url</span><span class="nv"> </span><span class="s">should</span><span class="nv"> </span><span class="s">link</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">vendor</span><span class="nv"> </span><span class="s">SOP</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">EMSL</span><span class="nv"> </span><span class="s">internal</span><span class="nv"> </span><span class="s">protocol</span><span class="nv"> </span><span class="s">documentation"</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataGenerationActivity</span>
 <span class="nt">abstract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
@@ -524,8 +540,8 @@
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XRayDataGenerationActivity</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Abstract</span><span class="nv"> </span><span class="s">base</span><span class="nv"> </span><span class="s">class</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">X-ray</span><span class="nv"> </span><span class="s">analytical</span><span class="nv"> </span><span class="s">methods</span><span class="nv"> </span><span class="s">including</span><span class="nv"> </span><span class="s">XRF</span><span class="nv"> </span><span class="s">(elemental),\n\</span>
 <span class="w">  </span><span class="s">XRD</span><span class="nv"> </span><span class="s">(mineralogical),</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">XAS</span><span class="nv"> </span><span class="s">(absorption</span><span class="nv"> </span><span class="s">spectroscopy)</span><span class="nv"> </span><span class="s">analysis.</span><span class="nv"> </span><span class="s">Inherits\nacquisition_start_time,\</span>
-<span class="w">  </span><span class="s">\ acquisition_end_time,</span><span class="nv"> </span><span class="s">instrument_used,</span><span class="nv"> </span><span class="s">protocol_url,\nanalyte_id,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">core\</span>
-<span class="w">  </span><span class="s">\ metadata</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">DataGenerationActivity.\n\nConcrete</span><span class="nv"> </span><span class="s">subclasses</span><span class="nv"> </span><span class="s">define</span><span class="nv"> </span><span class="s">method-specific\</span>
+<span class="w">  </span><span class="s">\ acquisition_end_time,</span><span class="nv"> </span><span class="s">instrument_used,</span><span class="nv"> </span><span class="s">protocol_url,\nanalyzed_sample,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">other\</span>
+<span class="w">  </span><span class="s">\ core</span><span class="nv"> </span><span class="s">metadata</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">DataGenerationActivity.\n\nConcrete</span><span class="nv"> </span><span class="s">subclasses</span><span class="nv"> </span><span class="s">define</span><span class="nv"> </span><span class="s">method-specific\</span>
 <span class="w">  </span><span class="s">\ measurement</span><span class="nv"> </span><span class="s">parameters.\nFuture</span><span class="nv"> </span><span class="s">X-ray</span><span class="nv"> </span><span class="s">methods</span><span class="nv"> </span><span class="s">(e.g.,</span><span class="nv"> </span><span class="s">XCT)</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">extend</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">class.\n\</span>
 <span class="w">  </span><span class="s">\nShared</span><span class="nv"> </span><span class="s">patterns:\n</span><span class="nv">  </span><span class="s">-</span><span class="nv"> </span><span class="s">Direct</span><span class="nv"> </span><span class="s">instrument</span><span class="nv"> </span><span class="s">output</span><span class="nv"> </span><span class="s">(no</span><span class="nv"> </span><span class="s">computational</span><span class="nv"> </span><span class="s">workflow)</span><span class="nv"> </span><span class="s">is\</span>
 <span class="w">  </span><span class="s">\ typical</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">XRF\n</span><span class="nv">  </span><span class="s">-</span><span class="nv"> </span><span class="s">XRD</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">optionally</span><span class="nv"> </span><span class="s">link</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">DataProcessingActivity</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">Rietveld\</span>
@@ -533,9 +549,53 @@
 <span class="w">  </span><span class="s">\ fitted\n</span><span class="nv">    </span><span class="s">by</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">XASLCFDataProcessingActivity</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">yield</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">XASLCFProduct\n</span><span class="nv">  </span><span class="s">-\</span>
 <span class="w">  </span><span class="s">\ protocol_url</span><span class="nv"> </span><span class="s">should</span><span class="nv"> </span><span class="s">link</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">vendor</span><span class="nv"> </span><span class="s">SOP</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">EMSL</span><span class="nv"> </span><span class="s">internal</span><span class="nv"> </span><span class="s">protocol</span><span class="nv"> </span><span class="s">documentation"</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataGenerationActivity</span>
 <span class="nt">abstract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">attributes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unique identifier for this record.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XRayDataGenerationActivity</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataProduct</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataGenerationActivity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataProcessingActivity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AlternativeIdentifier</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FunctionalAnnotationIdentifier</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Instrument</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OntologyClass</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ContainerType</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Custodian</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LabDevice</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessing</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProcessingSampleLink</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Configuration</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhaseSegment</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhase</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhaseSubstance</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CalibrationStandardRun</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PurchasedMaterial</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Revision</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organism</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Site</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleStorage</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SamplingActivity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingProtocol</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingRun</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingSubstance</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProjectParticipant</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PersonValue</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uuid</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">sequence_order</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequence_order</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Integer</span><span class="nv"> </span><span class="s">ordering</span><span class="nv"> </span><span class="s">within</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">temporal</span><span class="nv"> </span><span class="s">series</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">analyte.\n\</span>
@@ -569,7 +629,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Configuration</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CalibrationStandardRun</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PurchasedMaterial</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">organism</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organism</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Site</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SamplingActivity</span>
@@ -601,7 +661,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Configuration</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CalibrationStandardRun</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PurchasedMaterial</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">organism</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organism</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Site</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SamplingActivity</span>
@@ -615,13 +675,12 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ControlledTermValue</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">QuantityValue</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">  </span><span class="nt">analyte_id</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">analyte_id</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FK reference to a ProcessedSample representing the substance analyzed</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in this activity.</span>
+<span class="w">  </span><span class="nt">analyzed_sample</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">analyzed_sample</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ProcessedSample representing the substance analyzed in this activity.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">analyte_id</span>
+<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">analyzed_sample</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XRayDataGenerationActivity</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataGenerationActivity</span>
@@ -688,91 +747,6 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataGenerationActivity</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PersonValue</span>
-<span class="w">  </span><span class="nt">id</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
-<span class="w">    </span><span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XRayDataGenerationActivity</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataProduct</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataGenerationActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataProcessingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AlternativeIdentifier</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FunctionalAnnotationIdentifier</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Instrument</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OntologyClass</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ContainerType</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Custodian</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InstrumentAlternativeIdentifier</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LabDevice</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessing</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProcessingSampleLink</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Configuration</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhaseSegment</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhase</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhaseSubstance</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CalibrationStandardRun</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PurchasedMaterial</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MAOMProduct</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WEOMProduct</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">organism</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Site</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AerosolArmSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AerosolSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AMP2UserSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CommerciallyPurchasedSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CultureEnvironmentalSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EngineeredStrainSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FieldDeployedTerraformSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MixedCultureSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MonetSoilSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OtherUndescribedSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PlantSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PureCultureSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SedimentSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SoilSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SynthesizedMaterialSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TerraformSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WaterSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProcessedSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CoreSection</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AerosolArmSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AerosolSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CommerciallyPurchasedSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CultureEnvironmentalSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EngineeredStrainSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FieldDeployedTerraformSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MixedCultureSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MonetSoilSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OtherUndescribedSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PlantSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PureCultureSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SedimentSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SoilSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SynthesizedMaterialSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TerraformSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WaterSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingProtocol</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingRun</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SubstancesUsedLink</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingSubstance</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProjectParticipant</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TimestampValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SoftwareControlledTermValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ControlledTermValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PersonValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">QuantityValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ConditioningValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zipDownload</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uuid</span>
-<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </article>

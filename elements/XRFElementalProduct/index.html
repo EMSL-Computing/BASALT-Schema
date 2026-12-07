@@ -164,6 +164,18 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../../background/units/">
+<span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html">
 <span class="md-ellipsis">
     
@@ -324,9 +336,9 @@
 <p>URI: <a href="https://emsl-computing.github.io/BASALT-Schema/elements/XRFElementalProduct">basalt_schema:XRFElementalProduct</a></p>
 <pre class="mermaid"><code> classDiagram
     class XRFElementalProduct
-    click XRFElementalProduct href "../XRFElementalProduct/"
+    click XRFElementalProduct href "../XRFElementalProduct"
       XRayDataProduct &lt;|-- XRFElementalProduct
-        click XRayDataProduct href "../XRayDataProduct/"
+        click XRayDataProduct href "../XRayDataProduct"
 
       XRFElementalProduct : ag_mg_per_kg
 
@@ -348,8 +360,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" CoreSectionEnum : core_section
-        click CoreSectionEnum href "../CoreSectionEnum/"
+
+    XRFElementalProduct --&gt; "0..1" CoreSectionEnum : core_section
+    click CoreSectionEnum href "../CoreSectionEnum"
 
 
 
@@ -369,8 +382,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_ag
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_ag
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -380,8 +394,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_as
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_as
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -391,8 +406,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_ba
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_ba
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -402,8 +418,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_br
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_br
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -413,8 +430,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_cd
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_cd
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -424,8 +442,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_ce
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_ce
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -435,8 +454,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_cl
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_cl
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -446,8 +466,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_cr
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_cr
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -457,8 +478,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_cs
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_cs
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -468,8 +490,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_cu
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_cu
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -479,8 +502,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_ga
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_ga
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -490,8 +514,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_in
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_in
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -501,8 +526,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_la
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_la
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -512,8 +538,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_mo
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_mo
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -523,8 +550,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_nb
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_nb
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -534,8 +562,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_ni
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_ni
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -545,8 +574,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_pb
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_pb
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -556,8 +586,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_rb
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_rb
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -567,8 +598,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_sb
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_sb
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -578,8 +610,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_se
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_se
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -589,8 +622,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_sn
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_sn
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -600,8 +634,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_sr
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_sr
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -611,8 +646,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_th
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_th
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -622,8 +658,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_u
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_u
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -633,8 +670,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_v
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_v
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -644,8 +682,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_y
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_y
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -655,8 +694,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_zn
-        click ProcessedDataFlag href "../ProcessedDataFlag/"
+
+    XRFElementalProduct --&gt; "0..1" ProcessedDataFlag : flag_zn
+    click ProcessedDataFlag href "../ProcessedDataFlag"
 
 
 
@@ -678,8 +718,9 @@
 
 
 
-        XRFElementalProduct --&gt; "0..1" ProductMeasureType : measure_type
-        click ProductMeasureType href "../ProductMeasureType/"
+
+    XRFElementalProduct --&gt; "0..1" ProductMeasureType : measure_type
+    click ProductMeasureType href "../ProductMeasureType"
 
 
 
@@ -703,17 +744,6 @@
 
       XRFElementalProduct : s3_key
 
-      XRFElementalProduct : sample_id
-
-
-
-
-
-        XRFElementalProduct --&gt; "0..1" Sample : sample_id
-        click Sample href "../Sample/"
-
-
-
       XRFElementalProduct : sample_name
 
       XRFElementalProduct : sampling_set
@@ -723,6 +753,18 @@
       XRFElementalProduct : se_mg_per_kg
 
       XRFElementalProduct : sn_mg_per_kg
+
+      XRFElementalProduct : source_sample
+
+
+
+
+
+
+    XRFElementalProduct --&gt; "0..1" Sample : source_sample
+    click Sample href "../Sample"
+
+
 
       XRFElementalProduct : sr_mg_per_kg
 
@@ -1106,10 +1148,16 @@
 <td><a href="../ProcessedData/">ProcessedData</a></td>
 </tr>
 <tr>
-<td><a href="../sample_id/">sample_id</a></td>
+<td><a href="../source_sample/">source_sample</a></td>
 <td>0..1 <br/> <a href="../Sample/">Sample</a></td>
 <td>Link back to the originating sample</td>
 <td><a href="../ProcessedData/">ProcessedData</a></td>
+</tr>
+<tr>
+<td><a href="../id/">id</a></td>
+<td>1 <br/> <a href="../Uuid/">Uuid</a></td>
+<td>Unique identifier for this record</td>
+<td><a href="../DataProduct/">DataProduct</a></td>
 </tr>
 <tr>
 <td><a href="../name/">name</a></td>
@@ -1177,12 +1225,6 @@
 <td></td>
 <td><a href="../DataProduct/">DataProduct</a></td>
 </tr>
-<tr>
-<td><a href="../id/">id</a></td>
-<td>1 <br/> <a href="../Uuid/">Uuid</a></td>
-<td></td>
-<td><a href="../DataProduct/">DataProduct</a></td>
-</tr>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -1226,6 +1268,7 @@
 <span class="w">  </span><span class="s">\ </span><span class="nv">            </span><span class="s">Ag,</span><span class="nv"> </span><span class="s">Cd,</span><span class="nv"> </span><span class="s">In,</span><span class="nv"> </span><span class="s">Sn,</span><span class="nv"> </span><span class="s">Sb,</span><span class="nv"> </span><span class="s">Cs,</span><span class="nv"> </span><span class="s">Ba,</span><span class="nv"> </span><span class="s">La,</span><span class="nv"> </span><span class="s">Ce,</span><span class="nv"> </span><span class="s">Pb,</span><span class="nv"> </span><span class="s">Th,</span><span class="nv"> </span><span class="s">U\n\nRequired</span><span class="nv"> </span><span class="s">enum</span><span class="nv"> </span><span class="s">additions\</span>
 <span class="w">  </span><span class="s">\ to</span><span class="nv"> </span><span class="s">enums.yaml:\n</span><span class="nv">  </span><span class="s">product:\n</span><span class="nv">    </span><span class="s">XRFElementalProduct:</span><span class="nv">  </span><span class="s">#</span><span class="nv"> </span><span class="s">Add</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">permissible_values"</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XRayDataProduct</span>
 <span class="nt">slots</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">measure_type</span>
@@ -1652,6 +1695,7 @@
 <span class="w">  </span><span class="s">\ </span><span class="nv">            </span><span class="s">Ag,</span><span class="nv"> </span><span class="s">Cd,</span><span class="nv"> </span><span class="s">In,</span><span class="nv"> </span><span class="s">Sn,</span><span class="nv"> </span><span class="s">Sb,</span><span class="nv"> </span><span class="s">Cs,</span><span class="nv"> </span><span class="s">Ba,</span><span class="nv"> </span><span class="s">La,</span><span class="nv"> </span><span class="s">Ce,</span><span class="nv"> </span><span class="s">Pb,</span><span class="nv"> </span><span class="s">Th,</span><span class="nv"> </span><span class="s">U\n\nRequired</span><span class="nv"> </span><span class="s">enum</span><span class="nv"> </span><span class="s">additions\</span>
 <span class="w">  </span><span class="s">\ to</span><span class="nv"> </span><span class="s">enums.yaml:\n</span><span class="nv">  </span><span class="s">product:\n</span><span class="nv">    </span><span class="s">XRFElementalProduct:</span><span class="nv">  </span><span class="s">#</span><span class="nv"> </span><span class="s">Add</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">permissible_values"</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XRayDataProduct</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">cl_mg_per_kg</span><span class="p">:</span>
@@ -2177,16 +2221,20 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XRFElementalProduct</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BulkDensityProduct</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CMM_ICPMS_DigestionProduct</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CMM_ICPMS_ExtractionProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ElementalAnalysisProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnzymeProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GWCMoistureProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HydraulicPropertiesProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">IonsAnalysisProduct</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MAOMProduct</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HClExtOMProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrobialBiomassProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NitrogenAnalysisProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhosphorusAnalysisProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RespirationProduct</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rhizo_ICPMS_DigestionProduct</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rhizo_ICPMS_ExtractionProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextureProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WEOMProduct</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pHProduct</span>
@@ -2225,20 +2273,63 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">  </span><span class="nt">sample_id</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sample_id</span>
+<span class="w">  </span><span class="nt">source_sample</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_sample</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Link back to the originating sample</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sample_id</span>
+<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_sample</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XRFElementalProduct</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProcessedData</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProcessingSampleLink</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AMP2WellMetadata</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MetagenomicsProduct</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleStorage</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unique identifier for this record.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XRFElementalProduct</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataProduct</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataGenerationActivity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataProcessingActivity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AlternativeIdentifier</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FunctionalAnnotationIdentifier</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Instrument</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OntologyClass</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ContainerType</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Custodian</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LabDevice</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessing</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProcessingSampleLink</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Configuration</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhaseSegment</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhase</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhaseSubstance</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CalibrationStandardRun</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PurchasedMaterial</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Revision</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organism</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Site</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleStorage</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SamplingActivity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingProtocol</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingRun</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingSubstance</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProjectParticipant</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PersonValue</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uuid</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Human-readable name for the entity or activity.</span>
@@ -2258,7 +2349,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Configuration</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CalibrationStandardRun</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PurchasedMaterial</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">organism</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organism</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Site</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SamplingActivity</span>
@@ -2290,7 +2381,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Configuration</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CalibrationStandardRun</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PurchasedMaterial</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">organism</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organism</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Site</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SamplingActivity</span>
@@ -2454,91 +2545,6 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataProduct</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">  </span><span class="nt">id</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
-<span class="w">    </span><span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XRFElementalProduct</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataProduct</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataGenerationActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataProcessingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AlternativeIdentifier</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FunctionalAnnotationIdentifier</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Instrument</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OntologyClass</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ContainerType</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Custodian</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InstrumentAlternativeIdentifier</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LabDevice</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessing</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProcessingSampleLink</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Configuration</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhaseSegment</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhase</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MobilePhaseSubstance</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CalibrationStandardRun</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PurchasedMaterial</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MAOMProduct</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WEOMProduct</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">organism</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Site</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AerosolArmSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AerosolSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AMP2UserSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CommerciallyPurchasedSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CultureEnvironmentalSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EngineeredStrainSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FieldDeployedTerraformSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MixedCultureSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MonetSoilSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OtherUndescribedSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PlantSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PureCultureSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SedimentSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SoilSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SynthesizedMaterialSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TerraformSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WaterSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProcessedSample</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CoreSection</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AerosolArmSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AerosolSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CommerciallyPurchasedSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CultureEnvironmentalSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EngineeredStrainSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FieldDeployedTerraformSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MixedCultureSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MonetSoilSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OtherUndescribedSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PlantSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PureCultureSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SedimentSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SoilSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SynthesizedMaterialSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TerraformSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WaterSamplingActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingProtocol</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingRun</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SubstancesUsedLink</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingSubstance</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProjectParticipant</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TimestampValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SoftwareControlledTermValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ControlledTermValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PersonValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">QuantityValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ConditioningValue</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zipDownload</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uuid</span>
-<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </article>

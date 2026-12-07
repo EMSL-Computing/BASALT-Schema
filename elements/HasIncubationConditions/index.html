@@ -164,6 +164,18 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../../background/units/">
+<span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html">
 <span class="md-ellipsis">
     
@@ -213,6 +225,15 @@
       Table of contents
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#inheritance">
+<span class="md-ellipsis">
+      
+        Inheritance
+      
+    </span>
+</a>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#class-properties">
 <span class="md-ellipsis">
@@ -314,23 +335,50 @@
 <p><em>Used by CultureGrowth activities AND PlateSetupActivity, which share</em></p>
 <p><em>temperature and agitation parameters but live in different branches</em></p>
 <p><em>of the sampleProcessing is_a tree.</em></p>
+<p><em>Temperature and duration come from HasTemperatureHold.</em></p>
 <p>URI: <a href="https://emsl-computing.github.io/BASALT-Schema/elements/HasIncubationConditions">basalt_schema:HasIncubationConditions</a></p>
 <pre class="mermaid"><code> classDiagram
     class HasIncubationConditions
-    click HasIncubationConditions href "../HasIncubationConditions/"
+    click HasIncubationConditions href "../HasIncubationConditions"
+      HasTemperatureHold &lt;|-- HasIncubationConditions
+        click HasTemperatureHold href "../HasTemperatureHold"
+
+
       HasIncubationConditions &lt;|-- CultureGrowth
-        click CultureGrowth href "../CultureGrowth/"
+        click CultureGrowth href "../CultureGrowth"
       HasIncubationConditions &lt;|-- PlateSetupActivity
-        click PlateSetupActivity href "../PlateSetupActivity/"
+        click PlateSetupActivity href "../PlateSetupActivity"
+
 
       HasIncubationConditions : agitation_speed_rpm
 
+      HasIncubationConditions : duration_hours
+
+      HasIncubationConditions : hold_end_time
+
+      HasIncubationConditions : hold_start_time
+
       HasIncubationConditions : oxygen_saturation_pct
+
+      HasIncubationConditions : temperature_category
+
+
+
+
+
+
+    HasIncubationConditions --&gt; "0..1" TemperatureCategoryEnum : temperature_category
+    click TemperatureCategoryEnum href "../TemperatureCategoryEnum"
+
+
 
       HasIncubationConditions : temperature_celsius
 
 </code></pre>
-<!-- no inheritance hierarchy -->
+<h2 id="inheritance">Inheritance</h2>
+<ul>
+<li><strong>HasIncubationConditions</strong> [ <a href="../HasTemperatureHold/">HasTemperatureHold</a>]</li>
+</ul>
 <h2 id="class-properties">Class Properties</h2>
 <table>
 <thead>
@@ -358,12 +406,6 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../temperature_celsius/">temperature_celsius</a></td>
-<td>0..1 <br/> <a href="../Float/">Float</a></td>
-<td>Temperature at which the method/process/activity was performed</td>
-<td>direct</td>
-</tr>
-<tr>
 <td><a href="../agitation_speed_rpm/">agitation_speed_rpm</a></td>
 <td>0..1 <br/> <a href="../Integer/">Integer</a></td>
 <td>Agitation/shaking speed in RPM (0 for static)</td>
@@ -374,6 +416,36 @@
 <td>0..1 <br/> <a href="../Float/">Float</a></td>
 <td>Percent saturation of oxygen in the incubation atmosphere (0–100)</td>
 <td>direct</td>
+</tr>
+<tr>
+<td><a href="../temperature_celsius/">temperature_celsius</a></td>
+<td>0..1 <br/> <a href="../Float/">Float</a></td>
+<td>Temperature at which the method/process/activity was performed</td>
+<td><a href="../HasTemperatureHold/">HasTemperatureHold</a></td>
+</tr>
+<tr>
+<td><a href="../temperature_category/">temperature_category</a></td>
+<td>0..1 <br/> <a href="../TemperatureCategoryEnum/">TemperatureCategoryEnum</a></td>
+<td>Categorical temperature for a hold, for use when only a nominal condition</td>
+<td><a href="../HasTemperatureHold/">HasTemperatureHold</a></td>
+</tr>
+<tr>
+<td><a href="../duration_hours/">duration_hours</a></td>
+<td>0..1 <br/> <a href="../Float/">Float</a></td>
+<td>How long material was held at a temperature (incubation, culture growth,</td>
+<td><a href="../HasTemperatureHold/">HasTemperatureHold</a></td>
+</tr>
+<tr>
+<td><a href="../hold_start_time/">hold_start_time</a></td>
+<td>0..1 <br/> <a href="../Datetime/">Datetime</a></td>
+<td>When the temperature hold (incubation, reaction, or storage) started</td>
+<td><a href="../HasTemperatureHold/">HasTemperatureHold</a></td>
+</tr>
+<tr>
+<td><a href="../hold_end_time/">hold_end_time</a></td>
+<td>0..1 <br/> <a href="../Datetime/">Datetime</a></td>
+<td>When the temperature hold (incubation, reaction, or storage) ended</td>
+<td><a href="../HasTemperatureHold/">HasTemperatureHold</a></td>
 </tr>
 </tbody>
 </table>
@@ -431,11 +503,15 @@
 
 <span class="w">  </span><span class="s">temperature</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">agitation</span><span class="nv"> </span><span class="s">parameters</span><span class="nv"> </span><span class="s">but</span><span class="nv"> </span><span class="s">live</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">different</span><span class="nv"> </span><span class="s">branches</span>
 
-<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">sampleProcessing</span><span class="nv"> </span><span class="s">is_a</span><span class="nv"> </span><span class="s">tree.'</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">sampleProcessing</span><span class="nv"> </span><span class="s">is_a</span><span class="nv"> </span><span class="s">tree.</span>
+
+<span class="w">  </span><span class="s">Temperature</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">duration</span><span class="nv"> </span><span class="s">come</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">HasTemperatureHold.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">mixin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">mixins</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasTemperatureHold</span>
 <span class="nt">slots</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temperature_celsius</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">agitation_speed_rpm</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oxygen_saturation_pct</span>
 </code></pre></div>
@@ -449,23 +525,15 @@
 
 <span class="w">  </span><span class="s">temperature</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">agitation</span><span class="nv"> </span><span class="s">parameters</span><span class="nv"> </span><span class="s">but</span><span class="nv"> </span><span class="s">live</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">different</span><span class="nv"> </span><span class="s">branches</span>
 
-<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">sampleProcessing</span><span class="nv"> </span><span class="s">is_a</span><span class="nv"> </span><span class="s">tree.'</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">sampleProcessing</span><span class="nv"> </span><span class="s">is_a</span><span class="nv"> </span><span class="s">tree.</span>
+
+<span class="w">  </span><span class="s">Temperature</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">duration</span><span class="nv"> </span><span class="s">come</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">HasTemperatureHold.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">mixin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">mixins</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasTemperatureHold</span>
 <span class="nt">attributes</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">temperature_celsius</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temperature_celsius</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Temperature at which the method/process/activity was performed</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temperature_celsius</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasIncubationConditions</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RIDataGenerationActivity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChromatographyConfiguration</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasIncubationConditions</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalConversionProcess</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
 <span class="w">  </span><span class="nt">agitation_speed_rpm</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">agitation_speed_rpm</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Agitation/shaking speed in RPM (0 for static)</span>
@@ -488,6 +556,70 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasIncubationConditions</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
+<span class="w">  </span><span class="nt">temperature_celsius</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temperature_celsius</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Temperature at which the method/process/activity was performed</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temperature_celsius</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasIncubationConditions</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasTemperatureHold</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RIDataGenerationActivity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChromatographyConfiguration</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
+<span class="w">  </span><span class="nt">temperature_category</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temperature_category</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Categorical</span><span class="nv"> </span><span class="s">temperature</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">hold,</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">nominal</span>
+<span class="w">      </span><span class="s">condition</span>
+
+<span class="w">      </span><span class="s">(e.g.,</span><span class="nv"> </span><span class="s">"-80</span><span class="nv"> </span><span class="s">C",</span><span class="nv"> </span><span class="s">"room</span><span class="nv"> </span><span class="s">temperature")</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">known.</span><span class="nv"> </span><span class="s">Record</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">numeric</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">in</span>
+
+<span class="w">      </span><span class="s">temperature_celsius</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">available.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temperature_category</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasIncubationConditions</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasTemperatureHold</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemperatureCategoryEnum</span>
+<span class="w">  </span><span class="nt">duration_hours</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">duration_hours</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'How</span><span class="nv"> </span><span class="s">long</span><span class="nv"> </span><span class="s">material</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">held</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">temperature</span><span class="nv"> </span><span class="s">(incubation,</span><span class="nv"> </span><span class="s">culture</span>
+<span class="w">      </span><span class="s">growth,</span>
+
+<span class="w">      </span><span class="s">reaction,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">storage),</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">hours.</span><span class="nv"> </span><span class="s">Shared</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">HasTemperatureHold</span><span class="nv"> </span><span class="s">classes.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="w">    </span><span class="nt">aliases</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incubation_time_hours</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">growth_time</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incubation_time</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">duration_hours</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasIncubationConditions</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasTemperatureHold</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
+<span class="w">  </span><span class="nt">hold_start_time</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hold_start_time</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When the temperature hold (incubation, reaction, or storage) started.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hold_start_time</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasIncubationConditions</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasTemperatureHold</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
+<span class="w">  </span><span class="nt">hold_end_time</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hold_end_time</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When the temperature hold (incubation, reaction, or storage) ended.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hold_end_time</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasIncubationConditions</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HasTemperatureHold</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
 </code></pre></div>
 </details>
 </article>

@@ -318,6 +318,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../background/units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html" class="md-nav__link">
         
   
@@ -540,7 +567,7 @@
 
 
 <h1 id="slot-flow_rate_x_mm3_per_sec">Slot: flow_rate_x_mm3_per_sec</h1>
-<p><em>Total flow rate from pore network model in X direction (mm^3/s). Previously flow_rate_x.</em></p>
+<p><em>Volumetric flow rate through the pore network along the X-axis (mm3 per second).</em></p>
 <p>URI: <a href="https://emsl-computing.github.io/BASALT-Schema/elements/flow_rate_x_mm3_per_sec">basalt_schema:flow_rate_x_mm3_per_sec</a>
 Alias: flow_rate_x_mm3_per_sec</p>
 <!-- no inheritance hierarchy -->
@@ -611,6 +638,12 @@ Alias: flow_rate_x_mm3_per_sec</p>
 </tr>
 </tbody>
 </table>
+<details>
+<summary>Additional Constraints</summary>
+**Unit:** `mm3/s` (UCUM)
+
+</details>
+
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -638,8 +671,8 @@ Alias: flow_rate_x_mm3_per_sec</p>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">flow_rate_x_mm3_per_sec</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Total flow rate from pore network model in X direction (mm^3/s). Previously</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">flow_rate_x.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Volumetric flow rate through the pore network along the X-axis (mm3 per</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">second).</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">flow_rate_x_mm3_per_sec</span>
@@ -647,6 +680,8 @@ Alias: flow_rate_x_mm3_per_sec</p>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XCTProduct</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">double</span>
+<span class="nt">unit</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ucum_code</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mm3/s</span>
 </code></pre></div>
 </details>
 

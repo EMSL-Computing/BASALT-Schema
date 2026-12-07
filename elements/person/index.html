@@ -318,6 +318,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../background/units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html" class="md-nav__link">
         
   
@@ -540,7 +567,7 @@
 
 
 <h1 id="slot-person">Slot: person</h1>
-<p><em>The person who contributed to the study.</em></p>
+<p><em>A person associated with this record.</em></p>
 <p>URI: <a href="https://emsl-computing.github.io/BASALT-Schema/elements/person">basalt_schema:person</a>
 Alias: person</p>
 <!-- no inheritance hierarchy -->
@@ -556,9 +583,14 @@ Alias: person</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="../Custodian/">Custodian</a></td>
+<td>A person responsible for an instrument, including its maintenance, calibratio...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../ProjectParticipant/">ProjectParticipant</a></td>
 <td>A record of a person and their role on an EMSL project</td>
-<td>no</td>
+<td>yes</td>
 </tr>
 </tbody>
 </table>
@@ -578,7 +610,7 @@ Alias: person</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../ProjectParticipant/">ProjectParticipant</a></td>
+<td><a href="../Custodian/">Custodian</a>, <a href="../ProjectParticipant/">ProjectParticipant</a></td>
 </tr>
 </tbody>
 </table>
@@ -592,26 +624,8 @@ Alias: person</p>
 </thead>
 <tbody>
 <tr>
-<td>Required</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>### Slot Characteristics</td>
 <td></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Owner</td>
-<td><a href="../ProjectParticipant/">ProjectParticipant</a></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -642,15 +656,14 @@ Alias: person</p>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">person</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The person who contributed to the study.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A person associated with this record.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">person</span>
-<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProjectParticipant</span>
 <span class="nt">domain_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Custodian</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProjectParticipant</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PersonValue</span>
-<span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 

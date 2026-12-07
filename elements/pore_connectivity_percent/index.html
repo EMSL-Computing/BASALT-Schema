@@ -318,6 +318,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../background/units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html" class="md-nav__link">
         
   
@@ -540,7 +567,7 @@
 
 
 <h1 id="slot-pore_connectivity_percent">Slot: pore_connectivity_percent</h1>
-<p><em>Percentage of connected pore volume to all pore volume (%).</em></p>
+<p><em>Connected pore volume as a percentage of total pore volume (percent). FY23 column: connected_pores_percent.</em></p>
 <p>URI: <a href="https://emsl-computing.github.io/BASALT-Schema/elements/pore_connectivity_percent">basalt_schema:pore_connectivity_percent</a>
 Alias: pore_connectivity_percent</p>
 <!-- no inheritance hierarchy -->
@@ -611,6 +638,12 @@ Alias: pore_connectivity_percent</p>
 </tr>
 </tbody>
 </table>
+<details>
+<summary>Additional Constraints</summary>
+**Unit:** `%` (UCUM)
+
+</details>
+
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -638,7 +671,8 @@ Alias: pore_connectivity_percent</p>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pore_connectivity_percent</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Percentage of connected pore volume to all pore volume (%).</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Connected</span><span class="nv"> </span><span class="s">pore</span><span class="nv"> </span><span class="s">volume</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">percentage</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">total</span><span class="nv"> </span><span class="s">pore</span><span class="nv"> </span><span class="s">volume</span><span class="nv"> </span><span class="s">(percent).</span>
+<span class="w">  </span><span class="s">FY23</span><span class="nv"> </span><span class="s">column:</span><span class="nv"> </span><span class="s">connected_pores_percent.&#39;</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pore_connectivity_percent</span>
@@ -646,6 +680,8 @@ Alias: pore_connectivity_percent</p>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XCTProduct</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">double</span>
+<span class="nt">unit</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ucum_code</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;%&#39;</span>
 </code></pre></div>
 </details>
 

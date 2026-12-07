@@ -318,6 +318,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../background/units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html" class="md-nav__link">
         
   
@@ -540,7 +567,7 @@
 
 
 <h1 id="slot-substances_used">Slot: substances_used</h1>
-<p><em>A reference to substances used in a SampleProcessing activity.</em></p>
+<p><em>The substances used in this activity, with their volumes and concentrations.</em></p>
 <p>URI: <a href="https://emsl-computing.github.io/BASALT-Schema/elements/substances_used">basalt_schema:substances_used</a>
 Alias: substances_used</p>
 <!-- no inheritance hierarchy -->
@@ -556,13 +583,23 @@ Alias: substances_used</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="../Extraction/">Extraction</a></td>
+<td>The removal and isolation of a desired analyte from other material  in a samp...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SampleStorage/">SampleStorage</a></td>
+<td>A record of a sample being held in storage at a temperature</td>
+<td>yes</td>
+</tr>
+<tr>
 <td><a href="../ResuspensionProcess/">ResuspensionProcess</a></td>
 <td>Resuspension of an analyte (e</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../Extraction/">Extraction</a></td>
-<td>The removal and isolation of a desired analyte from other material  in a samp...</td>
+<td><a href="../Dilution/">Dilution</a></td>
+<td>A process that reduces the concentration of a target analyte in a sample by a...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -584,11 +621,11 @@ Alias: substances_used</p>
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../SubstancesUsedLink/">SubstancesUsedLink</a></td>
+<td><a href="../SampleProcessingSubstance/">SampleProcessingSubstance</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../ChemicalConversionProcess/">ChemicalConversionProcess</a>, <a href="../Extraction/">Extraction</a>, <a href="../ResuspensionProcess/">ResuspensionProcess</a></td>
+<td><a href="../SampleStorage/">SampleStorage</a>, <a href="../ChemicalConversionProcess/">ChemicalConversionProcess</a>, <a href="../Dilution/">Dilution</a>, <a href="../Extraction/">Extraction</a>, <a href="../ResuspensionProcess/">ResuspensionProcess</a></td>
 </tr>
 </tbody>
 </table>
@@ -602,8 +639,8 @@ Alias: substances_used</p>
 </thead>
 <tbody>
 <tr>
-<td></td>
-<td></td>
+<td>Multivalued</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table>
@@ -634,15 +671,20 @@ Alias: substances_used</p>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">substances_used</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A reference to substances used in a SampleProcessing activity.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The substances used in this activity, with their volumes and concentrations.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">substances_used</span>
 <span class="nt">domain_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleStorage</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalConversionProcess</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dilution</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Extraction</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ResuspensionProcess</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SubstancesUsedLink</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleProcessingSubstance</span>
+<span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 

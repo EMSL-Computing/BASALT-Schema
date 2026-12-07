@@ -318,6 +318,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../background/units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units and Quantities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://emsl-computing.github.io/BASALT-Schema/files/schema-explorer.html" class="md-nav__link">
         
   
@@ -540,7 +567,7 @@
 
 
 <h1 id="slot-theta_r">Slot: theta_r</h1>
-<p><em>Residual volumetric water content theta_r (cm3 cm). The water content at which liquid conductivity approaches zero.</em></p>
+<p><em>Residual volumetric water content from HYPROP soil water retention model (cm3 water per cm3 soil). The water content at which liquid conductivity approaches zero.</em></p>
 <p>URI: <a href="https://emsl-computing.github.io/BASALT-Schema/elements/theta_r">basalt_schema:theta_r</a>
 Alias: theta_r</p>
 <!-- no inheritance hierarchy -->
@@ -611,6 +638,12 @@ Alias: theta_r</p>
 </tr>
 </tbody>
 </table>
+<details>
+<summary>Additional Constraints</summary>
+**Unit:** `cm3/cm3` (UCUM)
+
+</details>
+
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -638,8 +671,9 @@ Alias: theta_r</p>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">theta_r</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Residual volumetric water content theta_r (cm3 cm). The water content</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">at which liquid conductivity approaches zero.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Residual volumetric water content from HYPROP soil water retention model</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">(cm3 water per cm3 soil). The water content at which liquid conductivity approaches</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">zero.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://emsl-computing.github.io/BASALT-Schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">theta_r</span>
@@ -647,6 +681,8 @@ Alias: theta_r</p>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HydraulicPropertiesProduct</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">double</span>
+<span class="nt">unit</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ucum_code</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cm3/cm3</span>
 </code></pre></div>
 </details>
 
